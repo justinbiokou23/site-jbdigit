@@ -1,0 +1,32 @@
+            <form class="card p-6 sm:p-8" data-wa-form="{{site.whatsapp}}" novalidate data-reveal="right">
+              <h3 class="text-xl font-bold">Décrivez votre projet</h3>
+              <p class="mt-1.5 text-sm text-muted">Nous revenons vers vous rapidement avec une première proposition adaptée.</p>
+              <div class="mt-6 grid gap-5 sm:grid-cols-2">
+                <div><label class="label" for="f-nom">Nom complet *</label><input class="field" id="f-nom" name="nom" type="text" autocomplete="name" required placeholder="Ex. Aïcha Houngbo"></div>
+                <div><label class="label" for="f-entreprise">Entreprise / organisation</label><input class="field" id="f-entreprise" name="entreprise" type="text" autocomplete="organization" placeholder="Nom de votre structure"></div>
+                <div><label class="label" for="f-tel">Téléphone / WhatsApp</label><input class="field" id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+229 …"></div>
+                <div><label class="label" for="f-service">Service souhaité *</label>
+                  <select class="field appearance-none" id="f-service" name="service" required>
+                    <option value="">Choisir…</option>
+                    <option>Création de site vitrine</option>
+                    <option>Création de site e-commerce</option>
+                    <option>SEO / référencement naturel</option>
+                    <option>Refonte d'un site existant</option>
+                    <option>Je ne sais pas encore</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2"><label class="label" for="f-budget">Budget envisagé</label>
+                  <select class="field appearance-none" id="f-budget" name="budget">
+                    <option value="">Je préfère en discuter</option>
+                    <option>Moins de 100 000 FCFA</option>
+                    <option>100 000 – 250 000 FCFA</option>
+                    <option>250 000 – 500 000 FCFA</option>
+                    <option>Plus de 500 000 FCFA</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2"><label class="label" for="f-msg">Votre besoin *</label><textarea class="field min-h-32 resize-y" id="f-msg" name="message" rows="4" required placeholder="Votre activité, vos objectifs, vos délais…"></textarea></div>
+              </div>
+              <button type="submit" class="btn btn-wa mt-6 w-full" data-magnetic>{{icon:whatsapp}} Envoyer ma demande sur WhatsApp</button>
+              <p class="mt-4 text-center text-xs text-muted">Votre demande s'ouvre dans WhatsApp et n'est pas enregistrée sur ce site.</p>
+              <p class="mt-3 rounded-2xl border border-wa/30 bg-wa/10 p-3 text-center text-sm text-fg" role="status" data-form-ok hidden>Merci ! WhatsApp s'est ouvert avec votre message : il ne reste qu'à l'envoyer.</p>
+            </form>

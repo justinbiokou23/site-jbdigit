@@ -1,0 +1,55 @@
+  <footer class="relative overflow-hidden border-t border-line bg-bg-2">
+    <div class="glow -bottom-40 left-1/2 h-80 w-[44rem] -translate-x-1/2 bg-primary/15" aria-hidden="true"></div>
+    <div class="container-x relative py-16 sm:py-20">
+      <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div data-reveal>
+          <a href="/" class="group inline-flex items-center gap-2.5" aria-label="JBDigit, accueil">
+            {{> logo-mark}}
+            <span class="font-display text-[1.35rem] font-extrabold tracking-tight">JB<span class="text-primary">DIGIT</span></span>
+          </a>
+          <p class="mt-5 max-w-xs leading-relaxed text-muted">Agence digitale à {{site.city}}. Sites vitrines, sites e-commerce et référencement naturel pour les entreprises du Bénin et d'Afrique francophone.</p>
+          <p class="mt-4 font-display text-sm font-semibold text-fg/90">{{site.tagline}}</p>
+        </div>
+
+        <nav aria-label="Services" data-reveal style="--i:1">
+          <p class="mb-4 text-xs font-bold tracking-[.18em] text-muted uppercase">Services</p>
+          <ul class="space-y-3 text-fg/85">
+            <li><a class="link-underline" href="/creation-site-vitrine-benin/">Création de site vitrine</a></li>
+            <li><a class="link-underline" href="/creation-site-ecommerce-benin/">Création de site e-commerce</a></li>
+            <li><a class="link-underline" href="/referencement-seo-benin/">Référencement naturel (SEO)</a></li>
+            <li><a class="link-underline" href="/#tarifs">Tarifs</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Agence" data-reveal style="--i:2">
+          <p class="mb-4 text-xs font-bold tracking-[.18em] text-muted uppercase">Agence</p>
+          <ul class="space-y-3 text-fg/85">
+            <li><a class="link-underline" href="/realisations/">Réalisations</a></li>
+            <li><a class="link-underline" href="/#methode">Notre méthode</a></li>
+            <li><a class="link-underline" href="/#faq">Questions fréquentes</a></li>
+            <li><a class="link-underline" href="/contact/">Contact &amp; devis</a></li>
+          </ul>
+        </nav>
+
+        <div data-reveal style="--i:3">
+          <p class="mb-4 text-xs font-bold tracking-[.18em] text-muted uppercase">Contact</p>
+          <ul class="space-y-3.5 text-fg/85">
+            <li><a class="flex items-center gap-3 transition-colors hover:text-wa" href="{{wa}}" target="_blank" rel="noopener">{{icon:whatsapp:size-[18px] text-wa}} {{site.phone_display}}</a></li>
+            <li><a class="flex items-center gap-3 transition-colors hover:text-primary" href="mailto:{{site.email}}">{{icon:mail:size-[18px] text-primary}} {{site.email}}</a></li>
+            <li class="flex items-center gap-3">{{icon:map-pin:size-[18px] text-primary}} {{site.city}}, {{site.country}}</li>
+          </ul>
+          <p class="mt-7 mb-3 text-xs font-bold tracking-[.18em] text-muted uppercase">Suivez-nous</p>
+{{> social}}
+        </div>
+      </div>
+
+      <div class="mt-14 flex flex-col gap-4 border-t border-line pt-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>© {{year}} {{site.name}}. Tous droits réservés.</p>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          <li><a class="link-underline hover:text-fg" href="/mentions-legales/">Mentions légales</a></li>
+          <li><a class="link-underline hover:text-fg" href="/confidentialite/">Politique de confidentialité</a></li>
+          <li><a class="link-underline hover:text-fg" href="/sitemap.xml">Plan du site</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>

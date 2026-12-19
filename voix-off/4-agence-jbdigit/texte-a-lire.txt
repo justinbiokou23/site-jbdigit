@@ -1,0 +1,12 @@
+Phrases à enregistrer pour la vidéo « 4-agence-jbdigit »
+Un fichier par phrase, nommé avec son numéro (01.m4a, 02.m4a…), à déposer dans ce dossier.
+Parle avec énergie, sans pause au début ni à la fin. Puis relance : perl tools/video/video.pl 4-agence-jbdigit
+
+01  Ton entreprise est-elle vraiment visible sur internet ?
+02  Une idée ? On la transforme en site web.
+03  Un design moderne, et cent pour cent responsive.
+04  Des solutions sur mesure pour restaurants, boutiques, hôtels, écoles et entreprises.
+05  Sites vitrines, boutiques en ligne avec Mobile Money, et référencement Google.
+06  Échange, devis clair, création, mise en ligne, puis suivi.
+07  Un simple message suffit pour démarrer.
+08  Confie ton projet à JBDigit : 01 97 30 79 77.

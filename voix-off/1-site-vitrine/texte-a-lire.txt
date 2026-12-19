@@ -1,0 +1,13 @@
+Phrases à enregistrer pour la vidéo « 1-site-vitrine »
+Un fichier par phrase, nommé avec son numéro (01.m4a, 02.m4a…), à déposer dans ce dossier.
+Parle avec énergie, sans pause au début ni à la fin. Puis relance : perl tools/video/video.pl 1-site-vitrine
+
+01  Tes clients te cherchent sur Google…
+02  et ils trouvent tes concurrents.
+03  Sans site web, tu perds des clients, de la confiance, et des devis.
+04  Une idée ? On en fait un site vitrine.
+05  Un design moderne, rapide, et parfait sur mobile.
+06  Adapté au mobile, avec WhatsApp, un formulaire, et les bases du référencement Google.
+07  On échange, devis clair, création, mise en ligne, puis suivi.
+08  Ton site vitrine, dès soixante-neuf mille neuf cents francs CFA.
+09  Prêt à être visible ? Écris à JBDigit : 01 97 30 79 77.

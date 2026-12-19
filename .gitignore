@@ -1,0 +1,23 @@
+# Fichiers système macOS
+.DS_Store
+
+# Outil Tailwind CSS (80 Mo) : à retélécharger, voir README « Installation »
+tools/tailwindcss
+
+# Fichiers temporaires des vidéos (images, sons, pages intermédiaires)
+tools/video/build/
+
+# Vidéos : trop lourdes pour GitHub, elles se régénèrent avec perl tools/video/video.pl
+*.mp4
+*.mov
+
+# Enregistrements de voix personnels (seules les fiches texte-a-lire.txt sont gardées)
+voix-off/**/*.m4a
+voix-off/**/*.mp3
+voix-off/**/*.wav
+voix-off/**/*.aif
+voix-off/**/*.aiff
+voix-off/**/*.caf
+
+# Réglages locaux de Claude Code
+.claude/

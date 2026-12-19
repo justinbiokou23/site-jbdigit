@@ -1,0 +1,11 @@
+Phrases à enregistrer pour la vidéo « 2-boutique-en-ligne »
+Un fichier par phrase, nommé avec son numéro (01.m4a, 02.m4a…), à déposer dans ce dossier.
+Parle avec énergie, sans pause au début ni à la fin. Puis relance : perl tools/video/video.pl 2-boutique-en-ligne
+
+01  Tu vends sur WhatsApp, et tu réponds à ça toute la journée ?
+02  Et si ta boutique vendait pour toi, même la nuit ?
+03  Ton client commande, et paie directement par Mobile Money.
+04  Un design qui donne confiance, avec tes prix en francs CFA.
+05  Catalogue, panier, MoMo et Moov Money, livraison, et formation incluse.
+06  Et tout commence par un simple message WhatsApp.
+07  Lance ta boutique avec JBDigit : 01 97 30 79 77.

@@ -1,0 +1,58 @@
+---
+path: /contact/
+title: Contact & devis gratuit : agence web à Cotonou | JBDigit
+description: Contactez JBDigit, agence digitale à Cotonou, pour un devis de site vitrine, e-commerce ou SEO. Réponse sur WhatsApp, par téléphone ou par e-mail.
+nav: contact
+priority: 0.8
+crumb: Contact
+---
+<!-- HEAD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Contacter JBDigit",
+  "url": "{{base}}/contact/",
+  "about": { "@id": "{{base}}/#agence" }
+}
+</script>
+<!-- /HEAD -->
+
+    <section class="relative overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28" data-cursor-glow aria-labelledby="page-title">
+      <div class="cursor-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="grid-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="glow -top-48 -right-40 size-[38rem] bg-primary/25" data-parallax="-0.15" aria-hidden="true"></div>
+      <div class="container-x relative">
+        {{page.breadcrumb}}
+        <div class="mt-8 grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
+          <div>
+            <p class="eyebrow" data-reveal><span class="eyebrow-dot"></span> Contact &amp; devis</p>
+            <h1 id="page-title" class="h-display hero-rise mt-6 !text-[2.4rem] sm:!text-5xl lg:!text-[3.5rem]">Parlons de votre <span class="text-gradient">projet digital</span>.</h1>
+            <p class="lead mt-6" data-reveal style="--d:150ms">Site vitrine, boutique en ligne ou référencement : décrivez-nous votre besoin et recevez une proposition claire, adaptée à votre activité et à votre budget.</p>
+
+
+            <h2 class="sr-only">Nos coordonnées</h2>            <ul class="mt-10 space-y-4" data-stagger>
+              <li><a href="{{wa:Bonjour JBDigit, je souhaite parler de mon projet.}}" target="_blank" rel="noopener" class="card card-hover group flex items-center gap-4 p-5"><span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-wa/15 text-wa transition-transform duration-500 group-hover:scale-110">{{icon:whatsapp:size-6}}</span><span><span class="block text-sm text-muted">WhatsApp (le plus rapide)</span><span class="font-display text-lg font-bold">{{site.phone_display}}</span></span>{{icon:arrow-up-right:size-5 ml-auto text-muted transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1}}</a></li>
+              <li><a href="tel:{{site.phone_e164}}" class="card card-hover group flex items-center gap-4 p-5"><span class="icon-tile shrink-0">{{icon:phone}}</span><span><span class="block text-sm text-muted">Téléphone</span><span class="font-display text-lg font-bold">{{site.phone_display}}</span></span></a></li>
+              <li><a href="mailto:{{site.email}}" class="card card-hover group flex items-center gap-4 p-5"><span class="icon-tile shrink-0">{{icon:mail}}</span><span><span class="block text-sm text-muted">E-mail</span><span class="font-display text-lg font-bold break-all">{{site.email}}</span></span></a></li>
+              <li class="card flex items-center gap-4 p-5"><span class="icon-tile shrink-0">{{icon:map-pin}}</span><span><span class="block text-sm text-muted">Basés à {{site.city}}</span><span class="font-display text-lg font-bold">Partout au Bénin et à distance</span></span></li>
+              <li class="card flex flex-wrap items-center justify-between gap-4 p-5"><span><span class="block text-sm text-muted">Réseaux sociaux</span><span class="font-display text-lg font-bold">Suivez nos créations</span></span>{{> social}}</li>
+            </ul>
+          </div>
+{{> contact-form}}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-line" aria-labelledby="next-title">
+      <div class="container-x">
+        <h2 id="next-title" class="h-section !text-3xl" data-split>Que se passe-t-il ensuite ?</h2>
+        <ol class="mt-10 grid gap-5 md:grid-cols-3" data-stagger>
+          <li class="card card-hover group p-7"><span class="font-display text-4xl font-extrabold text-gradient">01</span><h3 class="mt-4 text-lg font-bold">Premier échange</h3><p class="mt-2 text-muted">Nous discutons de votre activité, de vos objectifs et de vos contraintes.</p></li>
+          <li class="card card-hover group p-7"><span class="font-display text-4xl font-extrabold text-gradient">02</span><h3 class="mt-4 text-lg font-bold">Proposition détaillée</h3><p class="mt-2 text-muted">Vous recevez un devis clair en FCFA : périmètre, délais et conditions.</p></li>
+          <li class="card card-hover group p-7"><span class="font-display text-4xl font-extrabold text-gradient">03</span><h3 class="mt-4 text-lg font-bold">Lancement</h3><p class="mt-2 text-muted">Après validation, nous démarrons la conception de votre projet.</p></li>
+        </ol>
+      </div>
+    </section>
+
+{{> other-services}}

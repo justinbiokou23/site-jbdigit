@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{page.title}}</title>
+  <meta name="description" content="{{page.description_attr}}">
+  <link rel="canonical" href="{{page.canonical}}">
+  <meta name="robots" content="{{page.robots}}, max-image-preview:large">
+  <meta name="theme-color" content="#0b1122">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="{{site.name}}">
+  <meta property="og:title" content="{{page.title_attr}}">
+  <meta property="og:description" content="{{page.description_attr}}">
+  <meta property="og:url" content="{{page.canonical}}">
+  <meta property="og:image" content="{{base}}{{page.og_image}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="JBDigit, agence digitale au Bénin : sites vitrines, e-commerce et SEO">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/css/app.css?v={{build}}">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="/assets/js/main.js?v={{build}}" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "{{base}}/#agence",
+    "name": "{{site.name}}",
+    "alternateName": "JB Digit",
+    "description": "{{site.description}}",
+    "url": "{{base}}/",
+    "logo": "{{base}}/assets/img/logo-jbdigit.png",
+    "image": "{{base}}/assets/img/og-jbdigit.jpg",
+    "telephone": "{{site.phone_e164}}",
+    "email": "{{site.email}}",
+    "priceRange": "FCFA",
+    "currenciesAccepted": "XOF",
+    "address": { "@type": "PostalAddress", "streetAddress": "{{site.street}}", "addressLocality": "{{site.city}}", "addressRegion": "{{site.region}}", "addressCountry": "{{site.country_code}}" },
+    "areaServed": [
+      { "@type": "Country", "name": "Bénin" },
+      { "@type": "City", "name": "Cotonou" },
+      { "@type": "City", "name": "Porto-Novo" },
+      { "@type": "City", "name": "Abomey-Calavi" },
+      { "@type": "City", "name": "Parakou" },
+      { "@type": "Place", "name": "Afrique de l'Ouest francophone" }
+    ],
+    "knowsLanguage": ["fr"],
+    "sameAs": ["{{site.instagram}}", "{{site.tiktok}}", "{{site.facebook}}"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Services JBDigit",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Création de site vitrine", "url": "{{base}}/creation-site-vitrine-benin/" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Création de site e-commerce", "url": "{{base}}/creation-site-ecommerce-benin/" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Référencement naturel SEO", "url": "{{base}}/referencement-seo-benin/" } }
+      ]
+    }
+  }
+  </script>
+{{page.head}}
+</head>
+<body class="min-h-dvh overflow-x-clip">
+  <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:text-white">Aller au contenu</a>
+  <div id="progress" class="fixed inset-x-0 top-0 z-[70] h-[3px] bg-gradient-to-r from-primary via-cyan to-primary" aria-hidden="true"></div>
+
+{{> header}}
+
+  <main id="contenu">
+{{content}}
+  </main>
+
+{{> footer}}
+{{> floating}}
+</body>
+</html>

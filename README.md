@@ -1,0 +1,116 @@
+# JBDigit — site officiel
+
+Site statique (HTML + Tailwind CSS v4 + JavaScript léger, sans framework). Le dossier `dist/` contient le site final, prêt à être mis en ligne sur n'importe quel hébergement (cPanel, Netlify, Vercel, GitHub Pages…).
+
+## 1. Personnaliser les coordonnées
+
+Ouvrez **`config.json`** et remplacez au minimum :
+
+| Clé | Rôle |
+|---|---|
+| `whatsapp` | Numéro au format international **sans +** (ex. `22901XXXXXXXX`) : utilisé par tous les boutons WhatsApp |
+| `phone_display` / `phone_e164` | Numéro affiché / numéro au format `+229…` (données structurées) |
+| `email` | Adresse de contact |
+| `url` | Domaine définitif (canonical, sitemap, Open Graph) |
+| `street`, `hours`, réseaux sociaux | Optionnels |
+| `ga_id` | Identifiant Google Analytics (`G-XXXX`) : le bandeau cookies n'apparaît que s'il est renseigné |
+
+Complétez aussi les informations légales (RCCM, IFU, hébergeur) dans `src/pages/mentions-legales.html`.
+
+## 2. Générer le site
+
+L'outil Tailwind (`tools/tailwindcss`, 80 Mo) n'est pas dans le dépôt Git. Sur un nouvel ordinateur (Mac Apple Silicon),
+téléchargez-le une fois :
+
+```bash
+curl -L -o tools/tailwindcss https://github.com/tailwindlabs/tailwindcss/releases/download/v4.3.5/tailwindcss-macos-arm64 && chmod +x tools/tailwindcss
+```
+
+Puis :
+
+```bash
+perl build.pl
+```
+
+Assemble les pages, génère `sitemap.xml`, `robots.txt` et le CSS Tailwind minifié dans `dist/`.
+
+## 3. Prévisualiser en local
+
+```bash
+perl tools/serve.pl
+```
+
+Puis ouvrez http://localhost:4321
+
+## Structure
+
+```
+config.json            coordonnées de l'agence
+build.pl               assemblage du site -> dist/
+src/layout.html        gabarit commun (<head>, SEO, schéma de l'agence)
+src/partials/          blocs réutilisés (header, footer, tarifs, méthode, portfolio, formulaire…)
+src/pages/             une page = un fichier (front matter : title, description, path…)
+src/styles/app.css     thème Tailwind + animations
+src/assets/js/main.js  animations et interactions
+src/assets/img/        visuels (maquettes SVG, favicon, image de partage)
+tools/mockups.pl       régénère les maquettes SVG
+tools/tailwindcss      CLI Tailwind autonome (non mis en ligne)
+```
+
+## Pages
+
+| URL | Mot-clé principal |
+|---|---|
+| `/` | agence digitale Bénin |
+| `/creation-site-vitrine-benin/` | création site vitrine Bénin / Cotonou |
+| `/creation-site-ecommerce-benin/` | création site e-commerce Bénin, Mobile Money |
+| `/referencement-seo-benin/` | référencement naturel / agence SEO Cotonou |
+| `/realisations/` | portfolio |
+| `/contact/` | devis site web Bénin |
+
+## Vidéos publicitaires (Reels, TikTok, Stories)
+
+Vidéos verticales MP4 1080 × 1920, 30 i/s, avec **voix off** (voix française « Thomas » du Mac), **musique originale**
+et **effets sonores** calés sur les animations. Tout est généré sur le Mac : aucun droit d'auteur à gérer.
+Le serveur local doit tourner (`perl tools/serve.pl`) : les écrans des vidéos affichent le vrai site.
+
+```bash
+perl tools/video/video.pl                       # rend toutes les vidéos dans exports/videos/
+perl tools/video/video.pl 2-boutique-en-ligne   # rend une seule vidéo (environ 8 min)
+perl tools/video/video.pl 2-boutique-en-ligne --son   # refait seulement le son, si textes et voix n'ont pas changé
+JBDIGIT_VOIX="Jacques" perl tools/video/video.pl   # autre voix (liste : say -v '?' | grep fr_)
+perl tools/video/video.pl 1-site-vitrine --frame 3 12.5   # images de contrôle, sans rendre la vidéo
+```
+
+**Créer une nouvelle vidéo** : copier un fichier de `tools/video/videos/`, le renommer (ex. `5-promo-noel.pl`)
+et modifier les textes. Chaque scène s'écrit `[type => durée en secondes, { paramètres }]` ;
+dans les textes, `*mot*` ou `*plusieurs mots*` passe en bleu.
+
+- **Voix off** : ajouter `voice => 'phrase lue'` dans les paramètres d'une scène. La scène s'allonge toute seule si la phrase est plus
+  longue que sa durée. Écrire les mots normalement (WhatsApp, JBDigit…) : leur prononciation est corrigée par la liste `@SAY_AS`
+  de `tools/video/video.pl`, où l'on peut ajouter d'autres mots mal lus. Écrire le numéro en toutes lettres, sans virgules.
+- **Ta propre voix** : enregistre chaque phrase de `voix-off/<vidéo>/texte-a-lire.txt` (app Dictaphone du Mac ou de l'iPhone),
+  nomme les fichiers `01.m4a`, `02.m4a`… et dépose-les dans ce même dossier, puis relance la vidéo. Les blancs sont coupés et le
+  volume ajusté automatiquement ; une phrase sans fichier garde la voix du Mac. `perl tools/video/video.pl --textes` recrée les fiches.
+- **Musique** : `music => 'vitrine'` (pop électro), `'boutique'` (afro / amapiano), `'seo'` (électro tech) ou `'agence'` (électro énergique).
+  Les effets sonores (clavier, bulles WhatsApp, paiement, whoosh…) sont ajoutés automatiquement selon le type de scène.
+
+| Type de scène | Ce qu'elle montre | Paramètres |
+|---|---|---|
+| `search` | recherche Google sur téléphone + accroche | `query`, `alert`, `text` |
+| `text` | une phrase plein écran | `text`, `size`, `top`, `sub` |
+| `checklist` | liste à cocher (ou à barrer avec `cross => 1`) | `title`, `items` |
+| `sketch` | croquis qui devient un vrai site | `image`, `l1`, `l2` |
+| `carousel` | exemples de sites qui défilent | `images`, `texts` |
+| `devices` | le site JBDigit sur ordinateur + téléphone, mots qui tournent | `text`, `words` |
+| `services` | cartes de services | `title`, `items` (`[icône, titre, détail]`) |
+| `steps` | étapes numérotées | `title`, `items` |
+| `stat` | prix ou chiffre mis en avant | `pre`, `big`, `post` |
+| `chat` | conversation WhatsApp | `msgs` (`['in', …]` client, `['out', …]` JBDigit), `text`, `gap` |
+| `checkout` | commande + paiement Mobile Money sur mobile | `text` |
+| `ranking` | une entreprise qui grimpe dans Google | `query`, `name`, `text` |
+| `growth` | courbe de croissance | `text`, `labels` |
+| `cta` | logo, appel à l'action, numéro WhatsApp | `l1`, `l2`, `sub` |
+
+Images disponibles pour `sketch` et `carousel` : `src/assets/img/exemples/exemple-*.jpg`.
+Le numéro WhatsApp et le logo viennent de `config.json` et du site.

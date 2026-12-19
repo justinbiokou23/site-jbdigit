@@ -1,0 +1,12 @@
+Phrases à enregistrer pour la vidéo « 3-referencement-google »
+Un fichier par phrase, nommé avec son numéro (01.m4a, 02.m4a…), à déposer dans ce dossier.
+Parle avec énergie, sans pause au début ni à la fin. Puis relance : perl tools/video/video.pl 3-referencement-google
+
+01  Si tu n'es pas sur la première page de Google…
+02  tes clients vont chez tes concurrents.
+03  On t'aide à grimper dans les résultats Google.
+04  Audit, fiche Google, contenus optimisés, et un rapport chaque mois.
+05  Plus de visites, plus d'appels, plus de demandes sur WhatsApp.
+06  Pour les artisans, commerces, cabinets, restaurants et PME du Bénin.
+07  Le référencement travaille pour toi, jour et nuit.
+08  Deviens visible sur Google avec JBDigit : 01 97 30 79 77.

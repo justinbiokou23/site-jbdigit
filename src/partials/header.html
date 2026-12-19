@@ -1,0 +1,54 @@
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-transparent">
+    <div class="container-x flex h-[4.5rem] items-center justify-between gap-6">
+      <a href="/" class="group relative z-[60] flex items-center gap-2.5" aria-label="JBDigit, retour à l'accueil">
+        {{> logo-mark}}
+        <span class="font-display text-[1.35rem] font-extrabold tracking-tight">JB<span class="text-primary transition-colors duration-500 group-hover:text-cyan">DIGIT</span></span>
+      </a>
+
+      <nav aria-label="Navigation principale" class="hidden lg:block">
+        <ul class="flex items-center gap-8 text-[0.92rem] font-medium text-fg/80">
+          <li><a class="nav-link transition-colors hover:text-fg" href="/"{{active:accueil}}>Accueil</a></li>
+          <li class="group/dd relative">
+            <a class="nav-link inline-flex items-center gap-1 transition-colors hover:text-fg" href="/#services"{{active:services}}>Services {{icon:chevron-down:size-4 transition-transform duration-500 group-hover/dd:rotate-180}}</a>
+            <div class="invisible absolute top-full left-1/2 w-[22rem] -translate-x-1/2 translate-y-3 pt-4 opacity-0 transition-all duration-500 ease-[var(--ease-out-expo)] group-focus-within/dd:visible group-focus-within/dd:translate-y-0 group-focus-within/dd:opacity-100 group-hover/dd:visible group-hover/dd:translate-y-0 group-hover/dd:opacity-100">
+              <ul class="rounded-3xl border border-line bg-card/95 p-2 shadow-[var(--shadow-elevated)] backdrop-blur-xl">
+                <li><a href="/creation-site-vitrine-benin/" class="group/i flex gap-3.5 rounded-2xl p-3 transition-colors hover:bg-white/5"><span class="grid size-10 place-items-center rounded-xl bg-primary/12 text-primary transition-transform duration-500 group-hover/i:scale-110">{{icon:layout}}</span><span><span class="block font-semibold text-fg">Site vitrine</span><span class="text-sm text-muted">Présenter votre activité avec impact</span></span></a></li>
+                <li><a href="/creation-site-ecommerce-benin/" class="group/i flex gap-3.5 rounded-2xl p-3 transition-colors hover:bg-white/5"><span class="grid size-10 place-items-center rounded-xl bg-cyan/12 text-cyan transition-transform duration-500 group-hover/i:scale-110">{{icon:cart}}</span><span><span class="block font-semibold text-fg">Site e-commerce</span><span class="text-sm text-muted">Vendre en ligne avec Mobile Money</span></span></a></li>
+                <li><a href="/referencement-seo-benin/" class="group/i flex gap-3.5 rounded-2xl p-3 transition-colors hover:bg-white/5"><span class="grid size-10 place-items-center rounded-xl bg-gold/12 text-gold transition-transform duration-500 group-hover/i:scale-110">{{icon:trending-up}}</span><span><span class="block font-semibold text-fg">SEO &amp; référencement</span><span class="text-sm text-muted">Être trouvé sur Google</span></span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a class="nav-link transition-colors hover:text-fg" href="/realisations/"{{active:realisations}}>Réalisations</a></li>
+          <li><a class="nav-link transition-colors hover:text-fg" href="/#tarifs">Tarifs</a></li>
+          <li><a class="nav-link transition-colors hover:text-fg" href="/#methode">Méthode</a></li>
+          <li><a class="nav-link transition-colors hover:text-fg" href="/contact/"{{active:contact}}>Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="relative z-[60] flex items-center gap-3">
+        <a href="{{wa:Bonjour JBDigit, je souhaite parler de mon projet.}}" class="btn btn-wa btn-sm hidden sm:inline-flex" target="_blank" rel="noopener" data-magnetic>{{icon:whatsapp:size-4}} WhatsApp</a>
+        <button type="button" id="menu-toggle" class="grid size-11 place-items-center rounded-full border border-line-2 bg-white/[.04] backdrop-blur transition-colors hover:border-primary/60 hover:bg-primary/10 lg:hidden" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+          <span class="burger flex w-5 flex-col items-end gap-[4px]" aria-hidden="true"><span class="h-[2px] w-full rounded bg-fg"></span><span class="h-[2px] w-full rounded bg-fg"></span><span class="h-[2px] w-3/5 rounded bg-fg"></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="menu" class="fixed inset-0 z-[55] overflow-y-auto bg-bg/98 backdrop-blur-2xl lg:hidden" aria-hidden="true">
+    <div class="glow -top-32 -right-32 size-96 bg-primary/25" aria-hidden="true"></div>
+    <nav aria-label="Menu mobile" class="container-x relative flex min-h-full flex-col pt-28 pb-10">
+      <ul class="space-y-1 font-display text-[2rem] leading-tight font-bold sm:text-5xl">
+        <li class="menu-item" style="--i:0"><a href="/" class="flex items-center justify-between border-b border-line py-3.5 transition-colors hover:text-primary">Accueil <span class="text-sm font-sans font-medium text-muted">01</span></a></li>
+        <li class="menu-item" style="--i:1"><a href="/creation-site-vitrine-benin/" class="flex items-center justify-between border-b border-line py-3.5 transition-colors hover:text-primary">Site vitrine <span class="text-sm font-sans font-medium text-muted">02</span></a></li>
+        <li class="menu-item" style="--i:2"><a href="/creation-site-ecommerce-benin/" class="flex items-center justify-between border-b border-line py-3.5 transition-colors hover:text-primary">Site e-commerce <span class="text-sm font-sans font-medium text-muted">03</span></a></li>
+        <li class="menu-item" style="--i:3"><a href="/referencement-seo-benin/" class="flex items-center justify-between border-b border-line py-3.5 transition-colors hover:text-primary">SEO &amp; référencement <span class="text-sm font-sans font-medium text-muted">04</span></a></li>
+        <li class="menu-item" style="--i:4"><a href="/realisations/" class="flex items-center justify-between border-b border-line py-3.5 transition-colors hover:text-primary">Réalisations <span class="text-sm font-sans font-medium text-muted">05</span></a></li>
+        <li class="menu-item" style="--i:5"><a href="/#tarifs" class="flex items-center justify-between border-b border-line py-3.5 transition-colors hover:text-primary">Tarifs <span class="text-sm font-sans font-medium text-muted">06</span></a></li>
+        <li class="menu-item" style="--i:6"><a href="/contact/" class="flex items-center justify-between border-b border-line py-3.5 transition-colors hover:text-primary">Contact <span class="text-sm font-sans font-medium text-muted">07</span></a></li>
+      </ul>
+      <div class="menu-item mt-auto pt-10" style="--i:7">
+        <a href="{{wa:Bonjour JBDigit, je souhaite parler de mon projet.}}" class="btn btn-wa w-full" target="_blank" rel="noopener">{{icon:whatsapp}} Parler de mon projet sur WhatsApp</a>
+        <p class="mt-5 text-center text-sm text-muted">{{site.phone_display}} · {{site.email}}</p>
+      </div>
+    </nav>
+  </div>
