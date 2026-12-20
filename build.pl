@@ -35,6 +35,18 @@ my $date = strftime('%Y-%m-%d', localtime);
 my $year = strftime('%Y', localtime);
 my $build = strftime('%Y%m%d%H%M', localtime);
 (my $base = $site->{url}) =~ s{/+$}{};
+# Sous-dossier du site (ex. /site-jbdigit sur GitHub Pages) : vide sur un vrai domaine
+my ($prefix) = $base =~ m{^https?://[^/]+(/.*)?$};
+$prefix //= "";
+
+# Préfixe les chemins absolus (/assets/…, /contact/…) quand le site vit dans un sous-dossier
+sub prefix_paths {
+  my ($html) = @_;
+  return $html unless length $prefix;
+  $html =~ s{\b(href|src)="/(?!/)}{$1="$prefix/}g;
+  $html =~ s{(srcset=")([^"]*)}{$1 . join(", ", map { s{^/(?!/)}{$prefix/}r } split /,\s*/, $2)}ge;
+  return $html;
+}
 
 # --------------------------------------------------------------------- icônes
 my %ICON = (
@@ -160,6 +172,7 @@ for my $file (sort glob 'src/pages/*.html') {
   my $html = $layout;
   $html =~ s/\{\{content\}\}/$src/;
   $html = render($html, \%page);
+  $html = prefix_paths($html);
   if ($html =~ /\{\{[^}]*\}\}/) { warn "Attention : balise non résolue dans $file : $&\n"; }
 
   my $out = $page{path} eq '/' ? "$DIST/index.html"
@@ -193,6 +206,17 @@ sub copy_tree {
 }
 copy_tree('src/assets', "$DIST/assets");
 copy_tree('src/static', $DIST);
+if (length $prefix) {
+  my $m = slurp("$DIST/site.webmanifest");
+  $m =~ s{"/}{"$prefix/}g;
+  spew("$DIST/site.webmanifest", $m);
+}
+if (length $prefix) {
+  my $js = slurp("$DIST/assets/js/main.js");
+  $js =~ s{url: '/}{url: '$prefix/}g;
+  spew("$DIST/assets/js/main.js", $js);
+}
+spew("$DIST/.nojekyll", "");   # GitHub Pages : servir les fichiers tels quels
 
 # --------------------------------------------------------------- Tailwind CSS
 my $tw = './tools/tailwindcss';

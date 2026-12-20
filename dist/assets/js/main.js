@@ -220,9 +220,9 @@
     const answers = {};
     const result = $('#quiz-result', quiz);
     const services = {
-      vitrine: { name: 'Site vitrine', url: '/creation-site-vitrine-benin/', text: "Un site vitrine professionnel pour présenter votre activité, rassurer vos prospects et recevoir des demandes de devis par WhatsApp ou formulaire." },
-      ecommerce: { name: 'Site e-commerce', url: '/creation-site-ecommerce-benin/', text: "Une boutique en ligne avec catalogue, panier et paiement Mobile Money ou à la livraison pour vendre 24h/24, partout au Bénin." },
-      seo: { name: 'SEO & référencement', url: '/referencement-seo-benin/', text: "Un accompagnement SEO pour apparaître sur Google quand vos clients recherchent vos services à Cotonou et au Bénin." },
+      vitrine: { name: 'Site vitrine', url: '/site-jbdigit/creation-site-vitrine-benin/', text: "Un site vitrine professionnel pour présenter votre activité, rassurer vos prospects et recevoir des demandes de devis par WhatsApp ou formulaire." },
+      ecommerce: { name: 'Site e-commerce', url: '/site-jbdigit/creation-site-ecommerce-benin/', text: "Une boutique en ligne avec catalogue, panier et paiement Mobile Money ou à la livraison pour vendre 24h/24, partout au Bénin." },
+      seo: { name: 'SEO & référencement', url: '/site-jbdigit/referencement-seo-benin/', text: "Un accompagnement SEO pour apparaître sur Google quand vos clients recherchent vos services à Cotonou et au Bénin." },
     };
     const notes = {
       site: ' Comme vous avez déjà un site, nous commençons par analyser votre site actuel pour savoir s’il faut l’optimiser ou le refaire.',

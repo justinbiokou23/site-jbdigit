@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://www.jbdigit.com/sitemap.xml
+Sitemap: https://justinbiokou23.github.io/site-jbdigit/sitemap.xml
