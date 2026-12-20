@@ -11,7 +11,7 @@ Ouvrez **`config.json`** et remplacez au minimum :
 | `whatsapp` | Numéro au format international **sans +** (ex. `22901XXXXXXXX`) : utilisé par tous les boutons WhatsApp |
 | `phone_display` / `phone_e164` | Numéro affiché / numéro au format `+229…` (données structurées) |
 | `email` | Adresse de contact |
-| `url` | Domaine définitif (canonical, sitemap, Open Graph) |
+| `url` | Adresse du site (canonical, sitemap, Open Graph). Aujourd'hui `https://justinbiokou23.github.io/site-jbdigit` : le sous-dossier est ajouté automatiquement aux liens. Avec un vrai domaine, mettez `https://www.votredomaine.com` |
 | `street`, `hours`, réseaux sociaux | Optionnels |
 | `ga_id` | Identifiant Google Analytics (`G-XXXX`) : le bandeau cookies n'apparaît que s'il est renseigné |
 
@@ -40,7 +40,17 @@ Assemble les pages, génère `sitemap.xml`, `robots.txt` et le CSS Tailwind mini
 perl tools/serve.pl
 ```
 
-Puis ouvrez http://localhost:4321
+Puis ouvrez http://localhost:4321 (redirige vers le sous-dossier du site s'il y en a un)
+
+## 4. Mettre en ligne (GitHub Pages)
+
+Le site en ligne est la branche `gh-pages`, qui contient uniquement le dossier `dist/`. Après `perl build.pl` et un commit sur `main` :
+
+```bash
+git push origin main && git push -f origin `git subtree split --prefix dist main`:refs/heads/gh-pages
+```
+
+Adresse : https://justinbiokou23.github.io/site-jbdigit/ (mise à jour en 1 à 2 minutes).
 
 ## Structure
 

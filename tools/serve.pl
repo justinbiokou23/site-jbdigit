@@ -12,6 +12,9 @@ my $root = dirname(dirname(abs_path(__FILE__))) . '/dist';
 my $lan  = grep { $_ eq '--lan' } @ARGV;
 my ($port) = grep { /^\d+$/ } @ARGV;
 $port //= 4321;
+# sous-dossier éventuel (url de config.json, ex. /site-jbdigit sur GitHub Pages)
+my $prefix = "";
+if (open my $cf, "<", dirname($root) . "/config.json") { local $/; my ($u) = <$cf> =~ /"url"\s*:\s*"([^"]*)"/; ($prefix) = ($u // "") =~ m{^https?://[^/]+(/[^"]*?)/*$}; $prefix //= ""; }
 my %mime = (html => 'text/html; charset=utf-8', css => 'text/css; charset=utf-8', js => 'text/javascript; charset=utf-8',
   svg => 'image/svg+xml', png => 'image/png', jpg => 'image/jpeg', jpeg => 'image/jpeg', webp => 'image/webp', avif => 'image/avif',
   ico => 'image/x-icon', xml => 'application/xml; charset=utf-8', txt => 'text/plain; charset=utf-8', json => 'application/json',
@@ -39,6 +42,10 @@ while (my $c = $srv->accept) {
   $path //= '/';
   $path =~ s/%([0-9A-Fa-f]{2})/chr hex $1/ge;
   $path =~ s{\.\.}{}g;
+  if (length $prefix) {
+    if ($path eq "/" || $path eq $prefix) { print $c "HTTP/1.1 302 Found\r\nLocation: $prefix/\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"; close $c; next; }
+    $path =~ s{^\Q$prefix\E(?=/)}{};
+  }
   my $f = "$root$path";
   if (-d $f && $path !~ m{/$}) { print $c "HTTP/1.1 301 Moved\r\nLocation: $path/\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"; close $c; next; }
   $f .= 'index.html' if -d $f;
