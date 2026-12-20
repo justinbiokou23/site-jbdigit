@@ -52,6 +52,9 @@
 
 /* -------------------------------------------------------------------- base */
 @layer base {
+  /* rien ne doit dépasser la largeur de l'écran (halos décoratifs, animations) */
+  html, body { overflow-x: hidden; overflow-x: clip; max-width: 100%; }
+  main, footer, .section { overflow-x: clip; }
   html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
   body {
     @apply bg-bg font-sans text-fg antialiased;
