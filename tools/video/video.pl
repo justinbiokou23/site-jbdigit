@@ -411,8 +411,16 @@ CSS
 
 # ------------------------------------------------------------------ assemblage et rendu
 # ------------------------------------------------------------------ voix off (synthèse vocale macOS)
-my $VOICE = $ENV{JBDIGIT_VOIX} // 'Thomas';   # autre voix : JBDIGIT_VOIX="Jacques" perl tools/video/video.pl
-my $RATE  = 198;                               # mots par minute
+# Voix off. « naturelle-1/2/3 » = voix Siri du Mac (bien plus humaines), sinon une voix de « say » (Thomas, Jacques…)
+#   JBDIGIT_VOIX=naturelle-1 perl tools/video/video.pl 2-boutique-en-ligne
+my %NATURAL = (
+  'naturelle-1' => 'com.apple.siri.natural.Daniel',
+  'naturelle-2' => 'com.apple.siri.natural.fr-FR-C',
+  'naturelle-3' => 'com.apple.ttsbundle.gryphon-neural_fr-FR-D_fr-FR_premium',
+);
+my $VOICE = $ENV{JBDIGIT_VOIX} // 'Thomas';
+my $RATE  = 198;                               # mots par minute (voix « say »)
+my $NRATE = $ENV{JBDIGIT_DEBIT} // 0.5;          # débit des voix naturelles (0,5 = normal)
 # Prononciation : la voix lit mal certains mots, on les lui écrit comme ils se disent.
 # Dans les scénarios, on écrit les mots normalement (WhatsApp, JBDigit…).
 my @SAY_AS = (
@@ -424,13 +432,23 @@ sub voice_clip {
   my ($text) = @_;
   $text =~ s/$_->[0]/$_->[1]/g for @SAY_AS;
   require Digest::MD5; require Encode;
-  my $id = Digest::MD5::md5_hex(Encode::encode('UTF-8', "$VOICE|$RATE|$text"));
+  my $id = Digest::MD5::md5_hex(Encode::encode('UTF-8', "$VOICE|$RATE|$NRATE|$text"));
   my $wav = "$dir/build/voix/$id.wav";
   unless (-s $wav) {
     mkdir "$dir/build/voix";
     my $aiff = "$dir/build/voix/$id.aiff";
-    system('say', '-v', $VOICE, '-r', $RATE, '-o', $aiff, '--', Encode::encode('UTF-8', $text)) == 0 or die "Synthèse vocale impossible (voix « $VOICE »)\n";
-    system('afconvert', '-f', 'WAVE', '-d', 'LEI16@44100', '-c', '1', $aiff, $wav) == 0 or die "Conversion audio impossible\n";
+    if (my $vid = $NATURAL{$VOICE}) {
+      $aiff = "$dir/build/voix/$id.caf";
+      open my $jf, '>:encoding(UTF-8)', "$dir/build/voix/$id.tsv" or die $!;
+      print $jf join("\t", $vid, $NRATE, 1.0, $text, $aiff), "\n"; close $jf;
+      system("swift \"$dir/tts.swift\" \"$dir/build/voix/$id.tsv\" >/dev/null 2>&1");
+      unlink "$dir/build/voix/$id.tsv";
+      # voix naturelle : blancs coupés et volume remis à niveau, comme une voix enregistrée
+      (-s $aiff && tidy_wav($aiff, $wav)) or die "Synthèse vocale impossible (voix « $VOICE »)\n";
+    } else {
+      system('say', '-v', $VOICE, '-r', $RATE, '-o', $aiff, '--', Encode::encode('UTF-8', $text)) == 0 or die "Synthèse vocale impossible (voix « $VOICE »)\n";
+      system('afconvert', '-f', 'WAVE', '-d', 'LEI16@44100', '-c', '1', $aiff, $wav) == 0 or die "Conversion audio impossible\n";
+    }
     unlink $aiff;
   }
   my ($secs) = `afinfo "$wav"` =~ /estimated duration: ([\d.]+)/;
@@ -476,26 +494,32 @@ sub own_voice {
   my $wav = "$dir/build/voix/perso-$id.wav";
   unless (-s $wav) {
     mkdir "$dir/build/voix";
-    my $tmp = "$dir/build/voix/perso-$id-brut.wav";
-    system('afconvert', '-f', 'WAVE', '-d', 'LEI16@44100', '-c', '1', $src, $tmp) == 0 or die "Impossible de lire ton enregistrement : $src\n";
-    # coupe les blancs au début et à la fin, puis remet le volume à niveau
-    open my $f, '<:raw', $tmp or die; local $/; my $d = <$f>; close $f; unlink $tmp;
-    my $p = index($d, 'data'); my $len = unpack('V', substr($d, $p + 4, 4));
-    my @s = unpack('s<*', substr($d, $p + 8, $len));
-    my $peak = 1; $peak < abs($_) and $peak = abs($_) for @s;
-    my $thr = $peak * .06; my ($a, $b) = (0, $#s);
-    $a++ while $a < $#s && abs($s[$a]) < $thr;
-    $b-- while $b > $a && abs($s[$b]) < $thr;
-    $a = $a > 4410 ? $a - 4410 : 0; $b = $b + 6615 < $#s ? $b + 6615 : $#s;   # garde 0,1 s avant et 0,15 s après
-    my $g = 29000 / $peak;
-    my $pcm = pack('s<*', map { my $x = int($s[$_] * $g); $x > 32767 ? 32767 : $x < -32768 ? -32768 : $x } $a .. $b);
-    open my $o, '>:raw', $wav or die;
-    print $o 'RIFF', pack('V', 36 + length $pcm), 'WAVEfmt ', pack('VvvVVvv', 16, 1, 1, 44100, 88200, 2, 16), 'data', pack('V', length $pcm), $pcm;
-    close $o;
+    tidy_wav($src, $wav) or die "Impossible de lire ton enregistrement : $src\n";
   }
   my ($secs) = `afinfo "$wav"` =~ /estimated duration: ([\d.]+)/;
   print "  voix perso : ", $src =~ s{.*/voix-off/}{voix-off/}r, "\n";
   return ($wav, $secs // 0);
+}
+
+# Convertit en WAV 44,1 kHz mono, coupe les blancs du début et de la fin, remet le volume à niveau
+sub tidy_wav {
+  my ($src, $wav) = @_;
+  my $tmp = "$wav.brut.wav";
+  system('afconvert', '-f', 'WAVE', '-d', 'LEI16@44100', '-c', '1', $src, $tmp) == 0 or return 0;
+  open my $f, '<:raw', $tmp or return 0; local $/; my $d = <$f>; close $f; unlink $tmp;
+  my $p = index($d, 'data'); my $len = unpack('V', substr($d, $p + 4, 4));
+  my @s = unpack('s<*', substr($d, $p + 8, $len));
+  my $peak = 1; $peak < abs($_) and $peak = abs($_) for @s;
+  my $thr = $peak * .06; my ($a, $b) = (0, $#s);
+  $a++ while $a < $#s && abs($s[$a]) < $thr;
+  $b-- while $b > $a && abs($s[$b]) < $thr;
+  $a = $a > 4410 ? $a - 4410 : 0; $b = $b + 6615 < $#s ? $b + 6615 : $#s;   # garde 0,1 s avant et 0,15 s après
+  my $g = 29000 / $peak;
+  my $pcm = pack('s<*', map { my $x = int($s[$_] * $g); $x > 32767 ? 32767 : $x < -32768 ? -32768 : $x } $a .. $b);
+  open my $o, '>:raw', $wav or return 0;
+  print $o 'RIFF', pack('V', 36 + length $pcm), 'WAVEfmt ', pack('VvvVVvv', 16, 1, 1, 44100, 88200, 2, 16), 'data', pack('V', length $pcm), $pcm;
+  close $o;
+  return 1;
 }
 
 # Fiche des phrases à enregistrer : voix-off/<nom>/texte-a-lire.txt

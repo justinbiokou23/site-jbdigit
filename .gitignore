@@ -21,3 +21,4 @@ voix-off/**/*.caf
 
 # Réglages locaux de Claude Code
 .claude/
+exports/voix-test/

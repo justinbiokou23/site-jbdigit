@@ -105,6 +105,17 @@ dans les textes, `*mot*` ou `*plusieurs mots*` passe en bleu.
 - **Ta propre voix** : enregistre chaque phrase de `voix-off/<vidéo>/texte-a-lire.txt` (app Dictaphone du Mac ou de l'iPhone),
   nomme les fichiers `01.m4a`, `02.m4a`… et dépose-les dans ce même dossier, puis relance la vidéo. Les blancs sont coupés et le
   volume ajusté automatiquement ; une phrase sans fichier garde la voix du Mac. `perl tools/video/video.pl --textes` recrée les fiches.
+  Plus simple : **un seul enregistrement** avec ~2 s de pause entre les phrases, débruité puis découpé automatiquement :
+
+  ```bash
+  afconvert -f WAVE -d LEI16@44100 -c 1 ~/Downloads/Boutique.m4a /tmp/brut.wav
+  swift tools/video/debruit.swift /tmp/brut.wav /tmp/propre.wav        # réduit le souffle / bruit de fond (3e argument : force, 1 par défaut)
+  perl tools/video/decoupe.pl /tmp/propre.wav 7 voix-off/2-boutique-en-ligne   # 7 = nombre de phrases
+  ```
+
+  Les enregistrements restent sur le Mac : ils sont exclus du dépôt Git (public).
+- **Voix naturelles du Mac** (voix Siri, plus humaines que « say ») : `JBDIGIT_VOIX=naturelle-1` (homme, grave), `naturelle-2`
+  ou `naturelle-3` (neurale, la plus récente) ; débit avec `JBDIGIT_DEBIT=0.5`. Lues par `tools/video/tts.swift`.
 - **Musique** : `music => 'vitrine'` (pop électro), `'boutique'` (afro / amapiano), `'seo'` (électro tech) ou `'agence'` (électro énergique).
   Les effets sonores (clavier, bulles WhatsApp, paiement, whoosh…) sont ajoutés automatiquement selon le type de scène.
 
