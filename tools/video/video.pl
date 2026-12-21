@@ -236,7 +236,7 @@ sub scene_cta {
     . qq{<div class="big" style="top:600px;font-size:100px">} . words($p->{l1}, $t + .45, .2) . '<br>' . words($p->{l2}, $t + .8, .2) . '</div>'
     . sub_($p->{sub} // 'Devis gratuit sur WhatsApp', 1010, $t + 1.15)
     . qq{<div class="wa" style="animation:wa .7s cubic-bezier(.2,1.5,.4,1) } . d($t + 1.4) . ',beat 1s ease-in-out ' . d($t + 2.2) . ' 3"><span class="ic">' . icon('whatsapp') . "</span>$PHONE</div>"
-    . '<div class="handles">' . join('', map { qq{<span style="animation-delay:} . d($t + 1.8 + .15 * $_->[2]) . '">' . icon($_->[0]) . " $_->[1]</span>" } (['instagram', '@jbdigit_', 0], ['tiktok', '@jb231202', 1], ['facebook', 'JBdigit', 2])) . '</div>';
+    . '<div class="handles">' . join('', map { qq{<span style="animation-delay:} . d($t + 1.8 + .15 * $_->[2]) . '">' . icon($_->[0]) . " $_->[1]</span>" } (['instagram', '@jbdigit_', 0], ['tiktok', '@jbdigit23', 1], ['facebook', 'JBdigit', 2])) . '</div>';
 }
 
 # ------------------------------------------------------------------ scènes « pro » (design avancé, styles dans pro.css)
