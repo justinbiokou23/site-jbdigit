@@ -1,0 +1,14 @@
+{
+  "name": "JBDigit – Agence digitale au Bénin",
+  "short_name": "JBDigit",
+  "lang": "fr",
+  "start_url": "/site-jbdigit/",
+  "display": "standalone",
+  "background_color": "#0b1122",
+  "theme_color": "#0b1122",
+  "icons": [
+    { "src": "/site-jbdigit/assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/site-jbdigit/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/site-jbdigit/assets/img/logo-jbdigit.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

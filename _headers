@@ -1,0 +1,3 @@
+# Cloudflare Pages : en-têtes HTTP
+/assets/*
+  Cache-Control: public, max-age=86400
