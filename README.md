@@ -45,7 +45,6 @@ Puis ouvrez http://localhost:4321 (redirige vers le sous-dossier du site s'il y 
 ## 4. Mettre en ligne
 
 - **Cloudflare Pages** (site principal, sans badge) : https://jbdigit.pages.dev/. Relié au dépôt GitHub : chaque `git push` sur `main` publie le dossier `dist/` (projet « jbdigit », aucune commande de build, dossier de sortie `dist`). En-têtes dans `src/static/_headers`.
-- **Netlify** (ancien hébergement de dépannage) : https://jbdigit.netlify.app/, même principe via `netlify.toml`. Pensez donc à lancer `perl build.pl` et à committer `dist/` avant de pousser.
 - **GitHub Pages** (copie) : https://justinbiokou23.github.io/site-jbdigit/. Construite à part, avec les liens dans le sous-dossier `/site-jbdigit` et la canonical vers l'adresse de `config.json` :
 
 ```bash

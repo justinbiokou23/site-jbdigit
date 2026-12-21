@@ -1,6 +1,6 @@
 #!/bin/sh
 # Copie du site sur GitHub Pages (https://justinbiokou23.github.io/site-jbdigit/)
-# Le site principal est sur Netlify (dossier dist/, liens à la racine) ; GitHub Pages
+# Le site principal est sur Cloudflare Pages (dossier dist/, liens à la racine) ; GitHub Pages
 # sert le même site dans le sous-dossier /site-jbdigit, d'où une construction à part.
 # Usage :  sh tools/publier-github-pages.sh
 set -e

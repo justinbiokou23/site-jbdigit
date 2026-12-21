@@ -1,3 +1,3 @@
-# Cloudflare Pages (et Netlify) : en-têtes HTTP
+# Cloudflare Pages : en-têtes HTTP
 /assets/*
   Cache-Control: public, max-age=86400
