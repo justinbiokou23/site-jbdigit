@@ -1,5 +1,5 @@
 {
-  "_A_COMPLETER": "url = adresse du site. Aujourd'hui GitHub Pages ; le jour où un domaine est acheté, mettre https://www.votredomaine.com puis relancer : perl build.pl",
+  "_A_COMPLETER": "url = adresse du site. Aujourd'hui Netlify (jbdigit.netlify.app) ; le jour où un domaine est acheté, mettre https://www.votredomaine.com puis relancer : perl build.pl",
   "name": "JBDigit",
   "legal_name": "JBDigit",
   "url": "https://jbdigit.netlify.app",

@@ -11,7 +11,7 @@ Ouvrez **`config.json`** et remplacez au minimum :
 | `whatsapp` | Numéro au format international **sans +** (ex. `22901XXXXXXXX`) : utilisé par tous les boutons WhatsApp |
 | `phone_display` / `phone_e164` | Numéro affiché / numéro au format `+229…` (données structurées) |
 | `email` | Adresse de contact |
-| `url` | Adresse du site (canonical, sitemap, Open Graph). Aujourd'hui `https://justinbiokou23.github.io/site-jbdigit` : le sous-dossier est ajouté automatiquement aux liens. Avec un vrai domaine, mettez `https://www.votredomaine.com` |
+| `url` | Adresse du site (canonical, sitemap, Open Graph). Aujourd'hui `https://jbdigit.netlify.app` ; s'il contient un sous-dossier, il est ajouté automatiquement aux liens. Avec un vrai domaine, mettez `https://www.votredomaine.com` |
 | `street`, `hours`, réseaux sociaux | Optionnels |
 | `ga_id` | Identifiant Google Analytics (`G-XXXX`) : le bandeau cookies n'apparaît que s'il est renseigné |
 
@@ -42,15 +42,18 @@ perl tools/serve.pl
 
 Puis ouvrez http://localhost:4321 (redirige vers le sous-dossier du site s'il y en a un)
 
-## 4. Mettre en ligne (GitHub Pages)
+## 4. Mettre en ligne
 
-Le site en ligne est la branche `gh-pages`, qui contient uniquement le dossier `dist/`. Après `perl build.pl` et un commit sur `main` :
+- **Netlify** (site principal) : https://jbdigit.netlify.app/. Relié au dépôt GitHub : chaque `git push` sur `main` publie le dossier `dist/` (voir `netlify.toml`, aucune compilation côté Netlify). Pensez donc à lancer `perl build.pl` et à committer `dist/` avant de pousser.
+- **GitHub Pages** (copie) : https://justinbiokou23.github.io/site-jbdigit/. Construite à part, avec les liens dans le sous-dossier `/site-jbdigit` et la canonical vers l'adresse de `config.json` :
 
 ```bash
-git push origin main && git push -f origin `git subtree split --prefix dist main`:refs/heads/gh-pages
+sh tools/publier-github-pages.sh
 ```
 
-Adresse : https://justinbiokou23.github.io/site-jbdigit/ (mise à jour en 1 à 2 minutes).
+- **Plus tard (Hostinger + domaine)** : mettre le domaine dans `url` de `config.json`, relancer `perl build.pl` et envoyer le contenu de `dist/` dans `public_html`.
+
+Variables de `build.pl` : `JBDIGIT_DIST` (dossier de sortie, `dist` par défaut) et `JBDIGIT_BASE_PATH` (sous-dossier des liens, déduit de `url` par défaut).
 
 ## Structure
 

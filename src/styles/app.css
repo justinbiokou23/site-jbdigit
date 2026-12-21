@@ -255,6 +255,8 @@
 
 /* Bouton WhatsApp flottant */
 .wa-float::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--color-wa); z-index: -1; animation: pulse-ring 2.6s var(--ease-out-expo) infinite; }
+/* Netlify (offre gratuite) ajoute un badge fixe en bas à droite : le bouton WhatsApp passe au-dessus */
+body:has(> #nl-badge-frame) .wa-float { bottom: 4.75rem; }
 
 /* Halo qui suit le curseur dans le hero */
 .cursor-glow { background: radial-gradient(600px circle at var(--cx, 60%) var(--cy, 30%), oklch(66% .17 250 / .14), transparent 45%); }
