@@ -30,7 +30,7 @@ sub slurp { my ($f) = @_; open my $fh, '<:encoding(UTF-8)', $f or die "$f: $!"; 
 sub spew  { my ($f, $c) = @_; make_path(dirname($f)); open my $fh, '>:encoding(UTF-8)', $f or die "$f: $!"; print $fh $c; close $fh; }
 
 my $site = JSON::PP->new->decode(slurp('config.json'));
-my $DIST = 'dist';
+my $DIST = $ENV{JBDIGIT_DIST} // 'dist';   # dossier de sortie (autre dossier pour la copie GitHub Pages)
 my $date = strftime('%Y-%m-%d', localtime);
 my $year = strftime('%Y', localtime);
 my $build = strftime('%Y%m%d%H%M', localtime);
@@ -38,6 +38,9 @@ my $build = strftime('%Y%m%d%H%M', localtime);
 # Sous-dossier du site (ex. /site-jbdigit sur GitHub Pages) : vide sur un vrai domaine
 my ($prefix) = $base =~ m{^https?://[^/]+(/.*)?$};
 $prefix //= "";
+# JBDIGIT_BASE_PATH : force le sous-dossier des liens (ex. /site-jbdigit pour la copie GitHub Pages)
+$prefix = $ENV{JBDIGIT_BASE_PATH} if defined $ENV{JBDIGIT_BASE_PATH};
+$prefix =~ s{/+$}{};
 
 # Préfixe les chemins absolus (/assets/…, /contact/…) quand le site vit dans un sous-dossier
 sub prefix_paths {

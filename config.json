@@ -2,7 +2,7 @@
   "_A_COMPLETER": "url = adresse du site. Aujourd'hui GitHub Pages ; le jour où un domaine est acheté, mettre https://www.votredomaine.com puis relancer : perl build.pl",
   "name": "JBDigit",
   "legal_name": "JBDigit",
-  "url": "https://justinbiokou23.github.io/site-jbdigit",
+  "url": "https://jbdigit.netlify.app",
   "whatsapp": "2290197307977",
   "phone_display": "+229 01 97 30 79 77",
   "phone_e164": "+2290197307977",
