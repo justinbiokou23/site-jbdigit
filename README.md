@@ -11,7 +11,7 @@ Ouvrez **`config.json`** et remplacez au minimum :
 | `whatsapp` | Numéro au format international **sans +** (ex. `22901XXXXXXXX`) : utilisé par tous les boutons WhatsApp |
 | `phone_display` / `phone_e164` | Numéro affiché / numéro au format `+229…` (données structurées) |
 | `email` | Adresse de contact |
-| `url` | Adresse du site (canonical, sitemap, Open Graph). Aujourd'hui `https://jbdigit.netlify.app` ; s'il contient un sous-dossier, il est ajouté automatiquement aux liens. Avec un vrai domaine, mettez `https://www.votredomaine.com` |
+| `url` | Adresse du site (canonical, sitemap, Open Graph). Aujourd'hui `https://jbdigit.pages.dev` ; s'il contient un sous-dossier, il est ajouté automatiquement aux liens. Avec un vrai domaine, mettez `https://www.votredomaine.com` |
 | `street`, `hours`, réseaux sociaux | Optionnels |
 | `ga_id` | Identifiant Google Analytics (`G-XXXX`) : le bandeau cookies n'apparaît que s'il est renseigné |
 
@@ -44,7 +44,8 @@ Puis ouvrez http://localhost:4321 (redirige vers le sous-dossier du site s'il y 
 
 ## 4. Mettre en ligne
 
-- **Netlify** (site principal) : https://jbdigit.netlify.app/. Relié au dépôt GitHub : chaque `git push` sur `main` publie le dossier `dist/` (voir `netlify.toml`, aucune compilation côté Netlify). Pensez donc à lancer `perl build.pl` et à committer `dist/` avant de pousser.
+- **Cloudflare Pages** (site principal, sans badge) : https://jbdigit.pages.dev/. Relié au dépôt GitHub : chaque `git push` sur `main` publie le dossier `dist/` (projet « jbdigit », aucune commande de build, dossier de sortie `dist`). En-têtes dans `src/static/_headers`.
+- **Netlify** (ancien hébergement de dépannage) : https://jbdigit.netlify.app/, même principe via `netlify.toml`. Pensez donc à lancer `perl build.pl` et à committer `dist/` avant de pousser.
 - **GitHub Pages** (copie) : https://justinbiokou23.github.io/site-jbdigit/. Construite à part, avec les liens dans le sous-dossier `/site-jbdigit` et la canonical vers l'adresse de `config.json` :
 
 ```bash

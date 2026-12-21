@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://jbdigit.netlify.app/sitemap.xml
+Sitemap: https://jbdigit.pages.dev/sitemap.xml
