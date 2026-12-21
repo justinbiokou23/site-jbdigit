@@ -101,7 +101,7 @@ dans les textes, `*mot*` ou `*plusieurs mots*` passe en bleu.
 
 - **Voix off** : ajouter `voice => 'phrase lue'` dans les paramètres d'une scène. La scène s'allonge toute seule si la phrase est plus
   longue que sa durée. Écrire les mots normalement (WhatsApp, JBDigit…) : leur prononciation est corrigée par la liste `@SAY_AS`
-  de `tools/video/video.pl`, où l'on peut ajouter d'autres mots mal lus. Écrire le numéro en toutes lettres, sans virgules.
+  de `tools/video/video.pl`, où l'on peut ajouter d'autres mots mal lus. Le numéro s'écrit en chiffres (01 97 30 79 77) : il est lu en toutes lettres.
 - **Ta propre voix** : enregistre chaque phrase de `voix-off/<vidéo>/texte-a-lire.txt` (app Dictaphone du Mac ou de l'iPhone),
   nomme les fichiers `01.m4a`, `02.m4a`… et dépose-les dans ce même dossier, puis relance la vidéo. Les blancs sont coupés et le
   volume ajusté automatiquement ; une phrase sans fichier garde la voix du Mac. `perl tools/video/video.pl --textes` recrée les fiches.
@@ -116,8 +116,17 @@ dans les textes, `*mot*` ou `*plusieurs mots*` passe en bleu.
   Les enregistrements restent sur le Mac : ils sont exclus du dépôt Git (public).
 - **Voix naturelles du Mac** (voix Siri, plus humaines que « say ») : `JBDIGIT_VOIX=naturelle-1` (homme, grave), `naturelle-2`
   ou `naturelle-3` (neurale, la plus récente) ; débit avec `JBDIGIT_DEBIT=0.5`. Lues par `tools/video/tts.swift`.
-- **Musique** : `music => 'vitrine'` (pop électro), `'boutique'` (afro / amapiano), `'seo'` (électro tech) ou `'agence'` (électro énergique).
+- **Musique** : `music => 'vitrine'` (pop électro), `'boutique'` ou `'afro'` (amapiano), `'seo'` ou `'pulse'` (électro tech),
+  `'agence'` ou `'sunny'` (pop énergique).
   Les effets sonores (clavier, bulles WhatsApp, paiement, whoosh…) sont ajoutés automatiquement selon le type de scène.
+- **Design « pro »** (vidéos 5 à 10) : ajouter `design => 'pro'` au scénario. On obtient une caméra qui dérive en 3D, des
+  transitions variées avec reflet lumineux, du grain, des **sous-titres** qui s'allument au rythme de la voix (texte de `voice`,
+  ou `caption` s'il faut l'écrire autrement) et, par scène, une étiquette en haut : `tag => 'ERREUR 1/5'` (rouge, ou bleue avec
+  `tagc => 'blue'`). Styles dans `tools/video/pro.css`. Scènes en plus : `hook` (mot géant en écho), `browser` (page 404
+  ou capture de site en 3D), `photo` (photo floue tamponnée), `post` (page de réseau social abandonnée ou supprimée), `waclick`
+  (bouton « Commander sur WhatsApp » touché), `notifs` (écran verrouillé), `stories` (statut qui expire), `share` (un lien
+  partagé partout), `versus`, `counters` (chiffres qui tombent à zéro), `badge`, `funnel`, `stamp` (FAUX !), `map` (carte
+  avec restaurants), `reviews` (avis), `launch` (mise en ligne) et `outro` (blague de fin + marque). Exemples : `videos/5-*.pl` à `10-*.pl`.
 
 | Type de scène | Ce qu'elle montre | Paramètres |
 |---|---|---|

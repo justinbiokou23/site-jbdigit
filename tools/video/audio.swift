@@ -189,6 +189,9 @@ let styles: [String: Style] = [
   "boutique": Style(bpm: 112, chords: [[57, 60, 64, 67], [53, 57, 60, 64], [60, 64, 67], [55, 59, 62, 65]], kind: "amapiano"),
   "seo": Style(bpm: 122, chords: [[52, 55, 59], [48, 52, 55], [55, 59, 62], [50, 54, 57]], kind: "tech"),
   "agence": Style(bpm: 124, chords: [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]], kind: "pop"),
+  "afro": Style(bpm: 113, chords: [[62, 65, 69, 72], [58, 62, 65, 69], [60, 64, 67, 70], [57, 60, 64, 67]], kind: "amapiano"),
+  "pulse": Style(bpm: 126, chords: [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]], kind: "tech"),
+  "sunny": Style(bpm: 118, chords: [[64, 68, 71], [61, 64, 68], [57, 61, 64], [59, 63, 66]], kind: "pop"),
 ]
 let st = styles[spec.style] ?? styles["agence"]!
 let beat = 60 / st.bpm, bar = beat * 4

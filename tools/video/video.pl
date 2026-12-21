@@ -41,10 +41,11 @@ sub esc { my $s = shift; $s =~ s/&/&amp;/g; $s =~ s/</&lt;/g; $s }
 # Texte en mots qui apparaissent un à un ; *mot* = mot en couleur
 sub words {
   my ($text, $t0, $gap) = @_; my $i = 0; my $on = 0;
+  $text =~ s/ ([?!:;»])/\x{a0}$1/g;                      # pas de « ? » ou « : » seul en début de ligne
   join ' ', map {
     my $w = $_; $on = 1 if $w =~ s/^\*//;
     my $cls = $on ? 'w ac' : 'w';
-    $on = 0 if $w =~ s/\*([?!.,:…]*)$/$1/;
+    $on = 0 if $w =~ s/\*([\x{a0}?!.,:;…]*)$/$1/;
     my $del = d($t0 + $gap * $i++);
     qq{<span class="$cls" style="animation-delay:$del">} . esc($w) . '</span>'
   } split / /, $text;
@@ -72,7 +73,7 @@ sub scene_search {
   my $in = qq{<div class="gg">G<b>o</b><i>o</i>g<u>l</u><b>e</b></div>}
     . qq{<div class="search">} . icon('search') . '<span>' . typed($p->{query}, $t + .35, .045) . qq{<span class="caret"></span></span></div>}
     . join('', map { qq{<div class="res" style="top:} . (340 + 140 * $_) . 'px;animation-delay:' . d($t + 1.55 + .15 * $_) . qq{"><i></i><i></i><i style="width:} . (85 - 12 * $_) . '%"></i></div>' } 0 .. 2)
-    . qq{<div class="q" style="animation-delay:} . d($t + 2.15) . '">' . $p->{alert} . '</div>';
+    . ($p->{alert} ? qq{<div class="q" style="animation-delay:} . d($t + 2.15) . '">' . $p->{alert} . '</div>' : '');
   return phone_frame('p1', "animation:float1 ${dur}s ease-in-out " . d($t), $in) . big($p->{text}, 1180, $t + .5, size => $p->{size}, gap => .17);
 }
 
@@ -158,12 +159,15 @@ sub scene_chat {
   my $bub = '';
   for my $m (@{ $p->{msgs} }) {
     my $del = $t + .5 + $gap * $k++;
-    if ($m->[0] eq 'out') { $bub .= qq{<div class="dots" style="top:${y}px;animation-delay:} . d($del - .45) . '"><i></i><i></i><i></i></div>'; }
+    if ($m->[0] eq "out" && !$p->{nodots}) { $bub .= qq{<div class="dots" style="top:${y}px;animation-delay:} . d($del - .45) . '"><i></i><i></i><i></i></div>'; }
     my $lines = int(length($m->[1]) / 22) + 1;
     $bub .= qq{<div class="bub } . ($m->[0] eq 'out' ? 'jb' : 'cl') . qq{" style="top:${y}px;animation-delay:} . d($del) . '">' . esc($m->[1]) . '</div>';
     $y += 34 + 44 * $lines;
   }
-  my $in = qq{<div class="wah">$LOGO<div><b>JBDigit</b><small>en ligne</small></div></div><div class="wab">$bub</div>};
+  # contact : nom affiché en haut (par défaut JBDigit avec son logo, sinon une pastille avec l'initiale)
+  my $who = $p->{contact} ? '<span class="av">' . esc(substr($p->{contact}, 0, 1)) . '</span><div><b>' . esc($p->{contact}) . '</b><small>' . esc($p->{status} // 'en ligne') . '</small></div>'
+                          : "$LOGO<div><b>JBDigit</b><small>en ligne</small></div>";
+  my $in = qq{<div class="wah">$who</div><div class="wab">$bub</div>};
   return phone_frame('p3', "animation:float2 ${dur}s ease-out " . d($t), $in) . big($p->{text}, $p->{top} // 1230, $t + .3, size => $p->{size} // 74, gap => .14);
 }
 
@@ -235,7 +239,213 @@ sub scene_cta {
     . '<div class="handles">' . join('', map { qq{<span style="animation-delay:} . d($t + 1.8 + .15 * $_->[2]) . '">' . icon($_->[0]) . " $_->[1]</span>" } (['instagram', '@jbdigit_', 0], ['tiktok', '@jbdigit23', 1], ['facebook', 'JBdigit', 2])) . '</div>';
 }
 
-my %SCENE = (search => \&scene_search, sketch => \&scene_sketch, carousel => \&scene_carousel, devices => \&scene_devices,
+# ------------------------------------------------------------------ scènes « pro » (design avancé, styles dans pro.css)
+# Morceau d'une image d'exemple (les exemples sont des captures de sites sur ordinateur) : zoom x, position px py en %.
+sub crop { my ($img, $zoom, $px, $py) = @_; qq{background-image:url('$IMG/$img');background-size:${zoom}% auto;background-position:$px% $py%} }
+
+# Accroche typographique : un mot géant répété en contour (écho) + phrase. { echo, text, size, top, sub, esize, ey }
+sub scene_hook {
+  my ($t, $dur, $p) = @_;
+  my $w = $p->{echo}; my $n = length $w;
+  my $fs = $p->{esize} // ($n <= 2 ? 520 : int(1300 / $n)); $fs = 290 if $n > 2 && $fs > 290;
+  my $cy = $p->{ey} // 640; my $lh = int($fs * .86);
+  my $h = qq{<div class="halo" style="animation-delay:} . d($t) . '"></div>';
+  for my $k (-2 .. 2) {
+    my $cls = $k == 0 ? 'echo full' : ($k % 2 ? 'echo l' : 'echo r');
+    my $top = int($cy - $fs / 2 + $k * $lh);
+    $h .= qq{<div class="$cls" style="top:${top}px;font-size:${fs}px;animation-delay:} . d($t + .07 * abs $k) . ";animation-duration:${dur}s\">" . esc($w) . '</div>';
+  }
+  my $top = $p->{top} // 1180;
+  return $h . big($p->{text}, $top, $t + .45, size => $p->{size} // 78, gap => .13) . ($p->{sub} ? sub_($p->{sub}, $top + 330, $t + 1.1) : '');
+}
+
+# Fenêtre de navigateur en 3D : une page 404 ou une capture de site. { url, image | e404 => [titre, détail], text }
+sub scene_browser {
+  my ($t, $dur, $p) = @_;
+  my $body = $p->{image} ? qq{<div class="shot" style="} . crop($p->{image}, $p->{zoom} // 135, 50, $p->{py} // 27) . '"></div>'
+    : '<div class="e404"><b>404</b><span>' . esc($p->{e404}[0]) . '</span><small>' . esc($p->{e404}[1]) . '</small></div>';
+  return qq{<div class="floor" style="top:1050px"></div><div class="brw" style="animation-delay:} . d($t) . ";animation-duration:${dur}s\"><div class=\"bar\"><i></i><i></i><i></i><span>"
+    . icon("globe") . "<em>" . typed($p->{url}, $t + .4, .035) . "</em></span></div>$body</div>" . big($p->{text}, $p->{top} // 1180, $t + .35, size => $p->{size} // 76, gap => .13);
+}
+
+# Photo produit floue, tamponnée. { image, zoom, px, py, label, stamp, text }
+sub scene_photo {
+  my ($t, $dur, $p) = @_;
+  return qq{<div class="pcard" style="animation-delay:} . d($t) . ";animation-duration:${dur}s\"><div class=\"pimg\" style=\"" . crop($p->{image}, $p->{zoom}, $p->{px}, $p->{py})
+    . '"></div><div class="plabel"><b>' . esc($p->{label}) . '</b><span>' . icon('cart') . 'Ajouter</span></div></div>'
+    . qq{<div class="pstamp" style="animation-delay:} . d($t + .9) . '">' . esc($p->{stamp}) . '</div>'
+    . big($p->{text}, $p->{top} // 1200, $t + .35, size => $p->{size} // 76, gap => .13);
+}
+
+# Page de réseau social : abandonnée (mode old) ou disparue (mode gone). { name, followers, date, post, badge, text, mode }
+sub scene_post {
+  my ($t, $dur, $p) = @_; my $gone = ($p->{mode} // 'old') eq 'gone';
+  my $in = '<div class="pg-cover"></div><div class="pg-head"><span class="av">' . esc(substr($p->{name}, 0, 1)) . '</span><div><b>' . esc($p->{name}) . '</b><small>' . esc($p->{followers}) . '</small></div></div>'
+    . '<div class="pg-post"><div class="pg-meta">' . icon('clock') . esc($p->{date}) . '</div><p>' . esc($p->{post}) . '</p><div class="pg-img"></div><div class="pg-act"><span>J’aime · 3</span><span>Commenter · 0</span></div></div>';
+  if ($gone) {
+    $in .= qq{<div class="glx" style="animation-delay:} . d($t + 1.2) . '"></div>'
+      . qq{<div class="gone" style="animation-delay:} . d($t + 1.5) . '">' . icon('x-circle') . '<b>' . esc($p->{badge}) . '</b><small>' . esc($p->{small} // '') . '</small></div>';
+  } else {
+    $in .= '<svg class="web" viewBox="0 0 200 200"><path d="M200 0 L60 0 M200 0 L200 140 M200 0 L90 110 M200 0 L140 170 M200 0 L40 50"/><path d="M170 0 Q172 26 200 30 M140 0 Q146 52 200 60 M110 0 Q118 80 200 92 M80 0 Q92 108 200 124"/></svg>';
+  }
+  my $chip = $gone ? '' : qq{<div class="chip2" style="animation-delay:} . d($t + 1.1) . '">' . icon('calendar') . esc($p->{badge}) . '</div>';
+  return phone_frame('p3 pgph' . ($gone ? ' gone-ph' : ' dusty'), "animation:float2 ${dur}s ease-out " . d($t), $in) . $chip
+    . big($p->{text}, $p->{top} // 1230, $t + .3, size => $p->{size} // 74, gap => .14);
+}
+
+# Site sur téléphone -> le client touche « Commander sur WhatsApp » -> le message part. { image, zoom, px, py, name, title, msg, text }
+sub scene_waclick {
+  my ($t, $dur, $p) = @_; my $T = sub { d($t + shift) };
+  my $in = '<div class="mini"><div class="mini-top"><span class="av sm">' . esc(substr($p->{name}, 0, 1)) . '</span>' . esc($p->{name}) . '</div>'
+    . '<div class="mini-hero" style="' . crop($p->{image}, $p->{zoom} // 260, $p->{px} // 30, $p->{py} // 35) . '"></div>'
+    . '<div class="mini-b"><b>' . esc($p->{title}) . '</b><i></i><i></i><i style="width:60%"></i>'
+    . qq{<div class="wabtn" style="animation-delay:} . $T->(1.0) . '">' . icon('whatsapp') . 'Commander sur WhatsApp</div></div>'
+    . qq{<div class="tap" style="left:251px;top:746px;animation-delay:} . $T->(.95) . '"></div></div>'
+    . qq{<div class="washeet" style="animation-delay:} . $T->(1.4) . '"><div class="wah"><span class="av">' . esc(substr($p->{name}, 0, 1)) . '</span><div><b>' . esc($p->{name}) . '</b><small>en ligne</small></div></div>'
+    . qq{<div class="wab"><div class="bub jb" style="top:40px;animation-delay:} . $T->(2.25) . '">' . esc($p->{msg}) . '</div></div>'
+    . qq{<div class="wain"><span class="pre" style="animation-delay:} . $T->(2.2) . '">' . esc($p->{msg}) . '</span><i>' . icon('arrow-right') . '</i></div>'
+    . qq{<div class="tap" style="left:454px;top:908px;animation-delay:} . $T->(2.05) . '"></div></div>';
+  return phone_frame('p3', "animation:float2 ${dur}s ease-out " . d($t), $in) . big($p->{text}, $p->{top} // 1230, $t + .3, size => $p->{size} // 72, gap => .14);
+}
+
+# Écran verrouillé + notifications qui tombent. { time, date, items => [[icône, titre, texte], ...], red, gap, text }
+sub scene_notifs {
+  my ($t, $dur, $p) = @_; my $k = 0; my $gap = $p->{gap} // .5;
+  my $in = '<div class="lock"><div class="lk-date">' . esc($p->{date} // 'lundi 21 décembre') . '</div><div class="lk-time">' . esc($p->{time} // '09:41') . '</div>';
+  for my $it (@{ $p->{items} }) {
+    $in .= '<div class="nt' . ($p->{red} ? ' red' : '') . '" style="top:' . (360 + 148 * $k) . 'px;animation-delay:' . d($t + .6 + $gap * $k++) . '"><span class="ni">' . icon($it->[0]) . '</span><div><b>' . esc($it->[1]) . '</b><small>' . esc($it->[2]) . '</small></div></div>';
+  }
+  return phone_frame('p3', "animation:float2 ${dur}s ease-out " . d($t), "$in</div>") . big($p->{text}, $p->{top} // 1230, $t + .3, size => $p->{size} // 74, gap => .14);
+}
+
+# Statut qui expire : anneau qui se vide, la photo s'efface. { image, zoom, px, py, label, text }
+sub scene_stories {
+  my ($t, $dur, $p) = @_;
+  my $small = join '', map { my ($x, $y, $s) = @$_; qq{<div class="sto" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;animation-delay:} . d($t + .3 + .5 * $x / 1000) . ";animation-duration:${dur}s\"></div>" }
+    ([90, 330, 150], [850, 300, 140], [60, 860, 130], [880, 830, 150]);
+  my $fade = $t + $dur * .62;
+  return $small . qq{<div class="ring"><svg viewBox="0 0 520 520"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#f9ce34"/><stop offset=".5" stop-color="#ee2a7b"/><stop offset="1" stop-color="#6228d7"/></linearGradient></defs>}
+    . qq{<circle cx="260" cy="260" r="245" class="rtrack"/><circle cx="260" cy="260" r="245" class="rbar" style="animation-delay:} . d($t + .3) . ';animation-duration:' . sprintf('%.2f', $fade - $t - .3) . 's"/></svg>'
+    . '<div class="rimg" style="' . crop($p->{image}, $p->{zoom}, $p->{px}, $p->{py}) . ';animation-delay:' . d($fade) . '"></div>'
+    . qq{<div class="rlab" style="animation-delay:} . d($fade + .1) . '">' . icon('clock') . esc($p->{label}) . '</div></div>'
+    . big($p->{text}, $p->{top} // 1180, $t + .35, size => $p->{size} // 74, gap => .13);
+}
+
+# Un lien partagé partout. { link, targets => [[icône, libellé], ...], text }
+sub scene_share {
+  my ($t, $dur, $p) = @_; my @tg = @{ $p->{targets} }; my $n = @tg;
+  my $svg = ''; my $h = '';
+  for my $k (0 .. $#tg) {
+    my $x = 540 + ($k - ($n - 1) / 2) * 330; my $del = $t + .9 + .35 * $k;
+    $svg .= qq{<path d="M540 600 C540 700 $x 680 $x 800" style="animation-delay:} . d($del - .3) . '"/>';
+    $h .= qq{<div class="tgt" style="left:} . ($x - 140) . 'px;animation-delay:' . d($del) . '"><span>' . icon($tg[$k][0]) . '</span>' . esc($tg[$k][1]) . '</div>';
+  }
+  return qq{<svg class="links" viewBox="0 0 1080 1920">$svg</svg><div class="linkchip" style="animation-delay:} . d($t + .2) . '">' . icon('link') . esc($p->{link}) . "</div>$h"
+    . big($p->{text}, $p->{top} // 1230, $t + .35, size => $p->{size} // 74, gap => .13);
+}
+
+# Comparaison avant / après. { left => [titre, [lignes]], right => [titre, [lignes]], text }
+sub scene_versus {
+  my ($t, $dur, $p) = @_;
+  my $card = sub {
+    my ($side, $d0, $c) = @_; my $k = 0; my $good = $side eq 'r';
+    '<div class="vs-card ' . $side . '" style="animation-delay:' . d($d0) . '"><h4>' . esc($c->[0]) . '</h4>'
+      . join('', map { '<p style="animation-delay:' . d($d0 + .35 + .22 * $k++) . '"><span>' . icon($good ? 'check' : 'x') . '</span>' . esc($_) . '</p>' } @{ $c->[1] }) . '</div>';
+  };
+  return $card->('l', $t + .2, $p->{left}) . $card->('r', $t + 1.0, $p->{right})
+    . qq{<div class="vs" style="animation-delay:} . d($t + .8) . '">VS</div>' . big($p->{text}, $p->{top} // 1200, $t + .4, size => $p->{size} // 72, gap => .13);
+}
+
+# Compteurs qui tombent à zéro. { items => [[libellé, nombre], ...], text }
+sub scene_counters {
+  my ($t, $dur, $p) = @_; my $k = 0;
+  my $h = join '', map {
+    my $top = 380 + 210 * $k; my $br = $t + 1.2 + .4 * $k++;
+    qq{<div class="cnt" style="top:${top}px;animation-delay:} . d($t + .2 + .15 * $k) . '"><span>' . esc($_->[0]) . '</span><b><em style="animation-delay:' . d($br) . '">' . esc($_->[1]) . '</em><i style="animation-delay:' . d($br + .1) . '">0</i></b></div>'
+  } @{ $p->{items} };
+  return $h . big($p->{text}, $p->{top} // 1100, $t + .4, size => $p->{size} // 76, gap => .13);
+}
+
+# Grande icône lumineuse + phrase. { icon, text, sub, color }
+sub scene_badge {
+  my ($t, $dur, $p) = @_;
+  my $rings = join '', map { qq{<i style="animation-delay:} . d($t + .5 + .6 * $_) . '"></i>' } 0 .. 2;
+  return qq{<div class="halo" style="animation-delay:} . d($t) . '"></div><div class="bdg ' . ($p->{color} // '') . '" style="animation-delay:' . d($t + .1) . "\">$rings<span>" . icon($p->{icon}) . '</span></div>'
+    . big($p->{text}, $p->{top} // 980, $t + .5, size => $p->{size} // 82, gap => .13) . ($p->{sub} ? sub_($p->{sub}, ($p->{top} // 980) + 330, $t + 1.2) : '');
+}
+
+# Chaîne d'étapes reliées (réseaux -> site -> clients). { nodes => [[icône, titre, détail], ...], text }
+sub scene_funnel {
+  my ($t, $dur, $p) = @_; my $k = 0; my @n = @{ $p->{nodes} };
+  my $h = '';
+  for my $nd (@n) {
+    my $top = 330 + 260 * $k; my $del = $t + .3 + .5 * $k;
+    $h .= qq{<div class="fl-link" style="top:} . ($top - 90) . 'px;animation-delay:' . d($del - .25) . '"></div>' if $k;
+    $h .= qq{<div class="fl-node" style="top:${top}px;animation-delay:} . d($del) . '"><span>' . icon($nd->[0]) . '</span><div><b>' . esc($nd->[1]) . '</b><small>' . esc($nd->[2]) . '</small></div></div>';
+    $k++;
+  }
+  return $h . big($p->{text}, $p->{top} // 1180, $t + .4, size => $p->{size} // 74, gap => .13);
+}
+
+# Question puis gros tampon (FAUX !). { text, stamp, sub }
+sub scene_stamp {
+  my ($t, $dur, $p) = @_;
+  return '<div class="shk" style="animation-delay:' . d($t + .85) . '">' . big($p->{text}, $p->{top} // 360, $t + .1, size => $p->{size} // 80, gap => .12)
+    . qq{<div class="stampbig" style="animation-delay:} . d($t + .8) . '">' . esc($p->{stamp}) . '</div>'
+    . ($p->{sub} ? sub_($p->{sub}, 1260, $t + 1.4) : '') . '</div>';
+}
+
+# Carte avec des épingles de restaurants. { query, places => [[nom, note, détail], ...], text, missing }
+sub scene_map {
+  my ($t, $dur, $p) = @_; my $k = 0;
+  my @pin = ([150, 330], [360, 250], [300, 480]);
+  my $pins = join '', map { my ($x, $y) = @{ $pin[$_] }; qq{<div class="pin" style="left:${x}px;top:${y}px;animation-delay:} . d($t + .9 + .3 * $_) . '"><span>' . ($_ + 1) . '</span></div>' } 0 .. $#{ $p->{places} };
+  my $list = join '', map { qq{<div class="ml" style="animation-delay:} . d($t + 1.9 + .25 * $k++) . '"><b>' . esc($_->[0]) . '</b><small><em>★★★★★</em> ' . esc($_->[1]) . ' · ' . esc($_->[2]) . '</small></div>' } @{ $p->{places} };
+  my $in = '<div class="map"><svg viewBox="0 0 508 978"><path class="riv" d="M-10 620 C120 560 200 700 330 640 S480 560 520 600"/>'
+    . '<path class="rd big" d="M-10 200 L520 340 M120 -10 L240 990 M-10 760 L520 700"/><path class="rd" d="M380 -10 L330 990 M-10 470 L520 430 M-10 90 L300 160"/></svg>'
+    . '<div class="search sm">' . icon('search') . '<span>' . esc($p->{query}) . "</span></div>$pins"
+    . qq{<div class="msheet" style="animation-delay:} . d($t + 1.7) . '"><i class="grab"></i>' . $list . '</div></div>';
+  return phone_frame('p3', "animation:float2 ${dur}s ease-out " . d($t), $in) . big($p->{text}, $p->{top} // 1230, $t + .3, size => $p->{size} // 74, gap => .14);
+}
+
+# Note et avis clients. { score, count, items => [[nom, avis], ...], text }
+sub scene_reviews {
+  my ($t, $dur, $p) = @_; my $k = 0;
+  my $stars = join '', map { qq{<i style="animation-delay:} . d($t + .5 + .12 * $_) . '">★</i>' } 0 .. 4;
+  my $h = qq{<div class="rv-head" style="animation-delay:} . d($t + .1) . '"><b>' . esc($p->{score}) . "</b><div><span>$stars</span><small>" . esc($p->{count}) . '</small></div></div>';
+  for (@{ $p->{items} }) {
+    $h .= '<div class="rv ' . ($k % 2 ? 'r' : 'l') . '" style="top:' . (580 + 190 * $k) . 'px;animation-delay:' . d($t + 1.0 + .45 * $k) . '"><span class="av">' . esc(substr($_->[0], 0, 1)) . '</span><div><b>' . esc($_->[0]) . ' <em>★★★★★</em></b><p>' . esc($_->[1]) . '</p></div></div>';
+    $k++;
+  }
+  return $h . big($p->{text}, $p->{top} // 1210, $t + .35, size => $p->{size} // 72, gap => .13);
+}
+
+# Mise en ligne : barre de progression puis le site apparaît. { url, image, text }
+sub scene_launch {
+  my ($t, $dur, $p) = @_;
+  return qq{<div class="floor" style="top:1050px"></div><div class="brw flat" style="animation-delay:} . d($t) . ";animation-duration:${dur}s\"><div class=\"bar\"><i></i><i></i><i></i><span>" . icon('globe') . esc($p->{url}) . '</span></div>'
+    . qq{<div class="prog"><small>Mise en ligne…</small><div><i style="animation-delay:} . d($t + .4) . '"></i></div></div>'
+    . qq{<div class="shot wipe" style="} . crop($p->{image}, $p->{zoom} // 135, 50, $p->{py} // 27) . ';animation-delay:' . d($t + 1.9) . '"></div></div>'
+    . qq{<div class="live" style="animation-delay:} . d($t + 2.1) . '"><span>' . icon('check') . '</span>EN LIGNE</div>'
+    . qq{<div class="spark" style="top:640px;animation-delay:} . d($t + 1.85) . '"></div>'
+    . big($p->{text}, $p->{top} // 1200, $t + .35, size => $p->{size} // 76, gap => .13);
+}
+
+# Dernière image : petite blague + marque + WhatsApp. { text, sub }
+sub scene_outro {
+  my ($t, $dur, $p) = @_;
+  return qq{<div class="burst" style="animation-delay:} . d($t) . '"></div>' . big($p->{text}, $p->{top} // 520, $t + .2, size => $p->{size} // 84, gap => .14)
+    . ($p->{sub} ? sub_($p->{sub}, ($p->{top} // 520) + 420, $t + 1.0) : '')
+    . qq{<div class="brand sm" style="top:1080px;animation-delay:} . d($t + .9) . qq{">$LOGO<div class="name">JB<b>DIGIT</b></div></div>}
+    . qq{<div class="wa sm" style="animation:wa .7s cubic-bezier(.2,1.5,.4,1) } . d($t + 1.2) . '"><span class="ic">' . icon('whatsapp') . "</span>$PHONE</div>"
+    . qq{<div class="sub fade" style="top:1400px;animation-delay:} . d($t + 1.5) . '">Lien en bio</div>';
+}
+
+my %SCENE = (hook => \&scene_hook, browser => \&scene_browser, photo => \&scene_photo, post => \&scene_post, waclick => \&scene_waclick,
+  notifs => \&scene_notifs, stories => \&scene_stories, share => \&scene_share, versus => \&scene_versus, counters => \&scene_counters,
+  badge => \&scene_badge, funnel => \&scene_funnel, stamp => \&scene_stamp, map => \&scene_map, reviews => \&scene_reviews,
+  launch => \&scene_launch, outro => \&scene_outro,
+  search => \&scene_search, sketch => \&scene_sketch, carousel => \&scene_carousel, devices => \&scene_devices,
   services => \&scene_services, checklist => \&scene_checklist, text => \&scene_text, stat => \&scene_stat, chat => \&scene_chat,
   checkout => \&scene_checkout, ranking => \&scene_ranking, growth => \&scene_growth, steps => \&scene_steps, cta => \&scene_cta);
 
@@ -408,6 +618,7 @@ body{position:relative;font-family:Manrope,sans-serif;color:#eef3ff}
 .handles span{display:flex;align-items:center;gap:10px;animation:fadeup .5s ease-out}
 .handles svg{width:38px;height:38px}
 CSS
+my $PRO_CSS = slurp("$dir/pro.css");
 
 # ------------------------------------------------------------------ assemblage et rendu
 # ------------------------------------------------------------------ voix off (synthèse vocale macOS)
@@ -427,6 +638,7 @@ my @SAY_AS = (
   [qr/\bWhatsApp\b/i, 'Ouatsape'],
   [qr/\bJBDigit\b/i,  'Jé-Bé Dijite'],
   [qr/\bMoMo\b/,      'Momo'],
+  [qr/01 97 30 79 77/, "zéro un, quatre-vingt-dix-sept, trente, soixante-dix-neuf, soixante-dix-sept"],
 );
 sub voice_clip {
   my ($text) = @_;
@@ -477,6 +689,23 @@ sub scene_events {
   } elsif ($type eq 'ranking') { ev($t + .95, 'climb', 1.8);
   } elsif ($type eq 'growth') { ev($t + .4, 'chart', 1.4); ev($t + 1.4 + .3 * $_, 'pop') for 0 .. $#{ $p->{labels} };
   } elsif ($type eq 'cta') { ev($t + 1.4, 'ding'); ev($t + 1.8 + .15 * $_, 'pop') for 0 .. 2;
+  } elsif ($type eq 'hook') { ev($t + .05, 'stat');
+  } elsif ($type eq 'browser') { ev($t + .05, 'rise'); ev($t + 1.0, 'alert') unless $p->{image};
+  } elsif ($type eq 'photo') { ev($t, 'slide'); ev($t + .9, 'alert');
+  } elsif ($type eq 'post') { if (($p->{mode} // '') eq 'gone') { ev($t + 1.2, 'scratch', .4); ev($t + 1.5, 'alert') } else { ev($t + 1.1, 'pop') }
+  } elsif ($type eq 'waclick') { ev($t + .95, 'tap'); ev($t + 1.4, 'sheet'); ev($t + 2.05, 'tap'); ev($t + 2.25, 'bubble_out');
+  } elsif ($type eq 'notifs') { my $g = $p->{gap} // .5; ev($t + .6 + $g * $_, $p->{red} ? 'alert' : 'notif') for 0 .. $#{ $p->{items} };
+  } elsif ($type eq 'stories') { ev($t + $dur * .62, 'sheet');
+  } elsif ($type eq 'share') { ev($t + .2, 'pop'); ev($t + .9 + .35 * $_, 'row') for 0 .. $#{ $p->{targets} };
+  } elsif ($type eq 'versus') { ev($t + .2, 'slide'); ev($t + .8, 'stat'); ev($t + 1.0, 'slide');
+  } elsif ($type eq 'counters') { ev($t + 1.2 + .4 * $_, 'rowx') for 0 .. $#{ $p->{items} };
+  } elsif ($type eq 'badge') { ev($t + .1, 'stat');
+  } elsif ($type eq 'funnel') { ev($t + .3 + .5 * $_, 'row') for 0 .. $#{ $p->{nodes} };
+  } elsif ($type eq 'stamp') { ev($t + .8, 'stat');
+  } elsif ($type eq 'map') { ev($t + .9 + .3 * $_, 'pop') for 0 .. $#{ $p->{places} }; ev($t + 1.7, 'sheet');
+  } elsif ($type eq 'reviews') { ev($t + .5, 'sparkle'); ev($t + 1.0 + .45 * $_, 'row') for 0 .. $#{ $p->{items} };
+  } elsif ($type eq 'launch') { ev($t + .4, 'chart', 1.4); ev($t + 1.9, 'success');
+  } elsif ($type eq 'outro') { ev($t + 1.2, 'ding');
   }
 }
 
@@ -535,11 +764,38 @@ sub write_reading_sheet {
   close $o;
 }
 
+# Sous-titres dynamiques : la phrase dite, en petits morceaux, les mots s'allument au rythme de la voix.
+sub captions {
+  my ($text, $t0, $len) = @_;
+  (my $s = $text) =~ s/(\d\d)(?: (?=\d\d\b))/$1\x{a0}/g;          # un numéro de téléphone reste d'un seul tenant
+  my @w = split /\s+/, $s; my @chunks = ([]); my $chars = 0;
+  for my $w (@w) {
+    my $c = $chunks[-1];
+    if (@$c && ($chars + length($w) > 24 || @$c >= 5)) { push @chunks, []; $c = $chunks[-1]; $chars = 0 }
+    push @$c, $w; $chars += length($w) + 1;
+    if ($w =~ /[.?!…:]$/ && $w ne $w[-1]) { push @chunks, []; $chars = 0 }
+  }
+  @chunks = grep { @$_ } @chunks;
+  # poids de chaque mot : ses lettres + une petite pause après la ponctuation
+  my $wt = sub { my $w = shift; length($w) + 2 + ($w =~ /[.?!…]$/ ? 7 : $w =~ /[,:;]$/ ? 4 : 0) };
+  my $tot = 0; $tot += $wt->($_) for @w; my $u = $len / ($tot || 1);
+  my $h = ''; my $tt = $t0;
+  for my $c (@chunks) {
+    my $start = $tt; my $inner = '';
+    for my $w (@$c) { $inner .= qq{<span class="cw" style="animation-delay:} . d($tt) . '">' . esc($w) . '</span> '; $tt += $wt->($w) * $u }
+    my $dur = $tt - $start + ($c == $chunks[-1] ? .25 : 0);
+    $h .= qq{<div class="cap" style="animation-delay:} . d($start - .05) . ';animation-duration:' . sprintf('%.2f', $dur) . "s\"><span>$inner</span></div>";
+  }
+  return $h;
+}
+
 sub build_page {
   my ($name, $spec) = @_;
-  my $t = 0; my $html = ''; my @starts; my @sheet; my $vn = 0;
+  my $pro = ($spec->{design} // '') eq 'pro';
+  my $t = 0; my $html = ''; my @starts; my @sheet; my $vn = 0; my $caps = ''; my $fx = ''; my $cta;
   @EV = ();
   my @sc = @{ $spec->{scenes} };
+  my @tr = qw(tz tw tr);
   for my $k (0 .. $#sc) {
     my ($type, $dur, $p) = @{ $sc[$k] };
     my $fn = $SCENE{$type} or die "$name : type de scène inconnu « $type »\n";
@@ -552,20 +808,31 @@ sub build_page {
       my $need = $off + $vd + ($k == $#sc ? 1.2 : .4);
       $dur = sprintf('%.2f', $need) if $need > $dur;
       ev($t + $off, 'voice', $vd, $wav);
+      $caps .= captions($p->{caption} // $p->{voice}, $t + $off, $vd) if $pro;
     }
     push @starts, $t;
+    $cta = $t if $type eq 'cta';
     ev($t, 'whoosh') if $k > 0;
     scene_events($type, $t, $dur, $p);
     my $cls = $k == $#sc ? 'scene last' : 'scene';
-    $html .= qq{\n<section class="$cls" data-type="$type" style="animation-delay:} . d($t) . ";animation-duration:${dur}s\">" . $fn->($t, $dur, $p) . '</section>';
+    my $inner = $fn->($t, $dur, $p);
+    if ($pro) {
+      $cls .= ' ' . $tr[$k % 3];
+      # caméra qui dérive lentement en 3D + éclair lumineux au changement de scène
+      $inner = '<div class="cam c' . ($k % 3) . '" style="animation-delay:' . d($t) . ";animation-duration:${dur}s\">$inner</div>";
+      $inner .= '<div class="tag ' . ($p->{tagc} // 'red') . '" style="animation-delay:' . d($t + .15) . '">' . esc($p->{tag}) . '</div>' if $p->{tag};
+      $fx .= '<div class="flash" style="animation-delay:' . d($t - .12) . '"></div>' if $k;
+    }
+    $html .= qq{\n<section class="$cls" data-type="$type" style="animation-delay:} . d($t) . ";animation-duration:${dur}s\">$inner</section>";
     $t += $dur;
   }
   write_reading_sheet($name, @sheet) if @sheet;
-  $spec->{_audio} = { duration => 0 + sprintf('%.3f', $t), style => $spec->{music} // 'agence', drop => $starts[1] // 0, cta => $starts[-1], events => [@EV] };
+  $spec->{_audio} = { duration => 0 + sprintf('%.3f', $t), style => $spec->{music} // 'agence', drop => $starts[1] // 0, cta => $cta // $starts[-1], events => [@EV] };
+  my $over = $pro ? qq{$fx<div class="caps">$caps</div><div class="vig"></div><div class="grain"></div>} : '';
   my $page = qq{<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght\@500;600;700;800&family=Sora:wght\@600;700;800&display=block" rel="stylesheet">
-<style>$CSS</style></head><body style="--total:${t}s">
-<div class="bg"></div><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div>$html
+<style>$CSS$PRO_CSS</style></head><body class="} . ($pro ? 'pro' : '') . qq{" style="--total:${t}s">
+<div class="bg"></div><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div>$html$over
 <script>window.seek=function(t){document.getAnimations().forEach(function(a){a.pause();a.currentTime=t*1000;});return t;};seek(0);</script>
 </body></html>};
   return ($page, $t);

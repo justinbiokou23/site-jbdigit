@@ -1,0 +1,32 @@
+# Vidéo « Ton site en 4 étapes »
+use utf8;
+{
+  music => 'vitrine', design => 'pro',
+  scenes => [
+    [hook => 3.8, { echo => '4', text => 'TON SITE EN *4 ÉTAPES*', size => 92, top => 1160,
+      voice => "Tu veux un site, mais tu te demandes comment ça se passe ? C'est plus simple que tu ne le crois." }],
+    [chat => 4.8, { tag => 'ÉTAPE 1', tagc => 'blue', gap => .9, size => 72,
+      msgs => [['in', 'Bonjour ! Je veux un site pour mon salon de beauté'], ['out', 'Avec plaisir ! Parle-nous de ton activité 🙂'], ['in', 'Coiffure, onglerie et soins…']],
+      text => 'TU NOUS ÉCRIS SUR *WHATSAPP*',
+      voice => "Étape un : tu nous écris sur WhatsApp. On discute de ton activité, et de ce que tu veux." }],
+    [sketch => 4.6, { tag => 'ÉTAPE 2', tagc => 'blue', image => 'exemple-beaute.jpg', l1 => 'LA *MAQUETTE*', l2 => 'TU VOIS AVANT',
+      voice => "Étape deux : on prépare une maquette. Tu vois à quoi ressemblera ton site, avant même qu'il existe." }],
+    [devices => 4.6, { tag => 'ÉTAPE 3', tagc => 'blue', text => 'ON CONSTRUIT TON SITE :', words => ['RAPIDE', 'BEAU SUR TÉLÉPHONE', 'RELIÉ À WHATSAPP', 'PRÊT POUR GOOGLE'],
+      voice => "Étape trois : on construit le site. Rapide, beau sur téléphone, relié à ton WhatsApp, et prêt pour Google." }],
+    [chat => 4.4, { gap => .9, size => 72,
+      msgs => [['in', 'Tu peux mettre le logo plus grand ?'], ['out', "C'est fait ✅"], ['in', 'Parfait, j’adore 😍']],
+      text => 'ON AJUSTE JUSQU\'À CE QUE CE SOIT *PARFAIT*', size => 68,
+      voice => "Tu donnes ton avis, on ajuste, jusqu'à ce que ce soit parfait." }],
+    [launch => 4.6, { tag => 'ÉTAPE 4', tagc => 'blue', url => 'www.salon-elegance.bj', image => 'exemple-beaute.jpg', zoom => 108, py => 35,
+      text => 'MISE EN LIGNE !',
+      voice => "Étape quatre : la mise en ligne. On t'explique tout, et ton site travaille pour toi, jour et nuit." }],
+    [badge => 3.0, { icon => 'message', text => 'ET APRÈS ? ON RESTE *LÀ*',
+      voice => "Et après ? On reste là, si tu as besoin d'un coup de main." }],
+    [text => 3.4, { text => 'PAS DE JARGON. PAS DE STRESS. *TOI, TU BOSSES.*', size => 90, top => 620,
+      voice => "Pas de jargon, pas de stress. Toi, tu t'occupes de ton business." }],
+    [cta => 5.2, { l1 => 'ÉTAPE 0 :', l2 => '*ÉCRIS-NOUS* !', sub => 'Lien en bio · WhatsApp',
+      voice => "Étape zéro : clique sur le lien en bio, ou écris-nous sur WhatsApp au 01 97 30 79 77." }],
+    [outro => 3.2, { text => 'LA PLUS FACILE DES *CINQ*.', sub => 'Promis 😉',
+      voice => "C'est la plus facile des cinq étapes. Promis." }],
+  ],
+};

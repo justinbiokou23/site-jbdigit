@@ -1,0 +1,33 @@
+# Vidéo « Un site, c'est pour les grandes entreprises ? FAUX »
+use utf8;
+{
+  music => 'sunny', design => 'pro',
+  scenes => [
+    [hook => 3.4, { echo => '?', text => 'UN SITE, C\'EST POUR LES *GRANDES ENTREPRISES* ?', size => 76,
+      voice => "Un site internet, c'est seulement pour les grandes entreprises ?" }],
+    [stamp => 2.4, { text => 'UN SITE, SEULEMENT POUR LES GRANDS ?', size => 70, stamp => 'FAUX', sub => 'Archi faux.',
+      voice => "Faux. Archi faux." }],
+    [carousel => 5.4, { images => ['exemple-boutique.jpg', 'exemple-restaurant.jpg', 'exemple-beaute.jpg', 'exemple-evenementiel.jpg'],
+      texts => [['LA VENDEUSE DE *PAGNES*'], ['LE *MAQUIS* DU QUARTIER'], ['LE SALON DE *COIFFURE*'], ["L'ATELIER DE *COUTURE*", 'Tout le monde peut avoir son site']],
+      voice => "La vendeuse de pagnes, le petit restaurant du quartier, le salon de coiffure, l'atelier de couture… tous peuvent avoir leur site." }],
+    [funnel => 4.4, { nodes => [['search', 'Ils cherchent', 'Sur Google, sur leur téléphone'], ['layers', 'Ils comparent', 'Photos, avis, infos'], ['check', 'Ils choisissent', 'Celui qui inspire confiance']],
+      text => 'TES CLIENTS SONT DÉJÀ *EN LIGNE*',
+      voice => "Parce que tes clients, eux, sont déjà sur internet. Ils cherchent, ils comparent… et ils choisissent." }],
+    [versus => 4.6, { left => ['SANS SITE', ['Infos introuvables', 'Pas de photos', 'Ça a l’air pas sérieux']],
+      right => ['AVEC UN BEAU SITE', ['Tout est clair', 'Photos qui donnent envie', 'On te fait confiance']],
+      text => 'IL CHOISIT CELUI QUI A L\'AIR *SÉRIEUX*', size => 70,
+      voice => "Et quand ils hésitent entre deux adresses, ils prennent celle qui a l'air la plus sérieuse." }],
+    [devices => 4.4, { text => 'TA PETITE AFFAIRE, *EN GRAND* :', words => ['PROFESSIONNELLE', 'CRÉDIBLE', 'AU NIVEAU DES GRANDS'],
+      voice => "Avec un beau site, ta petite affaire joue dans la même cour que les grands." }],
+    [checklist => 4.6, { title => 'AU MÊME ENDROIT, 24 H/24 :', items => ['Tes produits et services', 'Ton adresse et tes horaires', 'Ton bouton WhatsApp'],
+      voice => "Tes produits, ton adresse, tes horaires et ton WhatsApp, au même endroit, vingt-quatre heures sur vingt-quatre." }],
+    [services => 4.4, { title => 'ON S\'OCCUPE DE *TOUT* :', items => [['pen', 'On conçoit', 'Ton site, à ton image'], ['rocket', 'On met en ligne', 'Rapide et sécurisé'], ['users', 'On te forme', 'Tu sais l’utiliser']],
+      voice => "Pas besoin d'être un expert : on s'occupe de tout, et on te montre comment l'utiliser." }],
+    [text => 3.6, { text => "CE N'EST PAS TA TAILLE QUI COMPTE… C'EST TON *IMAGE*.", size => 88, top => 600,
+      voice => "Ce n'est pas la taille de ton entreprise qui compte… c'est l'image que tu donnes." }],
+    [cta => 5.0, { l1 => 'LIEN EN BIO', l2 => '*ÉCRIS-NOUS* !', sub => 'Ton site pro, même pour une petite affaire',
+      voice => "Clique sur le lien en bio pour voir notre site, ou écris-nous sur WhatsApp au 01 97 30 79 77." }],
+    [outro => 3.6, { text => 'LES GRANDES ENTREPRISES ?', sub => 'Elles ont juste commencé avant toi 😉',
+      voice => "Les grandes entreprises ? Elles ont juste commencé avant toi." }],
+  ],
+};
