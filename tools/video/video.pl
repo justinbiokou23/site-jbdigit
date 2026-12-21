@@ -236,7 +236,7 @@ sub scene_cta {
     . qq{<div class="big" style="top:600px;font-size:100px">} . words($p->{l1}, $t + .45, .2) . '<br>' . words($p->{l2}, $t + .8, .2) . '</div>'
     . sub_($p->{sub} // 'Devis gratuit sur WhatsApp', 1010, $t + 1.15)
     . qq{<div class="wa" style="animation:wa .7s cubic-bezier(.2,1.5,.4,1) } . d($t + 1.4) . ',beat 1s ease-in-out ' . d($t + 2.2) . ' 3"><span class="ic">' . icon('whatsapp') . "</span>$PHONE</div>"
-    . '<div class="handles">' . join('', map { qq{<span style="animation-delay:} . d($t + 1.8 + .15 * $_->[2]) . '">' . icon($_->[0]) . " $_->[1]</span>" } (['instagram', '@jbdigit_', 0], ['tiktok', '@jbdigit23', 1], ['facebook', 'JBdigit', 2])) . '</div>';
+    . '<div class="handles">' . join('', map { qq{<span style="animation-delay:} . d($t + 1.8 + .15 * $_->[2]) . '">' . icon($_->[0]) . " $_->[1]</span>" } (['instagram', '@jbdigit_', 0], ['tiktok', '@jb231202', 1], ['facebook', 'JBdigit', 2])) . '</div>';
 }
 
 # ------------------------------------------------------------------ scènes « pro » (design avancé, styles dans pro.css)
@@ -640,7 +640,7 @@ my @SAY_AS = (
   [qr/\bMoMo\b/,      'Momo'],
   [qr/01 97 30 79 77/, "zéro un, quatre-vingt-dix-sept, trente, soixante-dix-neuf, soixante-dix-sept"],
 );
-sub voice_clip {
+sub raw_clip {
   my ($text) = @_;
   $text =~ s/$_->[0]/$_->[1]/g for @SAY_AS;
   require Digest::MD5; require Encode;
@@ -662,6 +662,56 @@ sub voice_clip {
       system('afconvert', '-f', 'WAVE', '-d', 'LEI16@44100', '-c', '1', $aiff, $wav) == 0 or die "Conversion audio impossible\n";
     }
     unlink $aiff;
+  }
+  my ($secs) = `afinfo "$wav"` =~ /estimated duration: ([\d.]+)/;
+  return ($wav, $secs // 0);
+}
+
+# Jeu de voix : la voix du Mac lit tout sur le même ton, on la retravaille après coup (voixfx.swift).
+# Dans un scénario : ton => 'sourire' pour toute la phrase, et des repères dans le texte pour changer en cours de route :
+#   voice => "Et change ton mot de passe. [bas] Sérieusement. [rire]"
+# Tons : hauteur (cents), débit (1 = normal), volume (dB), brillance (dB, plus = voix plus « souriante »)
+my %TON = (
+  normal  => [0,   1.00,  0,   0],
+  sourire => [60,  1.03,  .5,  3],    # on entend le sourire : voix un peu plus haute et plus claire
+  energie => [100, 1.06,  1.5, 3],    # ça s'emballe
+  fort    => [40,  1.00,  2.5, 2],    # on appuie, on monte le son
+  bas     => [-90, .95,  -6,  -3],    # confidence, à voix basse
+  grave   => [-60, .93,   0,  -1],    # sérieux, dramatique
+  lent    => [0,   .90,   0,   0],    # on pose les mots
+  doute   => [30,  .96,  -2,   0],    # hésitation, question
+);
+my %RIRE = (rire => [420, 5, -1], petitrire => [300, 3, -3]);   # hauteur de départ, éclats, volume
+our $VOIXFX = 2;   # version du traitement (change le cache)
+sub strip_marks { (my $t = shift) =~ s/\s*\[\w+\]\s*/ /g; $t =~ s/^\s+|\s+$//g; $t =~ s/ {2,}/ /g; $t }
+sub voice_clip {
+  my ($text, $ton) = @_;
+  $ton //= 'normal';
+  return raw_clip($text) if $ton eq 'normal' && $text !~ /\[\w+\]/;
+  my @plan; my $cur = $ton;
+  for my $tok (split /(\[\w+\])/, $text) {
+    if ($tok =~ /^\[(\w+)\]$/) {
+      my $m = $1;
+      if ($TON{$m}) { $cur = $m }
+      elsif ($m eq 'pause') { $plan[-1][6] = .4 if @plan }
+      elsif (my $r = $RIRE{$m}) { my ($syl) = raw_clip('Ha !'); push @plan, ['rire', $syl, $r->[0], $r->[1], $r->[2], 3, .1] }
+      else { die "Repère de voix inconnu « [$m] »\n" }
+      next;
+    }
+    $tok =~ s/^\s+|\s+$//g; next unless length $tok;
+    my ($w) = raw_clip($tok); my $p = $TON{$cur} or die "Ton de voix inconnu « $cur »\n";
+    push @plan, ['seg', $w, @$p, .06];
+  }
+  $plan[-1][6] = 0 if @plan;
+  my $tsv = join '', map { join("\t", @$_) . "\n" } @plan;
+  require Digest::MD5; require Encode;
+  my $wav = "$dir/build/voix/fx-" . Digest::MD5::md5_hex(Encode::encode('UTF-8', "$VOIXFX|$tsv")) . '.wav';
+  unless (-s $wav) {
+    my $bin = "$dir/build/voixfx";
+    if (!-x $bin || -M "$dir/voixfx.swift" < -M $bin) { system('swiftc', '-O', "$dir/voixfx.swift", '-o', $bin) == 0 or die "Compilation de voixfx impossible\n" }
+    open my $o, '>:encoding(UTF-8)', "$wav.tsv" or die $!; print $o $tsv; close $o;
+    system($bin, $wav, "$wav.tsv") == 0 or die "Jeu de voix impossible\n";
+    unlink "$wav.tsv";
   }
   my ($secs) = `afinfo "$wav"` =~ /estimated duration: ([\d.]+)/;
   return ($wav, $secs // 0);
@@ -802,13 +852,13 @@ sub build_page {
     # la scène dure au moins le temps que la voix lise son texte
     if (defined $p->{voice} && length $p->{voice}) {
       my $off = $type eq 'cta' ? .5 : .3;
-      push @sheet, [++$vn, $p->{voice}];
+      push @sheet, [++$vn, strip_marks($p->{voice})];
       my ($wav, $vd) = own_voice($name, $vn);
-      ($wav, $vd) = voice_clip($p->{voice}) unless $wav;
+      ($wav, $vd) = voice_clip($p->{voice}, $p->{ton}) unless $wav;
       my $need = $off + $vd + ($k == $#sc ? 1.2 : .4);
       $dur = sprintf('%.2f', $need) if $need > $dur;
       ev($t + $off, 'voice', $vd, $wav);
-      $caps .= captions($p->{caption} // $p->{voice}, $t + $off, $vd) if $pro;
+      $caps .= captions($p->{caption} // strip_marks($p->{voice}), $t + $off, $vd) if $pro && $spec->{soustitres};   # sous-titres : seulement sur demande (le texte est déjà à l'écran)
     }
     push @starts, $t;
     $cta = $t if $type eq 'cta';

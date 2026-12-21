@@ -120,13 +120,18 @@ dans les textes, `*mot*` ou `*plusieurs mots*` passe en bleu.
   `'agence'` ou `'sunny'` (pop énergique).
   Les effets sonores (clavier, bulles WhatsApp, paiement, whoosh…) sont ajoutés automatiquement selon le type de scène.
 - **Design « pro »** (vidéos 5 à 10) : ajouter `design => 'pro'` au scénario. On obtient une caméra qui dérive en 3D, des
-  transitions variées avec reflet lumineux, du grain, des **sous-titres** qui s'allument au rythme de la voix (texte de `voice`,
-  ou `caption` s'il faut l'écrire autrement) et, par scène, une étiquette en haut : `tag => 'ERREUR 1/5'` (rouge, ou bleue avec
+  transitions variées avec reflet lumineux, du grain, des **sous-titres** en option (`soustitres => 1` au scénario :
+  les mots s'allument au rythme de la voix ; texte de `voice`, ou `caption`) et, par scène, une étiquette en haut : `tag => 'ERREUR 1/5'` (rouge, ou bleue avec
   `tagc => 'blue'`). Styles dans `tools/video/pro.css`. Scènes en plus : `hook` (mot géant en écho), `browser` (page 404
   ou capture de site en 3D), `photo` (photo floue tamponnée), `post` (page de réseau social abandonnée ou supprimée), `waclick`
   (bouton « Commander sur WhatsApp » touché), `notifs` (écran verrouillé), `stories` (statut qui expire), `share` (un lien
   partagé partout), `versus`, `counters` (chiffres qui tombent à zéro), `badge`, `funnel`, `stamp` (FAUX !), `map` (carte
   avec restaurants), `reviews` (avis), `launch` (mise en ligne) et `outro` (blague de fin + marque). Exemples : `videos/5-*.pl` à `10-*.pl`.
+- **Jeu de voix** (voix du Mac retravaillée par `tools/video/voixfx.swift`) : `ton => 'sourire'` sur une scène pour toute la
+  phrase, et des repères dans le texte pour changer en cours de phrase :
+  `voice => "Et change ton mot de passe. [bas] Sérieusement. [rire]"`. Tons : `normal`, `sourire` (plus haut, plus clair),
+  `energie`, `fort` (plus de volume), `bas` (confidence, volume baissé), `grave` (sérieux), `lent`, `doute`. Repères en plus :
+  `[rire]`, `[petitrire]`, `[pause]`. Les repères n'apparaissent pas dans `texte-a-lire.txt`.
 
 | Type de scène | Ce qu'elle montre | Paramètres |
 |---|---|---|
