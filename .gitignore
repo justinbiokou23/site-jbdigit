@@ -6,6 +6,7 @@ tools/tailwindcss
 
 # Fichiers temporaires des vidéos (images, sons, pages intermédiaires)
 tools/video/build/
+tools/video3d/build/
 
 # Vidéos : trop lourdes pour GitHub, elles se régénèrent avec perl tools/video/video.pl
 *.mp4

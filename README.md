@@ -152,3 +152,18 @@ dans les textes, `*mot*` ou `*plusieurs mots*` passe en bleu.
 
 Images disponibles pour `sketch` et `carousel` : `src/assets/img/exemples/exemple-*.jpg`.
 Le numéro WhatsApp et le logo viennent de `config.json` et du site.
+
+### Vidéos 3D (11 à 20)
+
+Les vidéos 11 à 20 sont en vraie 3D (SceneKit, le moteur 3D du Mac) : rien à installer, pas besoin du serveur local.
+
+```bash
+perl tools/video3d/video3d.pl compile        # une fois, ou après une modification
+perl tools/video3d/video3d.pl voix 11 12     # voix du Mac, puis intonation, chaleur, souffle et rire (voix.swift)
+perl tools/video3d/video3d.pl rendu 11 12    # vidéos dans exports/videos/, couvertures dans exports/couvertures/
+tools/video3d/build/studio 11 planche /tmp/planche.jpg   # planche de contrôle, sans rendre la vidéo
+```
+
+- Un scénario = un fichier `tools/video3d/studio/F11.swift` … `F20.swift` (phrases, ton de la voix, titres, objets 3D), à ajouter dans `Liste.swift`.
+- Tons de voix : `normal`, `sourire`, `energie`, `grave`, `bas`, `doute`, `lent` ; `[rire]` à la fin d'une phrase ajoute un rire.
+- La couverture est aussi la toute première image de la vidéo : TikTok et Instagram ne montrent jamais une image vide.
