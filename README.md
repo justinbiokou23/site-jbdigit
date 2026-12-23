@@ -167,3 +167,18 @@ tools/video3d/build/studio 11 planche /tmp/planche.jpg   # planche de contrôle,
 - Un scénario = un fichier `tools/video3d/studio/F11.swift` … `F20.swift` (phrases, ton de la voix, titres, objets 3D), à ajouter dans `Liste.swift`.
 - Tons de voix : `normal`, `sourire`, `energie`, `grave`, `bas`, `doute`, `lent` ; `[rire]` à la fin d'une phrase ajoute un rire.
 - La couverture est aussi la toute première image de la vidéo : TikTok et Instagram ne montrent jamais une image vide.
+
+## Photos publicitaires (`tools/affiches/`)
+
+30 visuels 4:5 dans `exports/photos/`, légendes dans `exports/legendes-photos.md`. Les images sont des mises en scène 3D calculées sur le Mac (lancer de rayons), pas des photos prises à l'appareil.
+
+```bash
+cd tools/affiches && mkdir -p build/produits build/hd
+swiftc -O studio/*.swift -o build/studio                # le studio photo
+cd build && ./studio 101,102,103,104,105 600 64 produits # produits des écrans (puis renommer parfum, vase, tasse, bougie, bol)
+python3 ../ecrans.py                                     # écrans, cartes, affiches posés dans les scènes
+./studio 1,2,3 1620 110 hd                               # photos : numéros, largeur, qualité, dossier
+python3 ../compose.py hd ../../../exports/photos 2 1 2 3 # phrase et signature
+```
+
+- Scènes (objets, lumière, cadrage) : `studio/Scenes.swift` ; phrases : `compose.py`.
