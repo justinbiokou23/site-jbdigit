@@ -11,7 +11,7 @@ func monde21(_ s: Scene, _ T: Temps) {
   let ch = Chemin([(0, 0), (0, -7), (0, -14), (3, -21), (8, -27), (10, -34), (9, -41), (4, -47), (-3, -52), (-8.6, -58), (-9, -64), (-4.5, -68.9), (1.5, -68.1), (7.7, -70.8), (11.3, -76), (11.8, -82), (9.2, -87.7), (4.5, -91.1), (-1, -93), (-4.6, -96), (-4.8, -100), (-2, -104), (0, -108), (0, -112)])
   let ph = Chute(), pas = ph.pas, M = Int(ch.long / pas) + 1, fM = Double(M)
   // ------------------------------------------------ minutage
-  let tDebut = T.m(0, 0.62), tVide = T.m(3, 0.99) - 0.34, tPose = T.m(6, 0.475), tRe0 = T.m(7, 0.3), tRe1 = T.m(7, 0.78), tCho = T.m(8, 0.20)
+  let tDebut = T.m(0, 0.62), tVide = T.m(3, 0.99) - 0.34, tPose = T.m(6, 0.55), tRe0 = T.m(7, 0.25), tRe1 = T.m(7, 0.76), tCho = T.m(8, 0.20)
   let aller = courbe([(tDebut, 0), (T.d(1) + 0.1, 5.5), (T.d(1) + 1.2, 24), (T.d(2), 138), (T.d(3) + 0.3, fM - 62), (T.m(3, 0.62), fM - 16), (tVide - 0.25, fM - 1.4), (tVide + 0.9, fM + 9)])
   let arriere = courbe([(tRe0, fM + 9), (tRe0 + 0.25, fM), (tRe1 - 0.1, fM - 58), (tRe1, fM - 58)])
   let retour = courbe([(tRe1 + 0.12, fM - 58), (T.d(8), fM - 40), (tCho, fM), (tCho + 1.5, fM + 40)])
@@ -92,7 +92,7 @@ func monde21(_ s: Scene, _ T: Temps) {
   nuee(V(0, 0, zS), tPose, 26, 2.6, 1.0); let (pf, _) = ch.en(ch.long + 0.7); nuee(pf, tVide + 0.34, 12, 0.9, 0.4)
 
   // ------------------------------------------------ l'appel à l'action, posé sur le logo
-  let P = V(0, 2.75, zMil + 1.5), gA = s.met(SCNNode(), P), t1 = T.m(9, 0.28), zA = T.m(9, 0.785), zJ = T.m(9, 0.875), zP = T.m(9, 0.935)   // s'abonner, aimer, partager : sur le mot
+  let P = V(0, 2.75, zMil + 1.5), gA = s.met(SCNNode(), P), t1 = T.m(9, 0.32), zA = T.m(9, 0.745), zJ = T.m(9, 0.845), zP = T.m(9, 0.915)   // s'abonner, aimer, partager : sur le mot
   let t2 = Tel(ecranJB(), cadre: 0xffc43d), gT = s.met(SCNNode(), V(0, 0.35, 0), dans: gA); s.met(t2.noeud, dans: gT); s.surgit(t2.noeud, t1, de: V(0, -6, 0), tour: V(0, 220, 0), son: nil, vite: 0.7); s.anime { t in gT.rotD = V(Float(4 + 3 * sin(t * 0.8)), Float(-24 + 38 * doux((t - t1) / 6)), 3) }
   let pi = s.met(boutonAbonne(), V(0, -2.0, 1.5), rot: V(-6, 0, 0), dans: gA); s.surgit(pi, zA, de: V(0, -2, 2), tour: V(-120, 0, 0), son: nil); s.flotte(pi, 0.05, 1.3)
   let co = s.met(coeur3D(1.1), V(1.28, 1.25, 1.0), rot: V(0, -14, 10), dans: gA); s.surgit(co, zJ, de: V(3, 1, 2), tour: V(0, 360, 0), son: nil); s.flotte(co, 0.12, 1.2, 1, tourne: 9)
