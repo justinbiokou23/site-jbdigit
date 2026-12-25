@@ -8,6 +8,7 @@ tools/tailwindcss
 tools/video/build/
 tools/video3d/build/
 tools/affiches/build/
+tools/son/build/
 
 # Vidéos : trop lourdes pour GitHub, elles se régénèrent avec perl tools/video/video.pl
 *.mp4

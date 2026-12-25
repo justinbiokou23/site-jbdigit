@@ -4,7 +4,8 @@
 import Foundation
 
 struct Ev: Decodable { let t: Double; let k: String; let d: Double?; let f: String? }
-struct Spec: Decodable { let duration: Double; let style: String; let drop: Double; let cta: Double; let events: [Ev] }
+struct Spec: Decodable { let duration: Double; let style: String; let drop: Double; let cta: Double; let events: [Ev]
+  var sansfx: Bool?, silence: [Double]? }   // sansfx : voix + musique seulement ; silence : la musique s'arrête puis revient
 
 let args = CommandLine.arguments
 let spec = try! JSONDecoder().decode(Spec.self, from: Data(contentsOf: URL(fileURLWithPath: args[1])))
@@ -210,8 +211,9 @@ let st = styles[spec.style] ?? styles["agence"]!
 let beat = 60 / st.bpm, bar = beat * 4
 let breakStart = spec.cta - 1.6
 
-func full(_ t: Double) -> Bool { t >= spec.drop - 0.001 && (t < breakStart || t >= spec.cta - 0.001) }
-func playing(_ t: Double) -> Bool { t >= 0 && t < spec.duration - 0.3 }
+let muet: (Double, Double) = { if let q = spec.silence, q.count == 2 { return (q[0], q[1]) }; return (-9, -9) }()
+func full(_ t: Double) -> Bool { if t >= muet.0 - 0.02 && t < muet.1 - 0.02 { return false }; return t >= spec.drop - 0.001 && (t < breakStart || t >= spec.cta - 0.001) }
+func playing(_ t: Double) -> Bool { (t < muet.0 - 0.02 || t >= muet.1 - 0.02) && t >= 0 && t < spec.duration - 0.3 }
 
 var kicks: [Double] = []
 var b0 = spec.drop; while b0 > 0 { b0 -= bar }
@@ -261,13 +263,13 @@ while t < spec.duration {
     }
   }
   t += bar; barIdx += 1
+  if muet.0 > 0 && t > muet.0 && t < muet.1 { t = muet.1; barIdx = 0 }   // la reprise tombe pile sur un premier temps
 }
 
 // ------------------------------------------------------------------ effets sonores
 var voiceSpans: [(Double, Double)] = []
 let pro = spec.events.contains { $0.k == "voixpro" }   // voix de studio : le fond lui laisse plus de place
-put(sfx, breakStart, riser(1.6), 0.5, rev: 0.2)
-put(sfx, spec.cta, impact(), 0.9, rev: 0.3)
+if spec.sansfx != true { put(sfx, breakStart, riser(1.6), 0.5, rev: 0.2); put(sfx, spec.cta, impact(), 0.9, rev: 0.3) }
 for e in spec.events {
   switch e.k {
   case "whoosh": put(sfx, e.t - 0.3, whoosh(), 0.42, pan: Float(noise() * 0.5))
@@ -335,6 +337,9 @@ func reverb(_ x: [Float], _ off: Int) -> [Float] {
     for i in 0..<N { let b = buf[idx]; let y = -out[i] + b; buf[idx] = out[i] + b * 0.5; idx = (idx + 1) % d; out[i] = y } }
   return out
 }
+// arrêt net de la musique, puis une nappe seule, très basse, qui prépare le retour
+if muet.0 > 0 { let i0 = Int(muet.0 * sr), i1 = Int(muet.1 * sr), q = len(0.35); for i in i0..<min(N, i1) { let g = max(0, 1 - Float(i - i0) / Float(q)); music.l[i] *= g; music.r[i] *= g; send.l[i] *= g; send.r[i] *= g }
+  var t = muet.0 + 2.4, k = 0; while t < muet.1 - 0.05 { let d = min(bar * 2, muet.1 - t); let ch = st.chords[[2, 3][k % 2]]; put(music, t, pad(ch, d, cutoff: 520), 0.42, rev: 0.45); t += bar * 2; k += 1 } }
 let rvL = reverb(send.l, 0), rvR = reverb(send.r, 23)
 
 // la musique et les effets baissent pendant que la voix parle (rampes de 0,15 s)

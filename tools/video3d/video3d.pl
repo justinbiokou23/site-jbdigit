@@ -11,12 +11,15 @@ my $VOIX = $ENV{JBDIGIT_VOIX} // 'com.apple.ttsbundle.gryphon-neural_fr-FR-D_fr-
 # ton => [demi-tons, intonation, débit, formants (sourire), gain dB]
 my %TON = (normal => [0.3,1.3,0.97,1.015,0], sourire => [0.9,1.4,0.98,1.025,0], energie => [1.3,1.45,1.02,1.025,0.5], grave => [-1.2,1.18,0.92,0.99,0], bas => [-0.7,1.2,0.91,1.0,-1], doute => [0.6,1.5,0.93,1.01,0], lent => [0,1.3,0.86,1.0,0.5]);
 my @DIT = ([qr/\bWhatsApp\b/i,'Ouatsape'],[qr/\bJBDigit\b/i,'Jé-Bé Dijite'],[qr/01 97 30 79 77/,'zéro un, quatre-vingt-dix-sept, trente, soixante-dix-neuf, soixante-dix-sept'],[qr/24 h\/24/i,'vingt-quatre heures sur vingt-quatre']);
+my $PY = "$ENV{HOME}/.local/share/jbdigit-son/env/bin/python";   # Python et Earshot (voir tools/son)
 sub run { my @c = map { encode('UTF-8', $_) } @_; system(@c) == 0 or die "échec : @_\n" }
 sub lit { open my $f, '-|', map { encode('UTF-8', $_) } @_ or die; my @l = <$f>; close $f; chomp @l; @l }
 sub nom { my ($n) = @_; my ($r) = grep { /^\Q$n\E(-|$)/ } lit("$b/studio", 'liste'); $r // die "vidéo inconnue : $n\n" }
+# image calculée en trois morceaux en même temps, puis collés sans perte
+sub rendu3 { my ($q, $nom) = @_; my @p = map { my $k = $_; my $pid = fork // die; if (!$pid) { exec(map { encode('UTF-8', $_) } "$b/studio", $q, 'part', $k, 3) or exit 1 } $pid } 0..2; my $e = 0; for (@p) { waitpid $_, 0; $e ||= $? } die "échec du rendu\n" if $e; my @m = map { "$b/$nom-part$_.mp4" } 0..2; run("$b/joint", "$b/$nom-muet.mp4", @m); unlink map { encode('UTF-8', $_) } @m }
 my ($cmd, @n) = @ARGV; $cmd //= '';
 if ($cmd eq 'compile') {
-  run('sh', '-c', "cd '$d/studio' && swiftc -O *.swift -o ../build/studio"); run('swiftc','-O',"$d/voix.swift",'-o',"$b/voixfx"); run('swiftc','-O',"$v/audio.swift",'-o',"$b/audio"); run('swiftc','-O',"$v/mux.swift",'-o',"$b/mux");
+  run('sh', '-c', "cd '$d/studio' && swiftc -O *.swift -o ../build/studio"); run('swiftc','-O',"$d/voix.swift",'-o',"$b/voixfx"); run('swiftc','-O',"$v/audio.swift",'-o',"$b/audio"); run('swiftc','-O',"$v/mux.swift",'-o',"$b/mux"); run('swiftc','-O',"$d/joint.swift",'-o',"$b/joint");
 } elsif ($cmd eq 'voix') {
   for my $q (@n) { my $nom = nom($q); my $dir = "$b/voix/$nom"; make_path($dir); my (@t, @p); my $i = 0;
     for my $l (lit("$b/studio", $q, 'lignes')) { my ($ton, $txt) = split /\t/, $l, 2; $i++; my $rire = $txt =~ s/\s*\[rire\]// ? 6 : $txt =~ s/\s*\[petitrire\]// ? 3 : 0;
@@ -28,6 +31,9 @@ if ($cmd eq 'compile') {
       print $o join("\t", 'dit', "$f.wav", @s, $r ? 0.1 : 0.02, ($k > 1 && $k % 2) ? 1 : 0), "\n"; print $o join("\t", 'rire', $ah, 240, $r, -1.5, 0.05, 1), "\n" if $r; close $o;
       run("$b/voixfx", sprintf('%s/%02d.wav', $dir, $k), $pl) } print "voix : $nom ($i phrases)\n" }
 } elsif ($cmd eq 'rendu' || $cmd eq 'son') {
-  for my $q (@n) { my $nom = nom($q); if ($cmd eq 'rendu') { run("$b/studio", $q); run("$b/studio", $q, 'couverture', "$x/couvertures/$nom.jpg") } else { run("$b/studio", $q, 'son') }
-    run("$b/audio", "$b/$nom-son.json", "$b/$nom.wav"); run("$b/mux", "$b/$nom-muet.mp4", "$b/$nom.wav", "$x/videos/pub-jbdigit-$nom.mp4") }
+  for my $q (@n) { my $nom = nom($q); if ($cmd eq 'rendu') { rendu3($q, $nom); run("$b/studio", $q, 'son'); run("$b/studio", $q, 'couverture', "$x/couvertures/$nom.jpg") } else { run("$b/studio", $q, 'son') }
+    run("$b/audio", "$b/$nom-son.json", "$b/$nom.wav");
+    my $plan = "$d/../son/plans/$nom.json"; my $piste = "$b/$nom.wav";   # vrais effets sonores, posés par tools/son/mixe.py
+    if (-e encode('UTF-8', $plan)) { $piste = "$b/$nom-final.wav"; run($PY, "$d/../son/mixe.py", $plan, "$b/$nom.wav", "$b/$nom-son.json", $piste, "$b/$nom-rapport.json"); run($PY, "$d/../son/verif.py", $piste, "$b/$nom-final-effets.wav", "$b/$nom-son.json", "$b/$nom-rapport.json") }
+    run("$b/mux", "$b/$nom-muet.mp4", $piste, "$x/videos/pub-jbdigit-$nom.mp4") }
 } else { die "usage : perl video3d.pl compile | voix N… | rendu N… | son N…\n" }

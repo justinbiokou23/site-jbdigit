@@ -10,5 +10,6 @@ switch mode {
 case "planche": rd.planche(URL(fileURLWithPath: a[2]), a.count > 3 ? a[3].split(separator: ",").map { Double($0)! } : [0.3, 0.82])
 case "image": let c = rd.ctx(); rd.image(Double(a[2])!, dans: c); rd.jpg(c.makeImage()!, URL(fileURLWithPath: a[3]))
 case "couverture": let c = rd.ctx(); rd.image(0, dans: c); rd.jpg(c.makeImage()!, URL(fileURLWithPath: a[2]), 0.95)
+case "part": let k = Int(a[2])!, n = Int(a[3])!; rd.video(bld.appendingPathComponent("\(film.nom)-part\(k).mp4"), part: (k, n))
 case "son": rd.sons(bld.appendingPathComponent("\(film.nom)-son.json"))
 default: rd.sons(bld.appendingPathComponent("\(film.nom)-son.json")); rd.video(bld.appendingPathComponent("\(film.nom)-muet.mp4")) }

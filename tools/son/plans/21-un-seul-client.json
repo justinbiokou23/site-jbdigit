@@ -1,0 +1,340 @@
+{
+ "lufs": -14,
+ "retrait": 6,
+ "fondu": [
+  62.16,
+  62.46
+ ],
+ "sons": {
+  "souffle": {
+   "f": "../build/21/wd_1.wav",
+   "b": 1.6,
+   "att": 0.03,
+   "rel": 0.3
+  },
+  "chute": {
+   "f": "../build/21/342533.wav",
+   "a": 0.15,
+   "b": 0.95,
+   "rel": 0.3
+  },
+  "pose": {
+   "f": "../build/21/202106.wav",
+   "a": 0.44,
+   "b": 1.1,
+   "rel": 0.25,
+   "st": -2
+  },
+  "plaque": {
+   "f": "../build/21/342535.wav",
+   "b": 0.95,
+   "rel": 0.3
+  },
+  "clochette": {
+   "f": "../build/21/b_2.wav",
+   "b": 1.65,
+   "rel": 0.6
+  },
+  "pop": {
+   "f": "../build/21/pop_1.wav",
+   "b": 0.5,
+   "rel": 0.2
+  },
+  "domino-seul": {
+   "f": "../build/21/326470.wav",
+   "a": 1.406,
+   "b": 1.75,
+   "rel": 0.2
+  }
+ },
+ "poses": [
+  {
+   "son": "souffle",
+   "t": 15.93,
+   "ancre": "crete",
+   "db": -15,
+   "role": "la caméra plonge vers le dernier domino"
+  },
+  {
+   "son": "chute",
+   "repere": "vide",
+   "ancre": "crete",
+   "db": -5,
+   "role": "le dernier domino tombe à plat, dans le vide"
+  },
+  {
+   "son": "pose",
+   "repere": "pose",
+   "ancre": "crete",
+   "db": -2,
+   "role": "la pièce « site » se pose au sol"
+  },
+  {
+   "son": "plaque",
+   "repere": "site-tombe",
+   "dec": 0.3,
+   "ancre": "crete",
+   "db": -7,
+   "role": "le site bascule sur la foule"
+  },
+  {
+   "son": "clochette",
+   "repere": "boutique",
+   "db": -16,
+   "role": "la boutique s'allume et ouvre"
+  },
+  {
+   "son": "pop",
+   "repere": "numero",
+   "dec": 0.12,
+   "ancre": "crete",
+   "db": -8,
+   "role": "le numéro WhatsApp apparaît"
+  },
+  {
+   "son": "domino-seul",
+   "repere": "gag",
+   "ancre": "crete",
+   "db": -8,
+   "role": "gag : l'ultime domino tombe tout seul"
+  }
+ ],
+ "cascades": [
+  {
+   "nom": "dominos : la course",
+   "role": "chaque domino qui tombe, de la rue à la vue aérienne",
+   "f": "../build/21/326470.wav",
+   "repere": "domino",
+   "de": 2.9,
+   "a": 15.0,
+   "ecart": 0.03,
+   "niveau": [
+    [
+     3,
+     -6
+    ],
+    [
+     4.4,
+     -6
+    ],
+    [
+     9.6,
+     -7
+    ],
+    [
+     10.6,
+     -13
+    ],
+    [
+     15,
+     -15
+    ]
+   ],
+   "attaques": [
+    0.59,
+    0.61,
+    0.64,
+    0.66,
+    0.68,
+    0.72,
+    0.74,
+    0.76,
+    0.79,
+    0.81,
+    0.86,
+    0.88,
+    0.91,
+    0.93,
+    0.95,
+    0.98,
+    1.0,
+    1.02,
+    1.05,
+    1.07,
+    1.1,
+    1.12,
+    1.15,
+    1.2,
+    1.29,
+    1.32,
+    1.38,
+    1.41
+   ],
+   "passe_bas": 9000,
+   "large": 0.35
+  },
+  {
+   "nom": "dominos : le ralenti",
+   "role": "les derniers dominos, un par un",
+   "f": "../build/21/326470.wav",
+   "repere": "domino",
+   "de": 15.0,
+   "a": 18.45,
+   "ecart": 0.05,
+   "niveau": [
+    [
+     15,
+     -18
+    ],
+    [
+     16.6,
+     -9
+    ],
+    [
+     18.4,
+     -6
+    ]
+   ],
+   "dur": 0.11,
+   "attaques": [
+    0.72,
+    0.81,
+    0.86,
+    1.15,
+    1.2,
+    1.29,
+    1.32,
+    1.38,
+    1.41
+   ],
+   "passe_bas": 9000
+  },
+  {
+   "nom": "dominos : à l'envers",
+   "role": "on rembobine : les dominos se relèvent",
+   "f": "../build/21/326470.wav",
+   "repere": "domino-retour",
+   "de": 36.6,
+   "a": 38.0,
+   "ecart": 0.028,
+   "envers": true,
+   "dur": 0.1,
+   "niveau": [
+    [
+     36.9,
+     -8
+    ],
+    [
+     37.9,
+     -6
+    ]
+   ],
+   "attaques": [
+    0.59,
+    0.64,
+    0.68,
+    0.72,
+    0.76,
+    0.81,
+    0.86,
+    0.91,
+    0.95,
+    1.0,
+    1.05,
+    1.1,
+    1.15,
+    1.2,
+    1.29,
+    1.32,
+    1.38,
+    1.41
+   ],
+   "passe_bas": 9000
+  },
+  {
+   "nom": "dominos : la reprise",
+   "role": "la file repart vers le site",
+   "f": "../build/21/326470.wav",
+   "repere": "domino",
+   "de": 38.0,
+   "a": 41.0,
+   "ecart": 0.03,
+   "niveau": [
+    [
+     38,
+     -10
+    ],
+    [
+     40.9,
+     -6
+    ]
+   ],
+   "attaques": [
+    0.59,
+    0.64,
+    0.68,
+    0.72,
+    0.76,
+    0.81,
+    0.86,
+    0.91,
+    0.95,
+    1.0,
+    1.05,
+    1.1,
+    1.15,
+    1.2,
+    1.29,
+    1.32,
+    1.38,
+    1.41
+   ],
+   "passe_bas": 9000
+  },
+  {
+   "nom": "dominos : la foule",
+   "role": "la foule entière tombe, rang après rang",
+   "f": "../build/21/326470.wav",
+   "repere": "rang",
+   "de": 41.4,
+   "a": 46.2,
+   "couches": 4,
+   "large": 0.6,
+   "niveau": [
+    [
+     41.5,
+     -12
+    ],
+    [
+     44,
+     -12
+    ],
+    [
+     46,
+     -17
+    ]
+   ],
+   "attaques": [
+    0.59,
+    0.61,
+    0.64,
+    0.66,
+    0.68,
+    0.72,
+    0.74,
+    0.76,
+    0.79,
+    0.81,
+    0.86,
+    0.88,
+    0.91,
+    0.93,
+    0.95,
+    0.98,
+    1.0,
+    1.02,
+    1.05,
+    1.07,
+    1.1,
+    1.12,
+    1.15,
+    1.2,
+    1.29,
+    1.32,
+    1.38,
+    1.41
+   ],
+   "passe_bas": 9000
+  }
+ ]
+}

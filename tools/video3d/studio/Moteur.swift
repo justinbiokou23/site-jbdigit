@@ -6,6 +6,7 @@ import AVFoundation
 
 typealias V = SIMD3<Float>
 let W = 1080, H = 1920, FPS = 30.0
+let FLOU = Int(ProcessInfo.processInfo.environment["JBDIGIT_FLOU"] ?? "") ?? 4   // images intermédiaires par image (flou de mouvement)
 let ici = URL(fileURLWithPath: CommandLine.arguments[0]).resolvingSymlinksInPath().deletingLastPathComponent().deletingLastPathComponent()  // tools/video3d
 let racine = ici.deletingLastPathComponent().deletingLastPathComponent()
 
@@ -32,11 +33,14 @@ struct Titre { let texte: String; let debut: Double; let fin: Double; let haut: 
 final class Plan {
   let voix: String, ton: String, mini: Double, monte: (Scene) -> Void
   var titres: [(String, Double, Double)] = []; var haut = false; var taille: CGFloat = 96
-  init(_ voix: String, ton: String = "normal", mini: Double = 2.2, titre: String = "", titres: [(String, Double, Double)] = [], haut: Bool = false, taille: CGFloat = 96, _ monte: @escaping (Scene) -> Void) {
+  init(_ voix: String, ton: String = "normal", mini: Double = 2.2, titre: String = "", titres: [(String, Double, Double)] = [], haut: Bool = false, taille: CGFloat = 96, _ monte: @escaping (Scene) -> Void = { _ in }) {
     self.voix = voix; self.ton = ton; self.mini = mini; self.monte = monte; self.haut = haut; self.taille = taille
     self.titres = titre.isEmpty ? titres : [(titre, 0, 1)] }
 }
-struct Film { let nom: String, musique: String, amb: Ambiance, couverture: [String], accroche: String; let plans: [Plan] }
+struct Film { let nom: String, musique: String, amb: Ambiance, couverture: [String], accroche: String; let plans: [Plan]
+  var monde: ((Scene, Temps) -> Void)? = nil; var silence: [Double] = [] }   // monde : un seul décor et une seule prise pour tout le film
+// minutage du film : m(plan, 0…1) = instant de la phrase, en secondes depuis le début
+struct Temps { let debuts: [Double], durees: [(Double, Double)], total: Double; func m(_ k: Int, _ x: Double) -> Double { debuts[k] + 0.25 + x * max(durees[k].1, 0.5) }; func d(_ k: Int) -> Double { debuts[k] } }
 
 final class Scene {
   let scene = SCNScene(), camera = SCNNode(), amb: Ambiance, dur: Double, vd: Double, premier: Bool
@@ -147,47 +151,52 @@ final class Rendu {
   init(_ f: Film) { film = f; let d = ici.appendingPathComponent("build/voix/\(f.nom)")
     for (k, p) in f.plans.enumerated() { let u = d.appendingPathComponent(String(format: "%02d.wav", k + 1)); var v = 0.0; if let a = try? AVAudioFile(forReading: u) { v = Double(a.length) / a.processingFormat.sampleRate } else { v = Double(p.voix.count) / 15 }
       let du = max(p.mini, 0.25 + v + (k == f.plans.count - 1 ? 1.7 : 0.6)); durees.append((du, v)); debuts.append(total); total += du } }
-  func scene(_ k: Int) -> Scene { if let s = scenes[k] { return s }; for q in scenes.keys where q < k - 1 || q > k + 1 { scenes[q] = nil }
+  var temps: Temps { Temps(debuts: debuts, durees: durees, total: total) }
+  lazy var unique: Scene? = { guard let f = film.monde else { return nil }; let s = Scene(film.amb, dur: total, vd: total, premier: true); f(s, temps); for (k, p) in film.plans.enumerated() { let y0: CGFloat = p.haut ? 285 : 1405; mots[k] = p.titres.map { (composer($0.0, taille: p.taille, y0: y0, amb: s.amb), $0.1 == 0 ? 0.12 : 0.25 + $0.1 * durees[k].1, $0.2 >= 1 ? durees[k].0 : 0.25 + $0.2 * durees[k].1) } }; return s }()
+  func scene(_ k: Int) -> Scene { if let s = unique { return s }; if let s = scenes[k] { return s }; for q in scenes.keys where q < k - 1 || q > k + 1 { scenes[q] = nil }
     let s = Scene(film.amb, dur: durees[k].0, vd: durees[k].1, premier: k == 0); film.plans[k].monte(s); scenes[k] = s
     let p = film.plans[k]; mots[k] = p.titres.map { (composer($0.0, taille: p.taille, y0: p.haut ? 285 : 1405, amb: s.amb), $0.1 == 0 ? 0.12 : s.p($0.1), $0.2 >= 1 ? s.dur : s.p($0.2)) }; return s }
   func couvertureMots() -> [Mot] { var y: CGFloat = 0; let n = film.couverture.count; var out: [Mot] = []; let tailles = film.couverture.map { $0.count > 16 ? 118.0 : $0.count > 9 ? 150.0 : 190.0 } as [CGFloat]
     let tot = tailles.reduce(0) { $0 + $1 * 1.1 }; y = 1270 - tot / 2; for i in 0..<n { out += composer(film.couverture[i], taille: tailles[i], y0: y + tailles[i] / 2, amb: film.amb, large: 970, lignesMax: 1); y += tailles[i] * 1.1 }; return out }
-  func pose(_ s: Scene, _ k: Int, _ t: Double) { for a in s.anims { a(t) }
+  func pose(_ s: Scene, _ k: Int, _ t0: Double) { let un = film.monde != nil, t = un ? t0 + debuts[k] : t0; for a in s.anims { a(t) }
     var o = s.oeil(t), v = s.vise(t); var roul = s.roulis(t), ang = s.angle(t); let m = s.main * 0.035
-    if !film.plans[k].haut { o.y -= 0.42; v.y -= 0.42 }   // laisse la place au titre en bas
+    if !un && !film.plans[k].haut { o.y -= 0.42; v.y -= 0.42 }   // laisse la place au titre en bas
     o += V(Float(bruit(t * 0.8, 1)), Float(bruit(t * 0.7, 5)), 0) * Float(m); v += V(Float(bruit(t * 0.9, 9)), Float(bruit(t * 0.75, 3)), 0) * Float(m)
     // raccords : la caméra file d'un plan à l'autre
-    let a = k == 0 ? 0 : 1 - sortie(t / 0.55), b = k == film.plans.count - 1 ? 0 : entree(rampe(t, s.dur - 0.2, s.dur)); let dir = v - o; let dr = simd_normalize(simd_cross(dir, V(0, 1, 0))), l = simd_length(dir)
+    let a = k == 0 || un ? 0 : 1 - sortie(t / 0.55), b = k == film.plans.count - 1 || un ? 0 : entree(rampe(t, s.dur - 0.2, s.dur)); let dir = v - o; let dr = simd_normalize(simd_cross(dir, V(0, 1, 0))), l = simd_length(dir)
     switch k % 4 { case 1: o -= dir * Float(a) * 0.55; ang += a * 16; case 2: v += dr * Float(a) * l * 0.9; roul += a * 9; case 3: v += V(0, Float(a) * l * 0.75, 0); default: o += dir * Float(a) * 0.35; roul -= a * 20 }
     switch (k + 1) % 4 { case 1: o += dir * Float(b) * 0.55; case 2: v -= dr * Float(b) * l * 0.9; roul -= b * 9; case 3: v -= V(0, Float(b) * l * 0.75, 0); default: o -= dir * Float(b) * 0.3; roul += b * 20 }
     s.camera.simdPosition = o; s.camera.simdLook(at: v, up: V(0, 1, 0), localFront: V(0, 0, -1)); s.camera.simdOrientation = s.camera.simdOrientation * simd_quatf(angle: Float(roul * .pi / 180), axis: V(0, 0, 1))
     let c = s.camera.camera!; c.fieldOfView = CGFloat(ang); c.focusDistance = CGFloat(s.net?(t) ?? Double(simd_length(s.vise(t) - o))); c.fStop = CGFloat(s.ouverture) }
   func prise(_ s: Scene, _ aa: SCNAntialiasingMode) -> CGImage { r.scene = s.scene; r.pointOfView = s.camera; SCNTransaction.flush(); let i = r.snapshot(atTime: 0, with: CGSize(width: W, height: H), antialiasingMode: aa); return i.cgImage(forProposedRect: nil, context: nil, hints: nil)! }
+  // plus ça bouge à l'écran, plus on calcule d'images intermédiaires
+  func flou(_ s: Scene, _ t: Double) -> Int { let a = s.oeil(t), b = s.oeil(t + 1 / FPS), v = s.vise(t), w = s.vise(t + 1 / FPS), d = simd_distance(a, v); let px = Double(simd_distance(simd_normalize(v - a), simd_normalize(w - b)) + simd_distance(a, b) / d * 1.6) * 1900 * 0.55 / 0.9; return min(16, max(FLOU, Int(px / 5))) }
   func image(_ t: Double, dans c: CGContext, net: Bool = false) { let k = max(0, (debuts.lastIndex { $0 <= t + 1e-6 }) ?? 0), s = scene(k), u = t - debuts[k]; let plein = CGRect(x: 0, y: 0, width: W, height: H)
-    let vite = !net && ((k > 0 && u < 0.34) || (k < film.plans.count - 1 && u > s.dur - 0.17)); let n = vite ? 5 : 1; c.setAlpha(1)
-    for j in 0..<n { pose(s, k, u + Double(j) / Double(n) / FPS * 0.8); let im = prise(s, n > 1 ? .multisampling2X : .multisampling4X); c.setAlpha(1 / CGFloat(j + 1)); c.draw(im, in: plein) }
+    let vite = !net && ((k > 0 && u < 0.34) || (k < film.plans.count - 1 && u > s.dur - 0.17)); let un = film.monde != nil; let n = un ? (net ? 1 : flou(s, t)) : vite ? 5 : 1; c.setAlpha(1)
+    for j in 0..<n { pose(s, k, u + Double(j) / Double(n) / FPS * (un ? 0.55 : 0.8)); let im = prise(s, n > 1 && !un ? .multisampling2X : .multisampling4X); c.setAlpha(1 / CGFloat(j + 1)); c.draw(im, in: plein) }
     c.setAlpha(1)
     // couverture : complète dès la toute première image
     let fc = 1.15; if k == 0 && u < fc { dessineTitre(c, cov, 1, reste: fc - u, fige: true) }
     for (m, a, b) in mots[k] ?? [] { let a2 = k == 0 ? max(a, fc + 0.02) : a; if u >= a2 && u < b { dessineTitre(c, m, u - a2, reste: b - u, fige: false) } }
-    if k > 0 && u < 0.3 { let q = u / 0.3; c.saveGState(); c.setBlendMode(.plusLighter); c.setAlpha(CGFloat(0.5 * pow(1 - q, 2))); c.translateBy(x: CGFloat(-300 + 1700 * q), y: 960); c.rotate(by: -0.35); c.draw(lueur(film.amb.accent), in: CGRect(x: -420, y: -1500, width: 840, height: 3000)); c.restoreGState() } }
+    if !un && k > 0 && u < 0.3 { let q = u / 0.3; c.saveGState(); c.setBlendMode(.plusLighter); c.setAlpha(CGFloat(0.5 * pow(1 - q, 2))); c.translateBy(x: CGFloat(-300 + 1700 * q), y: 960); c.rotate(by: -0.35); c.draw(lueur(film.amb.accent), in: CGRect(x: -420, y: -1500, width: 840, height: 3000)); c.restoreGState() } }
   func jpg(_ i: CGImage, _ u: URL, _ q: Double = 0.92) { try! NSBitmapImageRep(cgImage: i).representation(using: .jpeg, properties: [.compressionFactor: q])!.write(to: u) }
   func ctx() -> CGContext { CGContext(data: nil, width: W, height: H, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)! }
   // planche de contrôle : 2 images par plan
   func planche(_ out: URL, _ fr: [Double]) { let n = film.plans.count, w = 216, h = 384; let p = CGContext(data: nil, width: w * n, height: h * fr.count, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue)!; p.interpolationQuality = .high; let c = ctx()
     for k in 0..<n { for (j, f) in fr.enumerated() { autoreleasepool { image(debuts[k] + (k == 0 && j == 0 ? 0 : durees[k].0 * f), dans: c, net: true); p.draw(c.makeImage()!, in: CGRect(x: k * w, y: (fr.count - 1 - j) * h, width: w, height: h)) } } }
     jpg(p.makeImage()!, out) }
-  func video(_ out: URL) { try? FileManager.default.removeItem(at: out); let w = try! AVAssetWriter(outputURL: out, fileType: .mp4)
+  func video(_ out: URL, part: (Int, Int) = (0, 1)) { try? FileManager.default.removeItem(at: out); let w = try! AVAssetWriter(outputURL: out, fileType: .mp4)
     let i = AVAssetWriterInput(mediaType: .video, outputSettings: [AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: W, AVVideoHeightKey: H, AVVideoColorPropertiesKey: [AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2, AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2, AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2], AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 12_000_000, AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel, AVVideoExpectedSourceFrameRateKey: 30, AVVideoMaxKeyFrameIntervalKey: 60]])
     i.expectsMediaDataInRealTime = false; let ad = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: i, sourcePixelBufferAttributes: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey as String: W, kCVPixelBufferHeightKey as String: H]); w.add(i); w.startWriting(); w.startSession(atSourceTime: .zero)
-    let N = Int(total * FPS); let t0 = Date()
-    for f in 0..<N { autoreleasepool { var pb: CVPixelBuffer?; CVPixelBufferPoolCreatePixelBuffer(nil, ad.pixelBufferPool!, &pb); CVPixelBufferLockBaseAddress(pb!, [])
+    let N = Int(total * FPS); let t0 = Date(); let d0 = N * part.0 / part.1 / 60 * 60, d1 = part.0 + 1 == part.1 ? N : N * (part.0 + 1) / part.1 / 60 * 60
+    for f in d0..<d1 { autoreleasepool { var pb: CVPixelBuffer?; CVPixelBufferPoolCreatePixelBuffer(nil, ad.pixelBufferPool!, &pb); CVPixelBufferLockBaseAddress(pb!, [])
       let c = CGContext(data: CVPixelBufferGetBaseAddress(pb!), width: W, height: H, bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(pb!), space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)!
-      image(Double(f) / FPS, dans: c); CVPixelBufferUnlockBaseAddress(pb!, []); while !i.isReadyForMoreMediaData { usleep(2000) }; ad.append(pb!, withPresentationTime: CMTime(value: CMTimeValue(f), timescale: CMTimeScale(FPS))) } }
+      image(Double(f) / FPS, dans: c); CVPixelBufferUnlockBaseAddress(pb!, []); while !i.isReadyForMoreMediaData { usleep(2000) }; ad.append(pb!, withPresentationTime: CMTime(value: CMTimeValue(f - d0), timescale: CMTimeScale(FPS))) } }
     i.markAsFinished(); let g = DispatchSemaphore(value: 0); w.finishWriting { g.signal() }; g.wait(); if w.status != .completed { print("ECHEC écriture", w.error as Any); exit(1) }
-    print(String(format: "%@ : %.1f s, %d images en %.0f s", film.nom, total, N, -t0.timeIntervalSinceNow)) }
+    print(String(format: "%@ : %.1f s, %d images en %.0f s", film.nom, total, d1 - d0, -t0.timeIntervalSinceNow)) }
   func sons(_ out: URL) { var ev: [[String: Any]] = []; func e(_ t: Double, _ k: String, _ d: Double? = nil, _ f: String? = nil) { var o: [String: Any] = ["t": max(0, t), "k": k]; if let d { o["d"] = d }; if let f { o["f"] = f }; ev.append(o) }
-    for k in 0..<film.plans.count { let s = scene(k); if k > 0 { e(debuts[k], "whoosh") }; for (t, n, d) in s.sons where t < s.dur { e(debuts[k] + t, n, d) }
+    let un = film.monde != nil; for k in 0..<film.plans.count { if !un { let s = scene(k); if k > 0 { e(debuts[k], "whoosh") }; for (t, n, d) in s.sons where t < s.dur { e(debuts[k] + t, n, d) } }
       let v = ici.appendingPathComponent("build/voix/\(film.nom)/\(String(format: "%02d", k + 1)).wav").path; if FileManager.default.fileExists(atPath: v) { e(debuts[k] + 0.25, "voixpro", durees[k].1, v) } }
-    let o: [String: Any] = ["duration": total, "style": film.musique, "drop": debuts.count > 1 ? debuts[1] : 0, "cta": debuts[max(0, debuts.count - 2)], "events": ev]; try! JSONSerialization.data(withJSONObject: o).write(to: out) }
+    var o: [String: Any] = ["duration": total, "style": film.musique, "drop": debuts.count > 1 ? debuts[1] : 0, "cta": debuts[max(0, debuts.count - 2)], "events": ev]; if un { let s = scene(0); o["sansfx"] = true; o["silence"] = film.silence.count == 4 ? [temps.m(Int(film.silence[0]), film.silence[1]), temps.m(Int(film.silence[2]), film.silence[3])] : []; o["reperes"] = s.sons.map { ["t": $0.0, "nom": $0.1, "d": $0.2 ?? 0] as [String: Any] } }
+    try! JSONSerialization.data(withJSONObject: o).write(to: out) }
 }
