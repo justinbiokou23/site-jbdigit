@@ -2,8 +2,8 @@
  "lufs": -14,
  "retrait": 6,
  "fondu": [
-  62.16,
-  62.46
+  65.83,
+  66.09
  ],
  "sons": {
   "souffle": {
@@ -45,12 +45,22 @@
    "a": 1.406,
    "b": 1.75,
    "rel": 0.2
+  },
+  "bulle": {
+   "f": "../build/21/bulle_1.wav",
+   "b": 0.32,
+   "rel": 0.1
+  },
+  "file": {
+   "f": "../build/21/wf_3.wav",
+   "b": 0.27,
+   "rel": 0.08
   }
  },
  "poses": [
   {
    "son": "souffle",
-   "t": 15.93,
+   "t": 19.1,
    "ancre": "crete",
    "db": -15,
    "role": "la caméra plonge vers le dernier domino"
@@ -85,11 +95,11 @@
   },
   {
    "son": "pop",
-   "repere": "numero",
-   "dec": 0.12,
+   "repere": "abonne",
+   "dec": 0.15,
    "ancre": "crete",
    "db": -8,
-   "role": "le numéro WhatsApp apparaît"
+   "role": "le bouton S'abonner apparaît"
   },
   {
    "son": "domino-seul",
@@ -97,6 +107,22 @@
    "ancre": "crete",
    "db": -8,
    "role": "gag : l'ultime domino tombe tout seul"
+  },
+  {
+   "son": "bulle",
+   "repere": "aime",
+   "dec": 0.15,
+   "ancre": "crete",
+   "db": -10,
+   "role": "le cœur « J'aime » apparaît"
+  },
+  {
+   "son": "file",
+   "repere": "partage",
+   "dec": 0.12,
+   "ancre": "crete",
+   "db": -12,
+   "role": "la flèche « Partager » file"
   }
  ],
  "cascades": [
@@ -105,8 +131,8 @@
    "role": "chaque domino qui tombe, de la rue à la vue aérienne",
    "f": "../build/21/326470.wav",
    "repere": "domino",
-   "de": 2.9,
-   "a": 15.0,
+   "de": 3.0,
+   "a": 18.4,
    "ecart": 0.03,
    "niveau": [
     [
@@ -114,19 +140,19 @@
      -6
     ],
     [
-     4.4,
+     5,
      -6
     ],
     [
-     9.6,
+     11.6,
      -7
     ],
     [
-     10.6,
+     13,
      -13
     ],
     [
-     15,
+     18.4,
      -15
     ]
    ],
@@ -168,20 +194,20 @@
    "role": "les derniers dominos, un par un",
    "f": "../build/21/326470.wav",
    "repere": "domino",
-   "de": 15.0,
-   "a": 18.45,
+   "de": 18.4,
+   "a": 22.9,
    "ecart": 0.05,
    "niveau": [
     [
-     15,
+     18.4,
      -18
     ],
     [
-     16.6,
+     20.5,
      -9
     ],
     [
-     18.4,
+     22.9,
      -6
     ]
    ],
@@ -204,18 +230,18 @@
    "role": "on rembobine : les dominos se relèvent",
    "f": "../build/21/326470.wav",
    "repere": "domino-retour",
-   "de": 36.6,
-   "a": 38.0,
+   "de": 40.7,
+   "a": 42.2,
    "ecart": 0.028,
    "envers": true,
    "dur": 0.1,
    "niveau": [
     [
-     36.9,
+     40.9,
      -8
     ],
     [
-     37.9,
+     42.1,
      -6
     ]
    ],
@@ -246,16 +272,16 @@
    "role": "la file repart vers le site",
    "f": "../build/21/326470.wav",
    "repere": "domino",
-   "de": 38.0,
-   "a": 41.0,
+   "de": 42.1,
+   "a": 45.0,
    "ecart": 0.03,
    "niveau": [
     [
-     38,
+     42.1,
      -10
     ],
     [
-     40.9,
+     44.8,
      -6
     ]
    ],
@@ -286,21 +312,21 @@
    "role": "la foule entière tombe, rang après rang",
    "f": "../build/21/326470.wav",
    "repere": "rang",
-   "de": 41.4,
-   "a": 46.2,
+   "de": 45.3,
+   "a": 50.2,
    "couches": 4,
    "large": 0.6,
    "niveau": [
     [
-     41.5,
+     45.5,
      -12
     ],
     [
-     44,
+     48,
      -12
     ],
     [
-     46,
+     50,
      -17
     ]
    ],

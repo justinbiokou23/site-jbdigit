@@ -19,9 +19,12 @@ sub nom { my ($n) = @_; my ($r) = grep { /^\Q$n\E(-|$)/ } lit("$b/studio", 'list
 sub rendu3 { my ($q, $nom) = @_; my @p = map { my $k = $_; my $pid = fork // die; if (!$pid) { exec(map { encode('UTF-8', $_) } "$b/studio", $q, 'part', $k, 3) or exit 1 } $pid } 0..2; my $e = 0; for (@p) { waitpid $_, 0; $e ||= $? } die "échec du rendu\n" if $e; my @m = map { "$b/$nom-part$_.mp4" } 0..2; run("$b/joint", "$b/$nom-muet.mp4", @m); unlink map { encode('UTF-8', $_) } @m }
 my ($cmd, @n) = @ARGV; $cmd //= '';
 if ($cmd eq 'compile') {
-  run('sh', '-c', "cd '$d/studio' && swiftc -O *.swift -o ../build/studio"); run('swiftc','-O',"$d/voix.swift",'-o',"$b/voixfx"); run('swiftc','-O',"$v/audio.swift",'-o',"$b/audio"); run('swiftc','-O',"$v/mux.swift",'-o',"$b/mux"); run('swiftc','-O',"$d/joint.swift",'-o',"$b/joint");
+  run('sh', '-c', "cd '$d/studio' && swiftc -O *.swift -o ../build/studio"); run('swiftc','-O',"$d/voix.swift",'-o',"$b/voixfx"); run('swiftc','-O',"$v/audio.swift",'-o',"$b/audio"); run('swiftc','-O',"$v/mux.swift",'-o',"$b/mux"); run('swiftc','-O',"$d/joint.swift",'-o',"$b/joint"); make_path("$d/../son/build"); run('swiftc','-parse-as-library','-O',"$d/../son/mots.swift",'-o',"$d/../son/build/mots");
 } elsif ($cmd eq 'voix') {
   for my $q (@n) { my $nom = nom($q); my $dir = "$b/voix/$nom"; make_path($dir); my (@t, @p); my $i = 0;
+    if ($nom =~ /^(\d+)/ && $1 >= 21) {   # depuis la vidéo 21 : la voix de JBDigit, recréée sur ce Mac (tools/son/voix.py)
+      my $l = "$b/$nom-lignes.tsv"; open my $o, '>', $l; print $o "$_\n" for lit("$b/studio", $q, 'lignes'); close $o;
+      run("$ENV{HOME}/.local/share/jbdigit-voix/env/bin/python", "$d/../son/voix.py", $nom, $l, $dir); print "voix : $nom\n"; next }
     for my $l (lit("$b/studio", $q, 'lignes')) { my ($ton, $txt) = split /\t/, $l, 2; $i++; my $rire = $txt =~ s/\s*\[rire\]// ? 6 : $txt =~ s/\s*\[petitrire\]// ? 3 : 0;
       $txt =~ s/$_->[0]/$_->[1]/g for @DIT; my $f = "$b/brut/" . md5_hex(encode('UTF-8', "$VOIX|$txt")); push @t, [$txt, $f] unless -s "$f.wav"; push @p, [$i, $ton, $f, $rire] }
     my $ah = "$d/ah.wav";   # un « Ah ! » de la même voix, qui sert à fabriquer le rire
