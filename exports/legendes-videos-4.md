@@ -111,3 +111,30 @@ Tu savais qu'il y avait tout ça sous un site ? 👇
 **TikTok**
 
 Ton site, tu ne vois que la pointe 🧊🤿 Clique sur le lien dans ma bio, et abonne-toi ! #SiteWeb #Iceberg #Entrepreneur #Benin #Cotonou
+
+---
+
+## 25. LE LABYRINTHE
+
+Fichier : `pub-jbdigit-25-le-labyrinthe.mp4`
+
+**Instagram / Facebook**
+
+Bienvenue dans le grand jeu : trouve la boutique ! 🧭
+
+Une vieille photo floue. Un statut qui a disparu. Un message sans réponse.
+Ton client voulait juste acheter. Il se retrouve dans un labyrinthe.
+
+Nous, on casse les murs : produits, adresse, horaires, numéro, tout au même endroit.
+
+❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
+👉 Clique sur le lien dans ma bio !
+📲 WhatsApp : 01 97 30 79 77
+
+Tu t'es déjà perdu en cherchant une boutique ? 👇
+
+#SiteWeb #Boutique #Entrepreneur #Benin #Cotonou #JBDigit
+
+**TikTok**
+
+Ton client cherche ta boutique… dans un labyrinthe 🧭😂 Abonne-toi, aime et partage ! #Boutique #SiteWeb #Entrepreneur #Benin #Cotonou

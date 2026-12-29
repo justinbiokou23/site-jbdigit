@@ -57,3 +57,10 @@ Les enregistrements, les prises et la voix produite restent sur le Mac et ne von
 | La glace se détache | « Ice Crack 6 », ecfike, via Openverse (freesound.org/people/ecfike/sounds/177216) | CC0 |
 | Plongeon, la page coule, saut du plongeur | « water splashing », ssierra1202, via Openverse (id 46712ee7) | CC0 |
 | Fond de l'eau, chronomètre, cadenas, résultat trouvé, dents, bouton, boutons de fin | générés avec Earshot (`underwater/deep`, `clock/ticktock`, `lock/key`, `success/rise`, `teeth/chatter`, `pop/bubble`, `cork/bottle`, `whoosh/fast`) | libres, usage commercial compris |
+
+## Sources de la vidéo 25
+
+| Son | Origine | Licence |
+|---|---|---|
+| La porte de la boutique | « Door Bell Old Store », dbache, via Openverse (id 133cc135) | CC0 |
+| Pas, mauvaises réponses, choc, toucher, murs qui bougent, murs cassés, site, ligne droite, boutons de fin | générés avec Earshot (`step/tile`, `buzzer/deny`, `error/knock`, `punch/body`, `tap/tone`, `garage_door/open`, `explosion/near`, `success/rise`, `shine/sweep`…) | libres, usage commercial compris |
