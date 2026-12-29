@@ -57,3 +57,30 @@ Et toi, tu expliques comment le chemin de ta boutique ? 👇
 **TikTok**
 
 « Tourne après le grand manguier et demande Rodrigue » 🌳😅 Clique sur le lien dans ma bio, et abonne-toi ! #SiteWeb #Zem #Boutique #Benin #Cotonou
+
+---
+
+## 23. TA CARTE EST PASSÉE À LA MACHINE
+
+Fichier : `pub-jbdigit-23-passee-a-la-machine.mp4`
+
+**Instagram / Facebook**
+
+Ta carte de visite est magnifique… jusqu'au samedi, jour de lessive. 👖🫧
+
+Le nom s'efface, le numéro se décolle, l'adresse part avec l'eau.
+Et le lundi, ton client a besoin de toi.
+
+Un site, lui, ne se froisse pas et ne se mouille pas.
+
+👉 Clique sur le lien dans ma bio et visite mon site.
+❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
+📲 WhatsApp : 01 97 30 79 77
+
+Combien de cartes de visite as-tu retrouvées en boule ? 👇
+
+#CarteDeVisite #SiteWeb #Entrepreneur #Benin #Cotonou #JBDigit
+
+**TikTok**
+
+Ta carte de visite a survécu à la machine ? 👖😂 Clique sur le lien dans ma bio, et abonne-toi ! #CarteDeVisite #SiteWeb #Entrepreneur #Benin #Cotonou

@@ -1,0 +1,34 @@
+{
+ "lufs": -14, "retrait": 6,
+ "sons": {
+  "poche": {"f": "../build/23/cloth-rustle_1.wav", "rel": 0.15},
+  "porte": {"f": "../build/23/439d902d.wav", "a": 0.4, "rel": 0.2},
+  "tambour": {"f": "../build/23/washing_machine-spin_2.wav", "a": 4.0, "b": 14.3, "att": 0.4, "rel": 1.0, "st": 1},
+  "bulles": {"f": "../build/23/bubble-rise_2.wav", "rel": 0.1},
+  "boule": {"f": "../build/23/13c3b941.wav", "a": 0.4, "b": 1.9, "rel": 0.4},
+  "pieces": {"f": "../build/23/coins-floor_1.wav", "rel": 0.2},
+  "presse": {"f": "../build/23/heavy_drop-floor_1.wav", "b": 0.9, "rel": 0.4},
+  "eau": {"f": "../build/23/46712ee7.wav", "a": 0.15, "b": 1.6, "rel": 0.7},
+  "touche": {"f": "../build/23/tap-tone_1.wav", "rel": 0.05},
+  "pop": {"f": "../build/23/pop_1.wav", "b": 0.5, "rel": 0.2},
+  "bulle": {"f": "../build/23/bulle_1.wav", "b": 0.32, "rel": 0.1},
+  "file": {"f": "../build/23/wf_3.wav", "b": 0.27, "rel": 0.08},
+  "propre": {"f": "../build/23/sparkle-burst_1.wav", "rel": 0.2}
+ },
+ "poses": [
+  {"son": "poche", "repere": "poche", "db": -14, "role": "la carte glisse dans la poche"},
+  {"son": "porte", "repere": "porte", "ancre": "crete", "db": -10, "role": "la porte de la machine claque"},
+  {"son": "tambour", "repere": "tambour", "db": -21, "role": "le tambour tourne pendant tout le lavage"},
+  {"son": "bulles", "repere": "decolle", "db": -15, "role": "l'encre se décolle sous l'eau"},
+  {"son": "boule", "repere": "boule", "db": -15, "role": "il sort la boule de papier"},
+  {"son": "pieces", "repere": "vente", "db": -14, "role": "les pièces s'envolent : vente perdue"},
+  {"son": "presse", "repere": "presse", "ancre": "crete", "db": -10, "role": "la presse tombe sur le site, qui ne plie pas"},
+  {"son": "eau", "repere": "eau", "db": -16, "role": "l'eau tombe sur le site"},
+  {"son": "touche", "repere": "tout", "ancre": "crete", "db": -16, "role": "la page du site s'ouvre"},
+  {"son": "pop", "repere": "abonne", "dec": 0.15, "ancre": "crete", "db": -12, "role": "le bouton S'abonner apparaît"},
+  {"son": "bulle", "repere": "aime", "dec": 0.15, "ancre": "crete", "db": -14, "role": "le cœur « J'aime » apparaît"},
+  {"son": "file", "repere": "partage", "dec": 0.12, "ancre": "crete", "db": -15, "role": "la flèche « Partager » file"},
+  {"son": "propre", "repere": "propre", "db": -12, "role": "gag : le jean brille de propreté"}
+ ],
+ "cascades": []
+}

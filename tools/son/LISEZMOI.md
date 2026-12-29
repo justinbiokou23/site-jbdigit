@@ -40,3 +40,12 @@ Les enregistrements, les prises et la voix produite restent sur le Mac et ne von
 | La caisse | « Cash register », MaoDin204 (freesound 721774) | CC0 |
 | Le klaxon du camion | « Truck Horn », danlucaz (freesound.org/people/danlucaz/sounds/513741) | CC0 |
 | Surprise, toucher, souffle, boutons | générés avec Earshot (`cork/bottle`, `tap/tone`, `whoosh/heavy`, `pop/bubble`, `whoosh/fast`) | libres, usage commercial compris |
+
+## Sources de la vidéo 23
+
+| Son | Origine | Licence |
+|---|---|---|
+| La porte de la machine | « washmachine close », samplecat, via Openverse (id 439d902d) | CC0 |
+| La boule de papier | « Paper Crumpled 001 », razrox, via Openverse (id 13c3b941) | CC0 |
+| L'eau sur le site | « water splashing », ssierra1202, via Openverse (id 46712ee7) | CC0 |
+| Tambour, poche, bulles, pièces, presse, toucher, étincelles, boutons | générés avec Earshot (`washing_machine/spin`, `cloth/rustle`, `bubble/rise`, `coins/floor`, `heavy_drop/floor`, `tap/tone`, `sparkle/burst`…) | libres, usage commercial compris |
