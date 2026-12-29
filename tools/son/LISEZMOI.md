@@ -11,9 +11,11 @@ Outils installés hors du projet dans `~/.local/share/jbdigit-son/` (Python 3.12
 
 ## La voix (depuis la vidéo 21)
 
-`voix.py` fait dire les phrases à la voix de JBDigit, recréée sur le Mac avec Qwen3-TTS (Apache 2.0, dans `~/.local/share/jbdigit-voix/`).
-Les enregistrements modèles, les prises et la voix produite restent sur le Mac et ne vont jamais sur GitHub.
-`mots.swift` transcrit chaque prise sur place, pour garder celle où tous les mots sont compris.
+`voicebox.py` fait dire les phrases par Voicebox (voicebox.sh, logiciel libre, licence MIT), avec le profil « Ma voix » créé à partir d'un enregistrement de JBDigit. Voicebox doit être ouvert.
+Aucune retouche de hauteur, de débit ou d'intonation : on coupe les silences des bords et on règle le volume, c'est tout.
+Chaque phrase est dite trois fois ; `mots.swift` transcrit chaque prise sur place, et on garde la plus vivante parmi celles où tous les mots sont compris.
+Les enregistrements, les prises et la voix produite restent sur le Mac et ne vont jamais sur GitHub.
+`voix.py` est l'ancienne méthode ; il n'en reste d'utile que les mesures (hauteur, justesse des mots).
 
 `perl tools/video3d/video3d.pl voix 21` génère toutes les phrases d'une vidéo.
 
