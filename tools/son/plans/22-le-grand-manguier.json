@@ -1,0 +1,30 @@
+{
+ "lufs": -14, "retrait": 6,
+ "sons": {
+  "moto": {"f": "../build/22/3360427c.wav", "a": 0.45, "b": 4.2, "att": 0.03, "rel": 1.2},
+  "moto2": {"f": "../build/22/6ec71879.wav", "a": 0.05, "b": 2.6, "att": 0.05, "rel": 1.0, "st": 1},
+  "moto3": {"f": "../build/22/6ec71879.wav", "a": 2.5, "b": 5.0, "att": 0.08, "rel": 1.0},
+  "pop-manguier": {"f": "../build/22/cork-bottle_2.wav", "a": 0.3, "b": 0.68, "rel": 0.2},
+  "touche": {"f": "../build/22/tap-tone_1.wav", "rel": 0.05},
+  "caisse": {"f": "../build/22/deafdf72.wav", "a": 0.1, "rel": 0.3},
+  "souffle": {"f": "../build/22/whoosh-heavy_1.wav", "rel": 0.2},
+  "camion": {"f": "../build/22/10d5425e.wav", "a": 0.09, "rel": 0.15},
+  "pop": {"f": "../build/22/pop_1.wav", "b": 0.5, "rel": 0.2},
+  "bulle": {"f": "../build/22/bulle_1.wav", "b": 0.32, "rel": 0.1},
+  "file": {"f": "../build/22/wf_3.wav", "b": 0.27, "rel": 0.08}
+ },
+ "poses": [
+  {"son": "moto", "repere": "depart", "db": -11, "role": "les deux zems démarrent"},
+  {"son": "pop-manguier", "repere": "trois", "ancre": "crete", "db": -10, "role": "surprise : il y a trois manguiers"},
+  {"son": "touche", "repere": "touche", "ancre": "crete", "db": -15, "role": "le doigt touche l'adresse"},
+  {"son": "moto2", "repere": "file", "db": -16, "role": "le deuxième zem file tout droit"},
+  {"son": "caisse", "repere": "achat", "db": -12, "role": "il achète : la caisse sonne"},
+  {"son": "moto3", "repere": "repart", "db": -15, "role": "il repart avec son colis"},
+  {"son": "souffle", "repere": "vue-haut", "ancre": "crete", "db": -18, "role": "la caméra monte au-dessus du quartier"},
+  {"son": "pop", "repere": "abonne", "dec": 0.15, "ancre": "crete", "db": -12, "role": "le bouton S'abonner apparaît"},
+  {"son": "bulle", "repere": "aime", "dec": 0.15, "ancre": "crete", "db": -13, "role": "le cœur « J'aime » apparaît"},
+  {"son": "file", "repere": "partage", "dec": 0.2, "ancre": "crete", "db": -15, "role": "la flèche « Partager » file"},
+  {"son": "camion", "repere": "camion-klaxon", "ancre": "crete", "db": -11, "role": "gag : le camion de Rodrigue klaxonne"}
+ ],
+ "cascades": []
+}

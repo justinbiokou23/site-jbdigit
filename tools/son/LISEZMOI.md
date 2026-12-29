@@ -28,3 +28,15 @@ Les enregistrements, les prises et la voix produite restent sur le Mac et ne von
 | Le site se pose | « Wood Thud Underfoot », spookymodem (freesound.org/people/spookymodem/sounds/202106) | CC0 |
 | Le site bascule | « Medium Thud 1 », sgrowe (freesound.org/people/sgrowe/sounds/342535) | CC0 |
 | Souffle, clochette, boutons S'abonner, J'aime et Partager | générés avec Earshot (`whoosh/deep`, `bell/shop`, `cork/bottle`, `pop/bubble`, `whoosh/fast`) | libres, usage commercial compris |
+
+`choix.py` fait l'étape 3 de la méthode : chaque candidat est noté par Earshot (ressemblance avec le son voulu, réalisme) et le meilleur est retenu, avec une préférence pour la licence CC0.
+
+## Sources de la vidéo 22
+
+| Son | Origine | Licence |
+|---|---|---|
+| Les zems démarrent | « Motorcycle Start Engine », spenceomatic, via Openverse (cdn freesound 119774) | CC0 |
+| Le deuxième zem file, puis repart | « Motorcycle2 », bsumusictech (freesound 83486) | CC0 |
+| La caisse | « Cash register », MaoDin204 (freesound 721774) | CC0 |
+| Le klaxon du camion | « Truck Horn », danlucaz (freesound.org/people/danlucaz/sounds/513741) | CC0 |
+| Surprise, toucher, souffle, boutons | générés avec Earshot (`cork/bottle`, `tap/tone`, `whoosh/heavy`, `pop/bubble`, `whoosh/fast`) | libres, usage commercial compris |

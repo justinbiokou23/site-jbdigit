@@ -24,7 +24,7 @@ if ($cmd eq 'compile') {
   for my $q (@n) { my $nom = nom($q); my $dir = "$b/voix/$nom"; make_path($dir); my (@t, @p); my $i = 0;
     if ($nom =~ /^(\d+)/ && $1 >= 21) {   # depuis la vidéo 21 : la voix de JBDigit, faite dans Voicebox sans retouche (tools/son/voicebox.py)
       my $l = "$b/$nom-lignes.tsv"; open my $o, '>', $l; print $o "$_\n" for lit("$b/studio", $q, 'lignes'); close $o;
-      run($PY, "$d/../son/voicebox.py", 'dit', $nom, $l); run($PY, "$d/../son/voicebox.py", 'choisit', $nom, $l, $dir); print "voix : $nom\n"; next }
+      run($PY, "$d/../son/voicebox.py", 'dit', $nom, $l); run($PY, "$d/../son/voicebox.py", 'choisit', $nom, $l, $dir); run($PY, "$d/../son/voicebox.py", 'mots', $nom, $l, $dir) if $1 >= 22; print "voix : $nom\n"; next }
     for my $l (lit("$b/studio", $q, 'lignes')) { my ($ton, $txt) = split /\t/, $l, 2; $i++; my $rire = $txt =~ s/\s*\[rire\]// ? 6 : $txt =~ s/\s*\[petitrire\]// ? 3 : 0;
       $txt =~ s/$_->[0]/$_->[1]/g for @DIT; my $f = "$b/brut/" . md5_hex(encode('UTF-8', "$VOIX|$txt")); push @t, [$txt, $f] unless -s "$f.wav"; push @p, [$i, $ton, $f, $rire] }
     my $ah = "$d/ah.wav";   # un « Ah ! » de la même voix, qui sert à fabriquer le rire

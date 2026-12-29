@@ -1,9 +1,10 @@
 """La voix des vidéos, faite dans Voicebox avec le profil « Ma voix » (essai 3 choisi le 29 décembre 2026).
    python voicebox.py dit NOM lignes.tsv [graines] [numéros…]     (graines : « 3,13,23 » ; Voicebox doit être ouvert)
    python voicebox.py choisit NOM lignes.tsv dossier_sortie [numéros…]   (« 4=23 » impose la prise 23 ; sinon toutes les prises écoutées, la meilleure gardée)
+   python voicebox.py mots NOM lignes.tsv dossier                 (instant de chaque mot, pour caler l'image)
 Aucune retouche : ni hauteur, ni débit, ni intonation, ni effet. On coupe les silences des bords et on règle le volume, rien d'autre.
 Tout reste sur le Mac : Voicebox tourne en local, les prises vont dans ~/.local/share/jbdigit-voix/prises."""
-import sys, os, re, glob, json, time, subprocess, urllib.request as web, numpy as np, soundfile as sf
+import sys, os, re, glob, json, time, difflib, subprocess, urllib.request as web, numpy as np, soundfile as sf
 from scipy.signal import resample_poly
 from voix import juste, lisse, hauteur, rms, SR, DIT
 ici = os.path.dirname(os.path.abspath(__file__)); B = 'http://127.0.0.1:17493'; PROFIL = 'Ma voix'; HAUTEUR = 149   # hauteur de sa vraie voix (Hz)
@@ -40,7 +41,23 @@ def choisit(P, L, sortie, seuls, impose={}):
             print(f"   {os.path.basename(f)} mots {j:.2f} hauteur {h:.0f} intonation ±{i:.1f} énergie {v:+.1f} {len(x) / r:.1f}s | {T.get(f, [''])[0].strip()}", flush=True)
         b = max(N); y = bords(b[1]); sf.write(f'{sortie}/{n:02d}.wav', y, SR, subtype='PCM_16'); print(f'{n:02d} GARDÉE {os.path.basename(b[1])} {len(y) / SR:.2f}s | {T.get(b[1], ["", ""])[-1]}', flush=True)
 
+def reperes(L, sortie):
+    """mots.json : l'instant de chaque mot du texte, même si la transcription l'écrit autrement (le studio 3D s'y cale)."""
+    M = {}; F = [f'{sortie}/{n:02d}.wav' for n in range(1, len(L) + 1)]; q = [l.split('\t') for l in subprocess.run([ici + '/build/mots', *F], capture_output=True, text=True).stdout.splitlines()]
+    for n, (t, l) in enumerate(zip(L, q), 1):
+        t = t.replace('œ', 'oe'); l[2] = l[2].replace('œ', 'oe')
+        d = sf.info(F[n - 1]).duration; a = lisse(re.sub(r'\[.*?\]', '', t).replace('’', ' ')); e = [(w, float(k.rsplit('@', 1)[1])) for k in l[2].split() for w in lisse(k.rsplit('@', 1)[0].replace('_', ' '))]
+        p = [None] * len(a)
+        for op, i, j, u, v in difflib.SequenceMatcher(None, a, [w for w, _ in e], autojunk=False).get_opcodes():
+            if op == 'equal' or (op == 'replace' and j - i == v - u):
+                for k in range(j - i): p[i + k] = e[u + k][1]
+        c = np.cumsum([0] + [len(w) + 1 for w in a]); s = [(c[k], p[k]) for k in range(len(a)) if p[k] is not None]; x, y = zip(*([(-1, 0.)] + s + [(c[-1], d)]))
+        M[n] = [[w, round(float(p[k] if p[k] is not None else np.interp(c[k], x, y)), 2)] for k, w in enumerate(a)]; f = sum(v is None for v in p)
+        if f: print(f'phrase {n} : {f} mot(s) placés par estimation :', [w for w, v in zip(a, p) if v is None])
+    json.dump({str(k): v for k, v in M.items()}, open(sortie + '/mots.json', 'w'), ensure_ascii=False)
+
 if __name__ == '__main__':
     P = os.path.expanduser('~/.local/share/jbdigit-voix/prises/voicebox-' + sys.argv[2]); os.makedirs(P, exist_ok=True); L = lignes(sys.argv[3])
     if sys.argv[1] == 'dit': dit(P, L, [int(g) for g in (sys.argv[4] if len(sys.argv) > 4 else '3,13,23').split(',')], [int(n) for n in sys.argv[5:]] or range(1, len(L) + 1))
+    elif sys.argv[1] == 'mots': reperes(L, sys.argv[4])
     else: q = [a.partition('=') for a in sys.argv[5:]]; choisit(P, L, sys.argv[4], [int(a[0]) for a in q] or range(1, len(L) + 1), {int(a[0]): a[2] for a in q if a[2]})

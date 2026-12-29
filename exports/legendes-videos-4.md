@@ -31,3 +31,29 @@ Et toi, qui t'a envoyé ton dernier client ? 👇
 **TikTok**
 
 Un seul client content peut tout déclencher 👀 Clique sur le lien dans ma bio, et abonne-toi ! #SiteWeb #BoucheAOreille #Entrepreneur #Benin #Cotonou
+
+---
+
+## 22. APRÈS LE GRAND MANGUIER…
+
+Fichier : `pub-jbdigit-22-le-grand-manguier.mp4`
+
+**Instagram / Facebook**
+
+« Tu tournes après le grand manguier, et là tu demandes Rodrigue. » 🌳
+
+Deux clients, deux zems, la même boutique.
+Le premier suit les indications. Le deuxième ouvre le site.
+Devine lequel a acheté…
+
+👉 Clique sur le lien dans ma bio et visite mon site.
+❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
+📲 WhatsApp : 01 97 30 79 77
+
+Et toi, tu expliques comment le chemin de ta boutique ? 👇
+
+#SiteWeb #Zem #Boutique #Entrepreneur #Benin #Cotonou #JBDigit
+
+**TikTok**
+
+« Tourne après le grand manguier et demande Rodrigue » 🌳😅 Clique sur le lien dans ma bio, et abonne-toi ! #SiteWeb #Zem #Boutique #Benin #Cotonou

@@ -32,15 +32,22 @@ struct Ambiance { var haut: Int, bas: Int, halo: Int, cle: Int, contre: Int, acc
 struct Titre { let texte: String; let debut: Double; let fin: Double; let haut: Bool; let taille: CGFloat }
 final class Plan {
   let voix: String, ton: String, mini: Double, monte: (Scene) -> Void
-  var titres: [(String, Double, Double)] = []; var haut = false; var taille: CGFloat = 96
-  init(_ voix: String, ton: String = "normal", mini: Double = 2.2, titre: String = "", titres: [(String, Double, Double)] = [], haut: Bool = false, taille: CGFloat = 96, _ monte: @escaping (Scene) -> Void = { _ in }) {
-    self.voix = voix; self.ton = ton; self.mini = mini; self.monte = monte; self.haut = haut; self.taille = taille
+  var titres: [(String, Double, Double)] = []; var dits: [(String, String, String)] = []; var haut = false;   // dits : titre affiché du mot « début » au mot « fin »
+  var taille: CGFloat = 96
+  init(_ voix: String, ton: String = "normal", mini: Double = 2.2, titre: String = "", titres: [(String, Double, Double)] = [], dits: [(String, String, String)] = [], haut: Bool = false, taille: CGFloat = 96, _ monte: @escaping (Scene) -> Void = { _ in }) {
+    self.voix = voix; self.ton = ton; self.mini = mini; self.monte = monte; self.haut = haut; self.taille = taille; self.dits = dits
     self.titres = titre.isEmpty ? titres : [(titre, 0, 1)] }
 }
 struct Film { let nom: String, musique: String, amb: Ambiance, couverture: [String], accroche: String; let plans: [Plan]
   var monde: ((Scene, Temps) -> Void)? = nil; var silence: [Double] = [] }   // monde : un seul décor et une seule prise pour tout le film
 // minutage du film : m(plan, 0…1) = instant de la phrase, en secondes depuis le début
-struct Temps { let debuts: [Double], durees: [(Double, Double)], total: Double; func m(_ k: Int, _ x: Double) -> Double { debuts[k] + 0.25 + x * max(durees[k].1, 0.5) }; func d(_ k: Int) -> Double { debuts[k] } }
+struct Temps { let debuts: [Double], durees: [(Double, Double)], total: Double; func m(_ k: Int, _ x: Double) -> Double { debuts[k] + 0.25 + x * max(durees[k].1, 0.5) }; func d(_ k: Int) -> Double { debuts[k] }
+  // instant où un mot est prononcé (« mot#2 » : sa deuxième apparition), lu dans mots.json, sinon estimé
+  var mots: [[(String, Double)]] = []
+  func mot(_ k: Int, _ m: String) -> Double { let q = m.split(separator: "#"), c = lisse(String(q[0])), r = q.count > 1 ? Int(q[1])! : 1; let x = mots[k].filter { $0.0 == c }, l = x.isEmpty ? mots[k].filter { $0.0.hasPrefix(c) } : x; guard l.count >= r else { print("MOT ABSENT, phrase \(k + 1) : \(m) dans \(mots[k].map { $0.0 })"); exit(1) }; return debuts[k] + 0.25 + l[r - 1].1 }
+  func fin(_ k: Int) -> Double { debuts[k] + 0.25 + durees[k].1 } }
+func lisse(_ s: String) -> String { String(s.lowercased().replacingOccurrences(of: "œ", with: "oe").folding(options: .diacriticInsensitive, locale: nil).filter { $0.isLetter || $0.isNumber }) }
+func decoupe(_ s: String) -> [String] { s.replacingOccurrences(of: "[rire]", with: "").split { " '’-".contains($0) }.map { lisse(String($0)) }.filter { !$0.isEmpty } }
 
 final class Scene {
   let scene = SCNScene(), camera = SCNNode(), amb: Ambiance, dur: Double, vd: Double, premier: Bool
@@ -151,8 +158,12 @@ final class Rendu {
   init(_ f: Film) { film = f; let d = ici.appendingPathComponent("build/voix/\(f.nom)")
     for (k, p) in f.plans.enumerated() { let u = d.appendingPathComponent(String(format: "%02d.wav", k + 1)); var v = 0.0; if let a = try? AVAudioFile(forReading: u) { v = Double(a.length) / a.processingFormat.sampleRate } else { v = Double(p.voix.count) / 15 }
       let du = max(p.mini, 0.25 + v + (k == f.plans.count - 1 ? 1.7 : 0.6)); durees.append((du, v)); debuts.append(total); total += du } }
-  var temps: Temps { Temps(debuts: debuts, durees: durees, total: total) }
-  lazy var unique: Scene? = { guard let f = film.monde else { return nil }; let s = Scene(film.amb, dur: total, vd: total, premier: true); f(s, temps); for (k, p) in film.plans.enumerated() { let y0: CGFloat = p.haut ? 285 : 1405; mots[k] = p.titres.map { (composer($0.0, taille: p.taille, y0: y0, amb: s.amb), $0.1 == 0 ? 0.12 : 0.25 + $0.1 * durees[k].1, $0.2 >= 1 ? durees[k].0 : 0.25 + $0.2 * durees[k].1) } }; return s }()
+  lazy var temps: Temps = { var t = Temps(debuts: debuts, durees: durees, total: total); let u = ici.appendingPathComponent("build/voix/\(film.nom)/mots.json")
+    let j = (try? JSONSerialization.jsonObject(with: Data(contentsOf: u))) as? [String: [[Any]]] ?? [:]
+    t.mots = film.plans.enumerated().map { (k, p) in if let l = j[String(k + 1)] { return l.map { ($0[0] as! String, ($0[1] as! NSNumber).doubleValue) } }
+      let m = decoupe(p.voix), n = Double(m.reduce(0) { $0 + $1.count + 1 }); var x = 0.0; return m.map { w in let d = x / n * durees[k].1; x += Double(w.count + 1); return (w, d) } }; return t }()
+  lazy var unique: Scene? = { guard let f = film.monde else { return nil }; let s = Scene(film.amb, dur: total, vd: total, premier: true); f(s, temps); for (k, p) in film.plans.enumerated() { let y0: CGFloat = p.haut ? 285 : 1405; mots[k] = p.titres.map { (composer($0.0, taille: p.taille, y0: y0, amb: s.amb), $0.1 == 0 ? 0.12 : 0.25 + $0.1 * durees[k].1, $0.2 >= 1 ? durees[k].0 : 0.25 + $0.2 * durees[k].1) }
+    let T = temps; mots[k]! += p.dits.enumerated().map { (i, q) in let a = q.1.isEmpty ? 0.12 : T.mot(k, q.1) - debuts[k] - 0.06; let suite = i + 1 < p.dits.count ? T.mot(k, p.dits[i + 1].1) - debuts[k] - 0.1 : durees[k].0; return (composer(q.0, taille: p.taille, y0: y0, amb: s.amb), a, q.2.isEmpty ? suite : min(suite, T.mot(k, q.2) - debuts[k])) } }; return s }()
   func scene(_ k: Int) -> Scene { if let s = unique { return s }; if let s = scenes[k] { return s }; for q in scenes.keys where q < k - 1 || q > k + 1 { scenes[q] = nil }
     let s = Scene(film.amb, dur: durees[k].0, vd: durees[k].1, premier: k == 0); film.plans[k].monte(s); scenes[k] = s
     let p = film.plans[k]; mots[k] = p.titres.map { (composer($0.0, taille: p.taille, y0: p.haut ? 285 : 1405, amb: s.amb), $0.1 == 0 ? 0.12 : s.p($0.1), $0.2 >= 1 ? s.dur : s.p($0.2)) }; return s }
