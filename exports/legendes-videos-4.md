@@ -84,3 +84,30 @@ Combien de cartes de visite as-tu retrouvées en boule ? 👇
 **TikTok**
 
 Ta carte de visite a survécu à la machine ? 👖😂 Clique sur le lien dans ma bio, et abonne-toi ! #CarteDeVisite #SiteWeb #Entrepreneur #Benin #Cotonou
+
+---
+
+## 24. LA PARTIE CACHÉE
+
+Fichier : `pub-jbdigit-24-la-partie-cachee.mp4`
+
+**Instagram / Facebook**
+
+Un beau site, c'est comme un iceberg. Tu ne vois que la pointe. 🧊
+
+Sous l'eau, il y a tout le reste : la vitesse, la sécurité, Google, et tous les écrans.
+C'est ce qui tient ton site debout.
+
+Toi, tu vends. Nous, on plonge.
+
+👉 Clique sur le lien dans ma bio !
+❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
+📲 WhatsApp : 01 97 30 79 77
+
+Tu savais qu'il y avait tout ça sous un site ? 👇
+
+#SiteWeb #CreationSiteWeb #Entrepreneur #Benin #Cotonou #JBDigit
+
+**TikTok**
+
+Ton site, tu ne vois que la pointe 🧊🤿 Clique sur le lien dans ma bio, et abonne-toi ! #SiteWeb #Iceberg #Entrepreneur #Benin #Cotonou

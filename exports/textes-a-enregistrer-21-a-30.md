@@ -14,6 +14,10 @@ Cette phrase sert dans les 10 vidéos, juste avant la phrase de fin. Dis-la 2 ou
 
 > Clique sur le lien dans ma bio, et visite mon site ! La vidéo t'a plu ? Abonne-toi, aime, et partage !
 
+Depuis la vidéo 24, l'appel est plus court :
+
+> Clique sur le lien dans ma bio ! La vidéo t'a plu ? Abonne-toi, aime, et partage !
+
 ## 21. Un seul client
 
 1. Un client content. Un seul ! Regarde bien ce qu'il peut déclencher !

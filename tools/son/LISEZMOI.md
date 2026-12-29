@@ -49,3 +49,11 @@ Les enregistrements, les prises et la voix produite restent sur le Mac et ne von
 | La boule de papier | « Paper Crumpled 001 », razrox, via Openverse (id 13c3b941) | CC0 |
 | L'eau sur le site | « water splashing », ssierra1202, via Openverse (id 46712ee7) | CC0 |
 | Tambour, poche, bulles, pièces, presse, toucher, étincelles, boutons | générés avec Earshot (`washing_machine/spin`, `cloth/rustle`, `bubble/rise`, `coins/floor`, `heavy_drop/floor`, `tap/tone`, `sparkle/burst`…) | libres, usage commercial compris |
+
+## Sources de la vidéo 24
+
+| Son | Origine | Licence |
+|---|---|---|
+| La glace se détache | « Ice Crack 6 », ecfike, via Openverse (freesound.org/people/ecfike/sounds/177216) | CC0 |
+| Plongeon, la page coule, saut du plongeur | « water splashing », ssierra1202, via Openverse (id 46712ee7) | CC0 |
+| Fond de l'eau, chronomètre, cadenas, résultat trouvé, dents, bouton, boutons de fin | générés avec Earshot (`underwater/deep`, `clock/ticktock`, `lock/key`, `success/rise`, `teeth/chatter`, `pop/bubble`, `cork/bottle`, `whoosh/fast`) | libres, usage commercial compris |
