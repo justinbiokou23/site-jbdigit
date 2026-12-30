@@ -155,9 +155,10 @@ func dessineTitre(_ c: CGContext, _ mots: [Mot], _ u: Double, reste: Double, fig
 final class Rendu {
   let film: Film, r = SCNRenderer(device: MTLCreateSystemDefaultDevice()!, options: nil); var durees: [(Double, Double)] = [], debuts: [Double] = []; var total = 0.0
   var scenes: [Int: Scene] = [:]; var mots: [Int: [([Mot], Double, Double)]] = [:]; lazy var cov: [Mot] = couvertureMots()
-  init(_ f: Film) { film = f; let d = ici.appendingPathComponent("build/voix/\(f.nom)")
+  init(_ f: Film) { film = f; let plus: [Double] = { guard let d = try? Data(contentsOf: ici.appendingPathComponent("../son/plans/\(f.nom).json")), let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { return [] }; return (j["durees"] as? [NSNumber])?.map { $0.doubleValue } ?? [] }()  // durées voulues par phrase, sans recompiler
+    let d = ici.appendingPathComponent("build/voix/\(f.nom)")
     for (k, p) in f.plans.enumerated() { let u = d.appendingPathComponent(String(format: "%02d.wav", k + 1)); var v = 0.0; if let a = try? AVAudioFile(forReading: u) { v = Double(a.length) / a.processingFormat.sampleRate } else { v = Double(p.voix.count) / 15 }
-      let du = max(p.mini, 0.25 + v + (k == f.plans.count - 1 ? 1.7 : 0.6)); durees.append((du, v)); debuts.append(total); total += du } }
+      let du = max(k < plus.count ? plus[k] : p.mini, 0.25 + v + (k == f.plans.count - 1 ? 1.7 : 0.6)); durees.append((du, v)); debuts.append(total); total += du } }
   lazy var temps: Temps = { var t = Temps(debuts: debuts, durees: durees, total: total); let u = ici.appendingPathComponent("build/voix/\(film.nom)/mots.json")
     let j = (try? JSONSerialization.jsonObject(with: Data(contentsOf: u))) as? [String: [[Any]]] ?? [:]
     t.mots = film.plans.enumerated().map { (k, p) in if let l = j[String(k + 1)] { return l.map { ($0[0] as! String, ($0[1] as! NSNumber).doubleValue) } }

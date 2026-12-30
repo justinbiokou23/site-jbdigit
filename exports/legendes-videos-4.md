@@ -138,3 +138,30 @@ Tu t'es déjà perdu en cherchant une boutique ? 👇
 **TikTok**
 
 Ton client cherche ta boutique… dans un labyrinthe 🧭😂 Abonne-toi, aime et partage ! #Boutique #SiteWeb #Entrepreneur #Benin #Cotonou
+
+---
+
+## 26. LA PINCE
+
+Fichier : `pub-jbdigit-26-la-pince.mp4`
+
+**Instagram / Facebook**
+
+Un jeton, une chance ! La pince descend… et elle prend ton voisin. 🕹️
+
+Pourquoi lui ? Parce qu'il est tout en haut. Parce qu'on le voit.
+Toi, tu es peut-être le meilleur. Mais tu es au fond, derrière le gros éléphant. 🐘
+
+Sur Internet, c'est pareil : on choisit ceux qu'on voit. Un site clair, beau, bien préparé pour Google, et tu remontes.
+
+❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
+👉 Clique sur le lien dans ma bio !
+📲 WhatsApp : 01 97 30 79 77
+
+Et toi, tu es en haut ou derrière l'éléphant ? 👇
+
+#SiteWeb #Google #Entrepreneur #Benin #Cotonou #JBDigit
+
+**TikTok**
+
+La pince prend toujours ton voisin 🕹️😂 Abonne-toi, aime et partage ! #Google #SiteWeb #Entrepreneur #Benin #Cotonou

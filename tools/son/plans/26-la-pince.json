@@ -1,0 +1,33 @@
+{
+ "lufs": -14, "retrait": 6,
+ "sons": {
+  "jeton": {"f": "../build/26/coin-cup_2.wav", "rel": 0.15},
+  "pince": {"f": "../build/26/drill-electric_1.wav", "b": 1.0, "att": 0.08, "rel": 0.3},
+  "gagne": {"f": "../build/26/purchase-chime_1.wav", "b": 1.0, "rel": 0.35},
+  "perdu": {"f": "../build/26/lose-descend_1.wav", "b": 1.1, "rel": 0.3},
+  "toucher": {"f": "../build/26/tap-tone_1.wav", "rel": 0.05},
+  "remonte": {"f": "../build/26/whoosh-airy_2.wav", "rel": 0.2},
+  "fete": {"f": "../build/26/success-rise_1.wav", "b": 1.3, "rel": 0.4},
+  "pop": {"f": "../build/26/pop_1.wav", "b": 0.5, "rel": 0.2},
+  "bulle": {"f": "../build/26/bulle_1.wav", "b": 0.32, "rel": 0.1},
+  "file": {"f": "../build/26/wf_3.wav", "b": 0.27, "rel": 0.08}
+ },
+ "poses": [
+  {"son": "jeton", "repere": "jeton0", "dec": 0.1, "db": -15, "role": "le jeton tourne devant la machine"},
+  {"son": "jeton", "repere": "jeton1", "dec": 0.05, "db": -14, "role": "le client met son jeton"},
+  {"son": "pince", "repere": "pince1", "dec": 0.35, "db": -18, "role": "le moteur de la pince"},
+  {"son": "gagne", "repere": "prise1", "dec": 0.1, "db": -17, "role": "la pince attrape un concurrent"},
+  {"son": "perdu", "repere": "fond", "dec": 0.25, "db": -18, "role": "toi, tout au fond, invisible"},
+  {"son": "jeton", "repere": "jeton2", "dec": 0.05, "db": -14, "role": "il rejoue"},
+  {"son": "gagne", "repere": "prise2", "dec": 0.3, "db": -17, "role": "la pince prend ton voisin"},
+  {"son": "toucher", "repere": "choisit", "db": -16, "role": "le doigt choisit ce qu'il voit"},
+  {"son": "remonte", "repere": "hop", "ancre": "crete", "dec": 0.2, "db": -12, "role": "tu remontes tout en haut"},
+  {"son": "pince", "repere": "pince3", "dec": 0.0, "b": 0.8, "db": -19, "role": "la pince redescend"},
+  {"son": "fete", "repere": "fete", "db": -14, "role": "cette fois, c'est toi"},
+  {"son": "pop", "repere": "abonne", "dec": 0.15, "ancre": "crete", "db": -12, "role": "le bouton S'abonner apparaît"},
+  {"son": "bulle", "repere": "aime", "dec": 0.15, "ancre": "crete", "db": -14, "role": "le cœur « J'aime » apparaît"},
+  {"son": "file", "repere": "partage", "dec": 0.14, "ancre": "crete", "db": -15, "role": "la flèche « Partager » file"},
+  {"son": "jeton", "repere": "rembourse", "dec": 0.55, "db": -15, "role": "le jeton retombe : pas de remboursement"}
+ ],
+ "cascades": []
+}

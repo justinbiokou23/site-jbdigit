@@ -64,3 +64,11 @@ Les enregistrements, les prises et la voix produite restent sur le Mac et ne von
 |---|---|---|
 | La porte de la boutique | « Door Bell Old Store », dbache, via Openverse (id 133cc135) | CC0 |
 | Pas, mauvaises réponses, choc, toucher, murs qui bougent, murs cassés, site, ligne droite, boutons de fin | générés avec Earshot (`step/tile`, `buzzer/deny`, `error/knock`, `punch/body`, `tap/tone`, `garage_door/open`, `explosion/near`, `success/rise`, `shine/sweep`…) | libres, usage commercial compris |
+
+## Sources de la vidéo 26
+
+Openverse n'a rien donné d'utilisable pour « coin insert » ni « arcade win » : tous les sons viennent d'Earshot.
+
+| Son | Origine | Licence |
+|---|---|---|
+| Jeton, moteur de la pince, gain, perdu, toucher, remontée, réussite, boutons de fin | générés avec Earshot (`coin/cup`, `drill/electric`, `purchase/chime`, `lose/descend`, `tap/tone`, `whoosh/airy`, `success/rise`, `pop/bubble`…) | libres, usage commercial compris |
