@@ -367,7 +367,7 @@ for my $f (sort keys %files) {
     . qq{<rect x="80" y="80" width="64" height="64" rx="18" fill="#4b93fb"/>} . txt(162, 126, 40, 800, '#f3f5fa', 'JB<tspan fill="#4b93fb">DIGIT</tspan>')
     . txt(80, 290, 70, 800, '#f3f5fa', 'Votre agence digitale', 'letter-spacing="-2"') . txt(80, 370, 70, 800, '#5fd0e2', 'au Bénin.', 'letter-spacing="-2"')
     . txt(80, 450, 30, 600, '#a3adc2', 'Sites vitrines · Sites e-commerce · SEO')
-    . qq{<rect x="80" y="500" width="330" height="60" rx="30" fill="#4b93fb"/>} . txt(245, 539, 22, 700, '#ffffff', 'jbdigit.com', 'text-anchor="middle"')
+    . qq{<rect x="80" y="500" width="330" height="60" rx="30" fill="#4b93fb"/>} . txt(245, 539, 22, 700, '#ffffff', 'jbdigit.pages.dev', 'text-anchor="middle"')
     . qq{</svg>};
   open my $og, '>:encoding(UTF-8)', dirname(abs_path(__FILE__)) . '/og-source.svg' or die; print $og $svg; close $og;
 }
