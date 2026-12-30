@@ -219,3 +219,29 @@ Ton numéro : coupable ou innocent ? 👇
 **TikTok**
 
 Ton numéro passe au tribunal ⚖️😂 Abonne-toi, aime et partage ! #ServiceClient #SiteWeb #Entrepreneur #Benin #Cotonou
+
+---
+
+## 29. TU CONSTRUIS DES MAISONS. ET LA TIENNE ?
+
+Fichier : `pub-jbdigit-29-ta-maison.mp4`
+
+**Instagram / Facebook**
+
+Maçon, menuisier, carreleur, architecte : tes mains font des merveilles. 🧱
+
+Et tes plus beaux chantiers, ils sont où ? Dans ton téléphone, entre une capture d'écran et la photo du chat. 🐈
+
+Ton prochain client veut voir ton travail. Construis aussi ta maison sur Internet : tes chantiers, tes services, ton numéro.
+
+❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
+👉 Clique sur le lien dans ma bio !
+📲 WhatsApp : 01 97 30 79 77
+
+Il y a combien de photos de chantier dans ton téléphone ? 👇
+
+#Artisan #BTP #SiteWeb #Benin #Cotonou #JBDigit
+
+**TikTok**
+
+Tes plus beaux chantiers… à côté de la photo du chat 🧱🐈 Abonne-toi, aime et partage ! #Artisan #BTP #SiteWeb #Benin #Cotonou

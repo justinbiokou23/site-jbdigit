@@ -84,3 +84,10 @@ Openverse n'a rien donné d'utilisable pour « coin insert » ni « arcade win �
 | Son | Origine | Licence |
 |---|---|---|
 | Marteau du juge, sonnerie, tampon, portes, applaudissements, ronflement, boutons de fin | générés avec Earshot (`gavel/strike`, `phone/ring`, `stamp/press`, `door/creak`, `applause/audience`, `snore/person`, `pop/bubble`…) | libres, usage commercial compris |
+
+## Sources de la vidéo 29
+
+| Son | Origine | Licence |
+|---|---|---|
+| Le miaulement | « Cat meow », philsapphire, via Openverse (id d1f3fc1f) | CC0 |
+| Briques, marteau, blocs, aspiration, photo, téléphone, ronronnement, boutons de fin | générés avec Earshot (`step/stone`, `hammer/nail`, `drop/sack`, `impact/suck`, `camera/shutter`, `phone/ring`, `cat/purr`, `pop/bubble`…) | libres, usage commercial compris |

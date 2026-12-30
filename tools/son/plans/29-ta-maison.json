@@ -1,0 +1,36 @@
+{
+ "lufs": -14, "retrait": 6,
+ "durees": [4.2, 6.2, 5.2, 4.8, 4.7, 5.1, 5.2, 5.3, 5.6, 7.9, 6.3],
+ "sons": {
+  "brique": {"f": "../build/29/step-stone_2.wav", "rel": 0.05},
+  "marteau": {"f": "../build/29/hammer-nail_2.wav", "b": 1.3, "rel": 0.15},
+  "bloc": {"f": "../build/29/drop-sack_1.wav", "rel": 0.08},
+  "aspire": {"f": "../build/29/impact-suck_2.wav", "rel": 0.15},
+  "photo": {"f": "../build/29/camera-shutter_3.wav", "rel": 0.05},
+  "chat": {"f": "../build/29/d1f3fc1f.wav", "rel": 0.15},
+  "appel": {"f": "../build/29/phone-ring_1.wav", "b": 1.0, "rel": 0.08},
+  "ronron": {"f": "../build/29/cat-purr_1.wav", "b": 2.6, "att": 0.1, "rel": 0.4},
+  "pop": {"f": "../build/29/pop_1.wav", "b": 0.5, "rel": 0.2},
+  "bulle": {"f": "../build/29/bulle_1.wav", "b": 0.32, "rel": 0.1},
+  "file": {"f": "../build/29/wf_3.wav", "b": 0.27, "rel": 0.08}
+ },
+ "poses": [
+  {"son": "brique", "repere": "brique1", "ancre": "crete", "db": -12, "role": "la première brique se pose"},
+  {"son": "brique", "repere": "brique2", "ancre": "crete", "db": -12, "role": "la deuxième brique"},
+  {"son": "marteau", "repere": "mur", "dec": 0.1, "db": -15, "role": "le mur monte"},
+  {"son": "bloc", "repere": "toit", "dec": 0.25, "ancre": "crete", "db": -12, "role": "le toit se pose"},
+  {"son": "aspire", "repere": "aspire", "db": -15, "role": "la maison est aspirée par le téléphone"},
+  {"son": "photo", "repere": "capture", "dec": 0.05, "ancre": "crete", "db": -11, "role": "la capture d'écran"},
+  {"son": "chat", "repere": "chat", "dec": 0.35, "db": -14, "role": "le chat miaule sur le téléphone"},
+  {"son": "appel", "repere": "appelle", "dec": 0.5, "db": -18, "role": "le client appelle un autre"},
+  {"son": "bloc", "repere": "bloc1", "ancre": "crete", "db": -13, "role": "le bloc « chantiers » se pose"},
+  {"son": "bloc", "repere": "bloc2", "ancre": "crete", "db": -14, "role": "le bloc « services » se pose"},
+  {"son": "bloc", "repere": "bloc3", "ancre": "crete", "db": -14, "role": "le bloc « numéro » se pose"},
+  {"son": "appel", "repere": "sonne", "db": -17, "role": "le téléphone du maçon sonne"},
+  {"son": "pop", "repere": "abonne", "dec": 0.15, "ancre": "crete", "db": -12, "role": "le bouton S'abonner apparaît"},
+  {"son": "bulle", "repere": "aime", "dec": 0.15, "ancre": "crete", "db": -14, "role": "le cœur « J'aime » apparaît"},
+  {"son": "file", "repere": "partage", "dec": 0.14, "ancre": "crete", "db": -15, "role": "la flèche « Partager » file"},
+  {"son": "ronron", "repere": "chambre", "dec": 0.5, "db": -17, "role": "le chat ronronne dans sa chambre"}
+ ],
+ "cascades": []
+}
