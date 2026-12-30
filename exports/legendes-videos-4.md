@@ -20,7 +20,6 @@ Il en parle à sa sœur, sa sœur au bureau, et le bureau à tout le quartier.
 Et puis quelqu'un demande : « Il a un site ? »
 C'est là que tout s'arrête… ou que tout commence.
 
-👉 Clique sur le lien dans ma bio et visite mon site.
 ❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
 📲 WhatsApp : 01 97 30 79 77
 
@@ -30,7 +29,7 @@ Et toi, qui t'a envoyé ton dernier client ? 👇
 
 **TikTok**
 
-Un seul client content peut tout déclencher 👀 Clique sur le lien dans ma bio, et abonne-toi ! #SiteWeb #BoucheAOreille #Entrepreneur #Benin #Cotonou
+Un seul client content peut tout déclencher 👀 Abonne-toi, aime et partage ! #SiteWeb #BoucheAOreille #Entrepreneur #Benin #Cotonou
 
 ---
 
@@ -46,7 +45,6 @@ Deux clients, deux zems, la même boutique.
 Le premier suit les indications. Le deuxième ouvre le site.
 Devine lequel a acheté…
 
-👉 Clique sur le lien dans ma bio et visite mon site.
 ❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
 📲 WhatsApp : 01 97 30 79 77
 
@@ -56,7 +54,7 @@ Et toi, tu expliques comment le chemin de ta boutique ? 👇
 
 **TikTok**
 
-« Tourne après le grand manguier et demande Rodrigue » 🌳😅 Clique sur le lien dans ma bio, et abonne-toi ! #SiteWeb #Zem #Boutique #Benin #Cotonou
+« Tourne après le grand manguier et demande Rodrigue » 🌳😅 Abonne-toi, aime et partage ! #SiteWeb #Zem #Boutique #Benin #Cotonou
 
 ---
 
@@ -73,7 +71,6 @@ Et le lundi, ton client a besoin de toi.
 
 Un site, lui, ne se froisse pas et ne se mouille pas.
 
-👉 Clique sur le lien dans ma bio et visite mon site.
 ❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
 📲 WhatsApp : 01 97 30 79 77
 
@@ -83,7 +80,7 @@ Combien de cartes de visite as-tu retrouvées en boule ? 👇
 
 **TikTok**
 
-Ta carte de visite a survécu à la machine ? 👖😂 Clique sur le lien dans ma bio, et abonne-toi ! #CarteDeVisite #SiteWeb #Entrepreneur #Benin #Cotonou
+Ta carte de visite a survécu à la machine ? 👖😂 Abonne-toi, aime et partage ! #CarteDeVisite #SiteWeb #Entrepreneur #Benin #Cotonou
 
 ---
 
@@ -100,7 +97,6 @@ C'est ce qui tient ton site debout.
 
 Toi, tu vends. Nous, on plonge.
 
-👉 Clique sur le lien dans ma bio !
 ❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
 📲 WhatsApp : 01 97 30 79 77
 
@@ -110,7 +106,7 @@ Tu savais qu'il y avait tout ça sous un site ? 👇
 
 **TikTok**
 
-Ton site, tu ne vois que la pointe 🧊🤿 Clique sur le lien dans ma bio, et abonne-toi ! #SiteWeb #Iceberg #Entrepreneur #Benin #Cotonou
+Ton site, tu ne vois que la pointe 🧊🤿 Abonne-toi, aime et partage ! #SiteWeb #Iceberg #Entrepreneur #Benin #Cotonou
 
 ---
 
@@ -128,7 +124,6 @@ Ton client voulait juste acheter. Il se retrouve dans un labyrinthe.
 Nous, on casse les murs : produits, adresse, horaires, numéro, tout au même endroit.
 
 ❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
-👉 Clique sur le lien dans ma bio !
 📲 WhatsApp : 01 97 30 79 77
 
 Tu t'es déjà perdu en cherchant une boutique ? 👇
@@ -155,7 +150,6 @@ Toi, tu es peut-être le meilleur. Mais tu es au fond, derrière le gros éléph
 Sur Internet, c'est pareil : on choisit ceux qu'on voit. Un site clair, beau, bien préparé pour Google, et tu remontes.
 
 ❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
-👉 Clique sur le lien dans ma bio !
 📲 WhatsApp : 01 97 30 79 77
 
 Et toi, tu es en haut ou derrière l'éléphant ? 👇
@@ -182,7 +176,6 @@ La robe rouge de Fatou ? Envolée. La livraison de midi ? Envolée.
 Avec une boutique en ligne, chaque commande se range toute seule, au même endroit.
 
 ❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
-👉 Clique sur le lien dans ma bio !
 📲 WhatsApp : 01 97 30 79 77
 
 Toi aussi, tu as un cahier comme ça ? 👇
@@ -209,7 +202,6 @@ Douze messages, douze fois « vu », zéro réponse.
 Heureusement, la défense a un témoin : le site. Lui, il est là même à minuit.
 
 ❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
-👉 Clique sur le lien dans ma bio !
 📲 WhatsApp : 01 97 30 79 77
 
 Ton numéro : coupable ou innocent ? 👇
@@ -235,7 +227,6 @@ Et tes plus beaux chantiers, ils sont où ? Dans ton téléphone, entre une capt
 Ton prochain client veut voir ton travail. Construis aussi ta maison sur Internet : tes chantiers, tes services, ton numéro.
 
 ❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
-👉 Clique sur le lien dans ma bio !
 📲 WhatsApp : 01 97 30 79 77
 
 Il y a combien de photos de chantier dans ton téléphone ? 👇
@@ -262,7 +253,6 @@ Il tape ton nom… et le tableau reste vide.
 On prend la craie, et on recommence : les photos, les inscriptions, le calendrier, le contact, sur le site de ton école.
 
 ❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
-👉 Clique sur le lien dans ma bio !
 📲 WhatsApp : 01 97 30 79 77
 
 Parents, vous regardez quoi en premier ? 👇
