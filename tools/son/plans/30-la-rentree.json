@@ -1,0 +1,33 @@
+{
+ "lufs": -14, "retrait": 6,
+ "durees": [5.2, 3.9, 5.0, 4.8, 4.9, 4.9, 5.0, 6.6, 6.2, 7.8, 6.3],
+ "sons": {
+  "lit": {"f": "../build/30/jump-spring_3.wav", "rel": 0.1},
+  "craie": {"f": "../build/30/pencil-write_1.wav", "b": 1.6, "att": 0.03, "rel": 0.2},
+  "faux": {"f": "../build/25/error-knock_1.wav", "rel": 0.08},
+  "site": {"f": "../build/25/success-rise_1.wav", "b": 1.2, "rel": 0.4},
+  "eponge": {"f": "../build/30/cloth-rustle_1.wav", "rel": 0.15},
+  "rires": {"f": "../build/30/laugh-crowd_1.wav", "b": 2.2, "att": 0.05, "rel": 0.5},
+  "vie": {"f": "../build/30/magic-cast_2.wav", "rel": 0.2},
+  "cloche": {"f": "../build/30/c4fd6328.wav", "a": 0.4, "b": 3.6, "rel": 0.9},
+  "pop": {"f": "../build/30/pop_1.wav", "b": 0.5, "rel": 0.2},
+  "bulle": {"f": "../build/30/bulle_1.wav", "b": 0.32, "rel": 0.1},
+  "file": {"f": "../build/30/wf_3.wav", "b": 0.27, "rel": 0.08}
+ },
+ "poses": [
+  {"son": "lit", "repere": "lit", "dec": 0.35, "db": -16, "role": "l'enfant saute sur le lit"},
+  {"son": "craie", "repere": "tape", "dec": 0.05, "db": -15, "role": "le nom de l'école s'écrit à la craie"},
+  {"son": "faux", "repere": "non1", "dec": 0.3, "ancre": "crete", "db": -17, "role": "croix rouge : aucune photo"},
+  {"son": "faux", "repere": "non2", "dec": 0.3, "ancre": "crete", "db": -17, "role": "croix rouge : aucune date"},
+  {"son": "site", "repere": "cote", "db": -17, "role": "le site de l'école d'à côté apparaît"},
+  {"son": "eponge", "repere": "eponge", "dec": 0.15, "db": -18, "role": "l'éponge efface le tableau"},
+  {"son": "craie", "repere": "craie", "dec": 1.45, "db": -17, "role": "la craie dessine l'école"},
+  {"son": "rires", "repere": "rires", "db": -18, "role": "les enfants rient dans la cour"},
+  {"son": "vie", "repere": "vie", "dec": -0.1, "db": -13, "role": "le dessin prend vie"},
+  {"son": "pop", "repere": "abonne", "dec": 0.15, "ancre": "crete", "db": -12, "role": "le bouton S'abonner apparaît"},
+  {"son": "bulle", "repere": "aime", "dec": 0.15, "ancre": "crete", "db": -14, "role": "le cœur « J'aime » apparaît"},
+  {"son": "file", "repere": "partage", "dec": 0.14, "ancre": "crete", "db": -15, "role": "la flèche « Partager » file"},
+  {"son": "cloche", "repere": "cloche", "dec": 0.25, "db": -20, "role": "la cloche de l'école sonne"}
+ ],
+ "cascades": []
+}

@@ -91,3 +91,10 @@ Openverse n'a rien donné d'utilisable pour « coin insert » ni « arcade win �
 |---|---|---|
 | Le miaulement | « Cat meow », philsapphire, via Openverse (id d1f3fc1f) | CC0 |
 | Briques, marteau, blocs, aspiration, photo, téléphone, ronronnement, boutons de fin | générés avec Earshot (`step/stone`, `hammer/nail`, `drop/sack`, `impact/suck`, `camera/shutter`, `phone/ring`, `cat/purr`, `pop/bubble`…) | libres, usage commercial compris |
+
+## Sources de la vidéo 30
+
+| Son | Origine | Licence |
+|---|---|---|
+| La cloche de l'école | « School Bell », civvy, via Openverse (id c4fd6328) | CC0 |
+| Lit, craie, croix, site, éponge, rires, magie, boutons de fin | générés avec Earshot (`jump/spring`, `pencil/write`, `error/knock`, `success/rise`, `cloth/rustle`, `laugh/crowd`, `magic/cast`, `pop/bubble`…) | libres, usage commercial compris |

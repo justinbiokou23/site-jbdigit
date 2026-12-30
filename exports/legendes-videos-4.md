@@ -245,3 +245,30 @@ Il y a combien de photos de chantier dans ton téléphone ? 👇
 **TikTok**
 
 Tes plus beaux chantiers… à côté de la photo du chat 🧱🐈 Abonne-toi, aime et partage ! #Artisan #BTP #SiteWeb #Benin #Cotonou
+
+---
+
+## 30. LA RENTRÉE
+
+Fichier : `pub-jbdigit-30-la-rentree.mp4`
+
+**Instagram / Facebook**
+
+Vingt heures. Les enfants dorment. Enfin… presque. 😅
+
+Sur le canapé, un parent cherche une école. Il veut voir les classes, la cour, les dates d'inscription.
+Il tape ton nom… et le tableau reste vide.
+
+On prend la craie, et on recommence : les photos, les inscriptions, le calendrier, le contact, sur le site de ton école.
+
+❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
+👉 Clique sur le lien dans ma bio !
+📲 WhatsApp : 01 97 30 79 77
+
+Parents, vous regardez quoi en premier ? 👇
+
+#Ecole #Rentree #SiteWeb #Benin #Cotonou #JBDigit
+
+**TikTok**
+
+Un parent cherche ton école ce soir… et il trouve quoi ? 🏫 Abonne-toi, aime et partage ! #Ecole #Rentree #SiteWeb #Benin #Cotonou
