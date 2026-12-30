@@ -29,7 +29,7 @@
             frag.appendChild(outer);
           });
           child.replaceWith(frag);
-        } else if (child.nodeType === 1 && child.matches('.text-gradient, [data-nosplit]')) {
+        } else if (child.nodeType === 1 && child.matches('.text-accent, [data-nosplit]')) {
           // élément conservé d'un bloc (dégradé de texte) mais animé comme un mot
           const outer = document.createElement('span');
           outer.className = 'split-word';
