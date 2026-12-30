@@ -78,3 +78,9 @@ Openverse n'a rien donné d'utilisable pour « coin insert » ni « arcade win �
 | Son | Origine | Licence |
 |---|---|---|
 | Crayon, sauce, pages, porte, vent, arrêt net, rangement, toucher, caisse, boutons de fin | générés avec Earshot (`pencil/write`, `water/plop`, `page/turn`, `door/creak`, `wind/window`, `record/scratch`, `swoosh/in`, `tap/tone`, `cash_register/open`, `pop/bubble`…) | libres, usage commercial compris |
+
+## Sources de la vidéo 28
+
+| Son | Origine | Licence |
+|---|---|---|
+| Marteau du juge, sonnerie, tampon, portes, applaudissements, ronflement, boutons de fin | générés avec Earshot (`gavel/strike`, `phone/ring`, `stamp/press`, `door/creak`, `applause/audience`, `snore/person`, `pop/bubble`…) | libres, usage commercial compris |

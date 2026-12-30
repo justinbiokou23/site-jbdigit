@@ -1,0 +1,31 @@
+{
+ "lufs": -14, "retrait": 6,
+ "durees": [4.2, 4.4, 5.0, 5.0, 5.6, 5.0, 5.6, 7.9, 4.6, 7.1, 6.1],
+ "sons": {
+  "marteau": {"f": "../build/28/gavel-strike_1.wav", "rel": 0.05},
+  "sonne": {"f": "../build/28/phone-ring_1.wav", "b": 0.9, "rel": 0.05},
+  "tampon": {"f": "../build/28/stamp-press_1.wav", "rel": 0.08},
+  "portes": {"f": "../build/28/door-creak_2.wav", "rel": 0.2},
+  "bravo": {"f": "../build/28/applause-audience_1.wav", "b": 2.4, "att": 0.05, "rel": 0.7},
+  "ronfle": {"f": "../build/28/snore-person_1.wav", "b": 2.0, "att": 0.05, "rel": 0.4},
+  "pop": {"f": "../build/28/pop_1.wav", "b": 0.5, "rel": 0.2},
+  "bulle": {"f": "../build/28/bulle_1.wav", "b": 0.32, "rel": 0.1},
+  "file": {"f": "../build/28/wf_3.wav", "b": 0.27, "rel": 0.08}
+ },
+ "poses": [
+  {"son": "marteau", "repere": "coup2", "ancre": "crete", "db": -11, "role": "le juge réclame le silence"},
+  {"son": "marteau", "repere": "coup3", "ancre": "crete", "db": -12, "role": "affaire numéro un"},
+  {"son": "sonne", "repere": "sonne1", "db": -19, "role": "lundi, ça sonne dans le vide"},
+  {"son": "sonne", "repere": "sonne2", "db": -19, "role": "mardi, ça sonne encore"},
+  {"son": "tampon", "repere": "zero", "ancre": "crete", "db": -10, "role": "le tampon « 0 réponse »"},
+  {"son": "marteau", "repere": "coup4", "ancre": "crete", "db": -12, "role": "évidemment !"},
+  {"son": "portes", "repere": "portes", "db": -15, "role": "les portes du tribunal s'ouvrent"},
+  {"son": "marteau", "repere": "coup5", "ancre": "crete", "db": -11, "role": "le verdict"},
+  {"son": "bravo", "repere": "fete2", "dec": 0.1, "db": -19, "role": "la salle applaudit"},
+  {"son": "pop", "repere": "abonne", "dec": 0.15, "ancre": "crete", "db": -12, "role": "le bouton S'abonner apparaît"},
+  {"son": "bulle", "repere": "aime", "dec": 0.15, "ancre": "crete", "db": -14, "role": "le cœur « J'aime » apparaît"},
+  {"son": "file", "repere": "partage", "dec": 0.14, "ancre": "crete", "db": -15, "role": "la flèche « Partager » file"},
+  {"son": "ronfle", "repere": "logo", "dec": 0.2, "db": -18, "role": "l'accusé dort, il est sur silencieux"}
+ ],
+ "cascades": []
+}

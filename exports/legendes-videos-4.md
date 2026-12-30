@@ -192,3 +192,30 @@ Toi aussi, tu as un cahier comme ça ? 👇
 **TikTok**
 
 Quelqu'un a ouvert la porte… 📒💨 Abonne-toi, aime et partage ! #BoutiqueEnLigne #Commerce #Entrepreneur #Benin #Cotonou
+
+---
+
+## 28. AFFAIRE N° 1 : LE CLIENT CONTRE TON NUMÉRO
+
+Fichier : `pub-jbdigit-28-affaire-numero-un.mp4`
+
+**Instagram / Facebook**
+
+Silence dans la salle ! ⚖️
+
+Le client a appelé lundi. Personne. Mardi. Toujours personne.
+Douze messages, douze fois « vu », zéro réponse.
+
+Heureusement, la défense a un témoin : le site. Lui, il est là même à minuit.
+
+❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
+👉 Clique sur le lien dans ma bio !
+📲 WhatsApp : 01 97 30 79 77
+
+Ton numéro : coupable ou innocent ? 👇
+
+#SiteWeb #ServiceClient #Entrepreneur #Benin #Cotonou #JBDigit
+
+**TikTok**
+
+Ton numéro passe au tribunal ⚖️😂 Abonne-toi, aime et partage ! #ServiceClient #SiteWeb #Entrepreneur #Benin #Cotonou
