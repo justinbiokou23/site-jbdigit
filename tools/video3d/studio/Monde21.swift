@@ -92,7 +92,7 @@ func monde21(_ s: Scene, _ T: Temps) {
   nuee(V(0, 0, zS), tPose, 26, 2.6, 1.0); let (pf, _) = ch.en(ch.long + 0.7); nuee(pf, tVide + 0.34, 12, 0.9, 0.4)
 
   // ------------------------------------------------ l'appel à l'action, posé sur le logo
-  let P = V(0, 2.75, zMil + 1.5), gA = s.met(SCNNode(), P), t1 = T.m(9, 0.28), zA = T.m(9, 0.785), zJ = T.m(9, 0.865), zP = T.m(9, 0.925)   // s'abonner, aimer, partager : sur le mot
+  let P = V(0, 2.75, zMil + 1.5), gA = s.met(SCNNode(), P), t1 = T.mot(9, "video"), zA = T.mot(9, "abonne"), zJ = max(zA + 0.52, T.mot(9, "aime")), zP = max(zJ + 0.52, T.mot(9, "partage"))   // s'abonner, aimer, partager : sur le mot
   let t2 = Tel(ecranJB(), cadre: 0xffc43d), gT = s.met(SCNNode(), V(0, 0.35, 0), dans: gA); s.met(t2.noeud, dans: gT); s.surgit(t2.noeud, t1, de: V(0, -6, 0), tour: V(0, 220, 0), son: nil, vite: 0.7); s.anime { t in gT.rotD = V(Float(4 + 3 * sin(t * 0.8)), Float(-24 + 38 * doux((t - t1) / 6)), 3) }
   let pi = s.met(boutonAbonne(), V(0, -2.0, 1.5), rot: V(-6, 0, 0), dans: gA); s.surgit(pi, zA, de: V(0, -2, 2), tour: V(-120, 0, 0), son: nil); s.flotte(pi, 0.05, 1.3)
   let co = s.met(coeur3D(1.1), V(1.28, 1.25, 1.0), rot: V(0, -14, 10), dans: gA); s.surgit(co, zJ, de: V(3, 1, 2), tour: V(0, 360, 0), son: nil); s.flotte(co, 0.12, 1.2, 1, tourne: 9)

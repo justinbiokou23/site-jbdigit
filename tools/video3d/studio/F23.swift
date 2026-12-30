@@ -11,6 +11,6 @@ let film23 = Film(nom: "23-passee-a-la-machine", musique: "sunny", amb: Ambiance
   Plan("Tu étais à un appel de faire une vente !", mini: 3.4, dits: [("À *UN APPEL*", "un", "faire"), ("D'UNE *VENTE*", "vente", "")]),
   Plan("Un site, lui, ne se froisse pas. Il ne se mouille pas. Et il ne reste pas au fond d'une poche.", dits: [("NE SE *FROISSE* PAS", "froisse", "il"), ("NE SE *MOUILLE* PAS", "mouille", "et"), ("PAS AU *FOND* D'UNE POCHE", "fond", "")]),
   Plan("Ton client tape ton nom, et tout est là : tes photos, tes services, ton numéro.", dits: [("IL TAPE TON *NOM*", "tape", "tout"), ("*TOUT* EST LÀ", "tout", "")]),
-  Plan("On te crée la carte de visite que personne ne peut perdre ! " + appelReseaux, dits: [("LA CARTE QU'ON NE *PERD PAS*", "carte", "clique"), ("CLIQUE SUR LE LIEN EN *BIO*", "clique", "video"), ("*ABONNE-TOI*, AIME, PARTAGE", "abonne", "")], haut: true, taille: 98),
+  Plan("On te crée la carte de visite que personne ne peut perdre ! " + appelAime, dits: [("LA CARTE QU'ON NE *PERD PAS*", "carte", "video"), ("LA VIDÉO T'A *PLU* ?", "video", "abonne"), ("*ABONNE-TOI*, AIME, PARTAGE", "abonne", "")], haut: true, taille: 98),
   Plan("Par contre, le jean, lui… il est très propre ! [rire]", mini: 6.6, dits: [("IL EST TRÈS *PROPRE* !", "propre", "")], haut: true, taille: 98)
 ], monde: monde23)

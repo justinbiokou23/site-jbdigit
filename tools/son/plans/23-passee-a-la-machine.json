@@ -1,4 +1,5 @@
 {
+ "durees": [5.2, 5.2, 4.5, 4.9, 5.5, 7.0, 3.7, 5.9, 5.0, 7.6, 6.6],
  "lufs": -14, "retrait": 6,
  "sons": {
   "poche": {"f": "../build/23/cloth-rustle_1.wav", "rel": 0.15},

@@ -11,6 +11,6 @@ let film24 = Film(nom: "24-la-partie-cachee", musique: "seo", amb: Ambiance(haut
   Plan("Et tout au fond, les écrans. Grand téléphone, petit téléphone, ordinateur : ton site s'adapte.", dits: [("TOUS LES *ÉCRANS*", "ecrans", "ton"), ("TON SITE *S'ADAPTE*", "adapte", "")]),
   Plan("Enlève tout ça… et ta belle page coule !", mini: 5.6, dits: [("*ENLÈVE* TOUT ÇA…", "enleve", "ta"), ("TA PAGE *COULE* !", "coule", "")]),
   Plan("Toi, tu vois la partie qui brille. Nous, on s'occupe de tout ce qui est caché.", mini: 5.3, dits: [("LA PARTIE QUI *BRILLE*", "partie", "nous"), ("CE QUI EST *CACHÉ*", "cache", "")]),
-  Plan("Ton métier, c'est de vendre. Le nôtre, c'est de plonger ! " + appelBio, dits: [("TON MÉTIER : *VENDRE*", "metier", "notre"), ("LE NÔTRE : *PLONGER* !", "notre", "clique"), ("CLIQUE SUR LE LIEN EN *BIO*", "clique", "video"), ("*ABONNE-TOI*, AIME, PARTAGE", "abonne", "")], haut: true, taille: 98),
+  Plan("Ton métier, c'est de vendre. Le nôtre, c'est de plonger ! " + appelAime, dits: [("TON MÉTIER : *VENDRE*", "metier", "notre"), ("LE NÔTRE : *PLONGER* !", "notre", "video"), ("LA VIDÉO T'A *PLU* ?", "video", "abonne"), ("*ABONNE-TOI*, AIME, PARTAGE", "abonne", "")], haut: true, taille: 98),
   Plan("Franchement, on a froid… mais on est contents ! [rire]", mini: 5.5, dits: [("ON A *FROID*…", "froid", "mais"), ("MAIS *CONTENTS* !", "contents", "")], haut: true, taille: 98)
 ], monde: monde24)

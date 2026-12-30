@@ -11,6 +11,6 @@ let film21 = Film(nom: "21-un-seul-client", musique: "sunny", amb: Ambiance(haut
   Plan("Cette pièce, c'est ton site. Et c'est nous qui la posons !", ton: "energie", titres: [("TON *SITE*", 0.36, 1)]),
   Plan("Allez ! On rembobine… et on recommence !", ton: "sourire", mini: 3.6, titres: [("ON *REMBOBINE*", 0.35, 0.66), ("ON *RECOMMENCE*", 0.71, 1)]),
   Plan("Un client en parle ! Un autre clique ! Il voit tes photos, il t'écrit. Et la chaîne ne s'arrête plus !", ton: "energie", mini: 7.2, titres: [("UN AUTRE *CLIQUE*", 0.23, 0.4), ("IL *T'ÉCRIT*", 0.59, 0.73), ("ÇA NE *S'ARRÊTE PLUS*", 0.78, 1)]),
-  Plan("Donne à tes clients un endroit où arriver ! " + appelReseaux, ton: "sourire", mini: 10.2, titres: [("UN ENDROIT OÙ *ARRIVER*", 0, 0.24), ("CLIQUE SUR LE LIEN EN *BIO*", 0.27, 0.62), ("*ABONNE-TOI*, AIME, PARTAGE", 0.785, 1)], haut: true, taille: 98),
+  Plan("Donne à tes clients un endroit où arriver ! " + appelAime, ton: "sourire", mini: 7.8, dits: [("UN ENDROIT OÙ *ARRIVER*", "endroit", "video"), ("LA VIDÉO T'A *PLU* ?", "video", "abonne"), ("*ABONNE-TOI*, AIME, PARTAGE", "abonne", "")], haut: true, taille: 98),
   Plan("Par contre, les dominos… c'est toi qui les ranges. [rire]", ton: "sourire", mini: 5.5, titres: [("LES DOMINOS, C'EST *TOI*", 0.1, 1)], haut: true, taille: 92)
 ], monde: monde21, silence: [3, 0.99, 6, 0.55])

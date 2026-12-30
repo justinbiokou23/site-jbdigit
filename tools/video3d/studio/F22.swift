@@ -11,6 +11,6 @@ let film22 = Film(nom: "22-le-grand-manguier", musique: "sunny", amb: Ambiance(h
   Plan("Il arrive. Il choisit. Il achète. Il repart !", mini: 5.6, dits: [("IL *ARRIVE*", "arrive", "choisit"), ("IL *CHOISIT*", "choisit", "achete"), ("IL *ACHÈTE*", "achete", "repart"), ("IL *REPART* !", "repart", "")]),
   Plan("Et le premier ? Il tourne encore. Il a chaud. Il rentre chez lui.", dits: [("ET LE *PREMIER* ?", "premier", "tourne"), ("IL A *CHAUD*", "chaud", "rentre"), ("IL *RENTRE* CHEZ LUI", "rentre", "")]),
   Plan("Un client perdu sur la route, c'est un client qui n'achète pas.", dits: [("UN CLIENT *PERDU*", "client", "c"), ("N'ACHÈTE *PAS*", "n", "")]),
-  Plan("On te crée un site, avec ton adresse, ta carte et tes horaires. Et tes clients arrivent du premier coup ! " + appelReseaux, dits: [("ON TE CRÉE UN *SITE*", "cree", "clients"), ("DU *PREMIER COUP* !", "clients", "clique"), ("CLIQUE SUR LE LIEN EN *BIO*", "clique", "video"), ("*ABONNE-TOI*, AIME, PARTAGE", "abonne", "")], haut: true, taille: 98),
+  Plan("On te crée un site, avec ton adresse, ta carte et tes horaires. Et tes clients arrivent du premier coup ! " + appelAime, dits: [("ON TE CRÉE UN *SITE*", "cree", "clients"), ("DU *PREMIER COUP* !", "clients", "video"), ("LA VIDÉO T'A *PLU* ?", "video", "abonne"), ("*ABONNE-TOI*, AIME, PARTAGE", "abonne", "")], haut: true, taille: 98),
   Plan("Ah, au fait… Rodrigue a déménagé. [rire]", mini: 5.5, dits: [("RODRIGUE A *DÉMÉNAGÉ*", "rodrigue", "")], haut: true, taille: 92)
 ], monde: monde22)
