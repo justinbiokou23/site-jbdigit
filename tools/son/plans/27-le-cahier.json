@@ -1,0 +1,35 @@
+{
+ "lufs": -14, "retrait": 6,
+ "durees": [4.6, 4.6, 5.5, 4.2, 4.9, 5.5, 5.1, 4.7, 6.3, 9.15, 6.1],
+ "sons": {
+  "stylo": {"f": "../build/27/pencil-write_2.wav", "b": 1.4, "rel": 0.15},
+  "sauce": {"f": "../build/27/water-plop_1.wav", "b": 0.9, "rel": 0.2},
+  "page": {"f": "../build/27/page-turn_2.wav", "rel": 0.15},
+  "porte": {"f": "../build/27/door-creak_2.wav", "rel": 0.2},
+  "vent": {"f": "../build/27/wind-window_1.wav", "b": 10.6, "att": 0.6, "rel": 0.15},
+  "stop": {"f": "../build/27/record-scratch_1.wav", "rel": 0.05},
+  "range": {"f": "../build/27/swoosh-in_1.wav", "rel": 0.08},
+  "toucher": {"f": "../build/27/tap-tone_1.wav", "rel": 0.05},
+  "caisse": {"f": "../build/27/cash_register-open_1.wav", "rel": 0.3},
+  "pop": {"f": "../build/27/pop_1.wav", "b": 0.5, "rel": 0.2},
+  "bulle": {"f": "../build/27/bulle_1.wav", "b": 0.32, "rel": 0.1},
+  "file": {"f": "../build/27/wf_3.wav", "b": 0.27, "rel": 0.08}
+ },
+ "poses": [
+  {"son": "stylo", "repere": "ecrit", "dec": 0.1, "db": -15, "role": "le crayon écrit dans le cahier"},
+  {"son": "sauce", "repere": "sauce", "dec": 0.12, "ancre": "crete", "db": -18, "role": "la tache de sauce tombe"},
+  {"son": "page", "repere": "page2", "ancre": "crete", "db": -14, "role": "la page de mardi se tourne"},
+  {"son": "page", "repere": "page3", "ancre": "crete", "db": -14, "role": "la page de mercredi se tourne"},
+  {"son": "porte", "repere": "porte", "dec": 0.1, "db": -15, "role": "quelqu'un ouvre la porte"},
+  {"son": "vent", "repere": "envol1", "dec": -0.7, "db": -20, "role": "le vent emporte les pages, jusqu'au « Stop ! »"},
+  {"son": "stop", "repere": "stop", "dec": -0.32, "ancre": "crete", "db": -12, "role": "tout s'arrête d'un coup"},
+  {"son": "range", "repere": "range", "ancre": "crete", "db": -13, "role": "les pages filent dans le téléphone"},
+  {"son": "toucher", "repere": "choisit", "db": -16, "role": "le client choisit"},
+  {"son": "caisse", "repere": "recu", "dec": 0.1, "db": -16, "role": "la commande arrive"},
+  {"son": "pop", "repere": "abonne", "dec": 0.15, "ancre": "crete", "db": -12, "role": "le bouton S'abonner apparaît"},
+  {"son": "bulle", "repere": "aime", "dec": 0.15, "ancre": "crete", "db": -14, "role": "le cœur « J'aime » apparaît"},
+  {"son": "file", "repere": "partage", "dec": 0.14, "ancre": "crete", "db": -15, "role": "la flèche « Partager » file"},
+  {"son": "page", "repere": "rose", "dec": 0.55, "ancre": "crete", "db": -17, "role": "la page de tata Rose passe encore"}
+ ],
+ "cascades": []
+}

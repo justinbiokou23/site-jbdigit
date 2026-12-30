@@ -165,3 +165,30 @@ Et toi, tu es en haut ou derrière l'éléphant ? 👇
 **TikTok**
 
 La pince prend toujours ton voisin 🕹️😂 Abonne-toi, aime et partage ! #Google #SiteWeb #Entrepreneur #Benin #Cotonou
+
+---
+
+## 27. LE CAHIER DE COMMANDES
+
+Fichier : `pub-jbdigit-27-le-cahier.mp4`
+
+**Instagram / Facebook**
+
+Lundi, dix commandes. Mardi, vingt. Mercredi, tu écris dans la marge. 📒
+
+Et puis quelqu'un ouvre la porte… et tout s'envole.
+La robe rouge de Fatou ? Envolée. La livraison de midi ? Envolée.
+
+Avec une boutique en ligne, chaque commande se range toute seule, au même endroit.
+
+❤️ La vidéo t'a plu ? Abonne-toi, aime et partage !
+👉 Clique sur le lien dans ma bio !
+📲 WhatsApp : 01 97 30 79 77
+
+Toi aussi, tu as un cahier comme ça ? 👇
+
+#BoutiqueEnLigne #Commerce #Entrepreneur #Benin #Cotonou #JBDigit
+
+**TikTok**
+
+Quelqu'un a ouvert la porte… 📒💨 Abonne-toi, aime et partage ! #BoutiqueEnLigne #Commerce #Entrepreneur #Benin #Cotonou

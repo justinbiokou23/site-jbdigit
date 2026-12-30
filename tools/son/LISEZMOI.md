@@ -72,3 +72,9 @@ Openverse n'a rien donné d'utilisable pour « coin insert » ni « arcade win �
 | Son | Origine | Licence |
 |---|---|---|
 | Jeton, moteur de la pince, gain, perdu, toucher, remontée, réussite, boutons de fin | générés avec Earshot (`coin/cup`, `drill/electric`, `purchase/chime`, `lose/descend`, `tap/tone`, `whoosh/airy`, `success/rise`, `pop/bubble`…) | libres, usage commercial compris |
+
+## Sources de la vidéo 27
+
+| Son | Origine | Licence |
+|---|---|---|
+| Crayon, sauce, pages, porte, vent, arrêt net, rangement, toucher, caisse, boutons de fin | générés avec Earshot (`pencil/write`, `water/plop`, `page/turn`, `door/creak`, `wind/window`, `record/scratch`, `swoosh/in`, `tap/tone`, `cash_register/open`, `pop/bubble`…) | libres, usage commercial compris |
