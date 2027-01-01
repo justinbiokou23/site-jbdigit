@@ -34,7 +34,7 @@ Parakou
 ## Site web
 
 ```
-https://jbdigit.pages.dev
+https://jbdigit.com
 ```
 
 ## Description (750 caractères maximum)
@@ -93,7 +93,7 @@ Vous nous expliquez votre activité, nous vous proposons une solution adaptée e
 Découvrez nos services et nos exemples de sites.
 ```
 
-Lien du bouton : https://jbdigit.pages.dev
+Lien du bouton : https://jbdigit.com
 
 ## Deuxième post (une semaine plus tard)
 
@@ -105,7 +105,7 @@ Nous avons préparé des exemples de sites pour plusieurs secteurs, afin que vou
 Regardez-les, choisissez ce qui vous plaît, et parlons de votre projet.
 ```
 
-Lien du bouton : https://jbdigit.pages.dev/realisations/
+Lien du bouton : https://jbdigit.com/realisations/
 
 ## Message pour demander un avis (à envoyer à un vrai client)
 

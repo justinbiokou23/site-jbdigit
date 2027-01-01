@@ -1,6 +1,6 @@
 # Légendes et hashtags des vidéos 3D (11 à 20)
 
-Site : https://jbdigit.pages.dev · WhatsApp : 01 97 30 79 77
+Site : https://jbdigit.com · WhatsApp : 01 97 30 79 77
 
 **Couverture** : chaque vidéo commence déjà par sa couverture. Tu peux aussi choisir l'image du dossier `exports/couvertures/`.
 

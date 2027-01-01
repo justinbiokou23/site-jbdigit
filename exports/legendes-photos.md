@@ -1,7 +1,7 @@
 # Légendes des 30 photos publicitaires
 
 Images : `exports/photos/` (format 4:5, prêt pour Instagram et Facebook).
-Site : https://jbdigit.pages.dev · WhatsApp : 01 97 30 79 77
+Site : https://jbdigit.com · WhatsApp : 01 97 30 79 77
 
 **Ordre conseillé** (les couleurs et les sujets alternent) : 28, 1, 9, 7, 16, 4, 12, 23, 8, 15, 22, 2, 18, 27, 11, 24, 17, 5, 14, 20, 10, 3, 26, 21, 13, 6, 19, 25, 30, 29.
 

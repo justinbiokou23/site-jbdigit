@@ -143,7 +143,7 @@ my @sitemap;
 
 for my $file (sort glob 'src/pages/*.html') {
   my $src = slurp($file);
-  my %page = (changefreq => 'monthly', priority => '0.7', robots => 'index, follow', og_image => '/assets/img/og-jbdigit.jpg?v=2', sitemap => 'yes', nav => '', head => '');
+  my %page = (changefreq => 'monthly', priority => '0.7', robots => 'index, follow', og_image => '/assets/img/og-jbdigit.jpg?v=3', sitemap => 'yes', nav => '', head => '');
   if ($src =~ s/\A---\s*\n(.*?)\n---\s*\n//s) {
     for my $line (split /\n/, $1) { $page{$1} = $2 if $line =~ /^\s*(\w+)\s*:\s*(.*?)\s*$/; }
   }

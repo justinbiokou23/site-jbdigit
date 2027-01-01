@@ -29,7 +29,7 @@ Ne pas ajouter d'adresse : la fiche Google n'est pas nécessaire.
 
 ## 2. Groupe d'annonces « Site vitrine »
 
-Page d'arrivée : https://jbdigit.pages.dev/creation-site-vitrine-benin/
+Page d'arrivée : https://jbdigit.com/creation-site-vitrine-benin/
 
 ### Mots-clés
 
@@ -70,7 +70,7 @@ Un seul interlocuteur, du premier échange à la mise en ligne, et après la liv
 
 ## 3. Groupe d'annonces « Boutique en ligne »
 
-Page d'arrivée : https://jbdigit.pages.dev/creation-site-ecommerce-benin/
+Page d'arrivée : https://jbdigit.com/creation-site-ecommerce-benin/
 
 ### Mots-clés
 
@@ -131,10 +131,10 @@ télécharger
 
 | Texte | Page |
 |---|---|
-| Site vitrine | https://jbdigit.pages.dev/creation-site-vitrine-benin/ |
-| Boutique en ligne | https://jbdigit.pages.dev/creation-site-ecommerce-benin/ |
-| Exemples de sites | https://jbdigit.pages.dev/realisations/ |
-| Demander un devis | https://jbdigit.pages.dev/contact/ |
+| Site vitrine | https://jbdigit.com/creation-site-vitrine-benin/ |
+| Boutique en ligne | https://jbdigit.com/creation-site-ecommerce-benin/ |
+| Exemples de sites | https://jbdigit.com/realisations/ |
+| Demander un devis | https://jbdigit.com/contact/ |
 
 ## 6. Accroches (25 caractères maximum)
 

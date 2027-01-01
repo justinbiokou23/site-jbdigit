@@ -1,6 +1,6 @@
 # Légendes et hashtags des vidéos 21 à 30
 
-Site : https://jbdigit.pages.dev · WhatsApp : 01 97 30 79 77
+Site : https://jbdigit.com · WhatsApp : 01 97 30 79 77
 
 **À la publication** : active l'option « contenu généré par l'IA » (TikTok et Instagram).
 

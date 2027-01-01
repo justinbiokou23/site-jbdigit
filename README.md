@@ -11,7 +11,7 @@ Ouvrez **`config.json`** et remplacez au minimum :
 | `whatsapp` | Numéro au format international **sans +** (ex. `22901XXXXXXXX`) : utilisé par tous les boutons WhatsApp |
 | `phone_display` / `phone_e164` | Numéro affiché / numéro au format `+229…` (données structurées) |
 | `email` | Adresse de contact |
-| `url` | Adresse du site (canonical, sitemap, Open Graph). Aujourd'hui `https://jbdigit.pages.dev` ; s'il contient un sous-dossier, il est ajouté automatiquement aux liens. Avec un vrai domaine, mettez `https://www.votredomaine.com` |
+| `url` | Adresse du site (canonical, sitemap, Open Graph). Aujourd'hui `https://jbdigit.com` ; s'il contient un sous-dossier, il est ajouté automatiquement aux liens. |
 | `street`, `hours`, réseaux sociaux | Optionnels |
 | `ga_id` | Identifiant Google Analytics (`G-XXXX`) : le bandeau cookies n'apparaît que s'il est renseigné |
 
@@ -44,7 +44,7 @@ Puis ouvrez http://localhost:4321 (redirige vers le sous-dossier du site s'il y 
 
 ## 4. Mettre en ligne
 
-- **Cloudflare Pages** (site principal, sans badge) : https://jbdigit.pages.dev/. Relié au dépôt GitHub : chaque `git push` sur `main` publie le dossier `dist/` (projet « jbdigit », aucune commande de build, dossier de sortie `dist`). En-têtes dans `src/static/_headers`.
+- **Cloudflare Pages** (site principal) : https://jbdigit.com/ (domaine acheté chez Cloudflare ; adresse technique https://jbdigit.pages.dev/). Relié au dépôt GitHub : chaque `git push` sur `main` publie le dossier `dist/` (projet « jbdigit », aucune commande de build, dossier de sortie `dist`). En-têtes dans `src/static/_headers`.
 - **GitHub Pages** (copie) : https://justinbiokou23.github.io/site-jbdigit/. Construite à part, avec les liens dans le sous-dossier `/site-jbdigit` et la canonical vers l'adresse de `config.json` :
 
 ```bash

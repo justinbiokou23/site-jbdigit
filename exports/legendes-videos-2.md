@@ -1,6 +1,6 @@
 # Légendes et hashtags des vidéos 5 à 10 JBDigit
 
-Site : https://jbdigit.pages.dev · WhatsApp : 01 97 30 79 77
+Site : https://jbdigit.com · WhatsApp : 01 97 30 79 77
 
 Comme pour les premières vidéos : la 1re ligne doit accrocher (c'est la seule visible avant « … plus »).
 Aucun prix dans ces légendes. Version TikTok courte sous chaque vidéo.
@@ -22,7 +22,7 @@ Aucun prix dans ces légendes. Version TikTok courte sous chaque vidéo.
 Bonne nouvelle : tout ça se corrige. On crée ton site, beau et rapide sur téléphone, on te place sur Google, avec un bouton WhatsApp pour que tes clients t'écrivent en un clic.
 
 📲 WhatsApp : 01 97 30 79 77
-🌐 jbdigit.pages.dev (lien en bio)
+🌐 jbdigit.com (lien en bio)
 
 Dis-nous en commentaire ton numéro d'erreur préféré 😅 (on ne le dira à personne)
 
@@ -51,7 +51,7 @@ La solution : un site qui travaille AVEC ton WhatsApp.
 ✅ Visible sur Google
 
 📲 Écris-nous (oui, sur WhatsApp 😄) : 01 97 30 79 77
-🌐 jbdigit.pages.dev (lien en bio)
+🌐 jbdigit.com (lien en bio)
 
 #VendreSurWhatsApp #WhatsAppBusiness #BoutiqueEnLigne #Cotonou #Benin #Bénin #VendeuseEnLigne #EntrepreneurBeninois #JBDigit
 
@@ -76,7 +76,7 @@ Les réseaux attirent les gens. Ton site, lui, t'appartient : ton nom, ton adres
 Garde tes réseaux. Mais construis chez toi. 🏠
 
 📲 WhatsApp : 01 97 30 79 77
-🌐 jbdigit.pages.dev (lien en bio)
+🌐 jbdigit.com (lien en bio)
 
 PS : change ton mot de passe. Sérieusement.
 
@@ -103,7 +103,7 @@ Tes clients cherchent, comparent… et choisissent celui qui a l'air le plus sé
 On s'occupe de tout : on conçoit, on met en ligne, et on te forme.
 
 📲 WhatsApp : 01 97 30 79 77
-🌐 jbdigit.pages.dev (lien en bio)
+🌐 jbdigit.com (lien en bio)
 
 #PetiteEntreprise #SiteWeb #Cotonou #Benin #Bénin #JeuneEntrepreneur #EntrepreneurBeninois #Commerce #JBDigit
 
@@ -129,7 +129,7 @@ Google ne montre que 3 restaurants sur la carte. Si tu n'y es pas, ce client man
 ✅ Les avis te font monter dans Google
 
 📲 WhatsApp : 01 97 30 79 77
-🌐 jbdigit.pages.dev (lien en bio)
+🌐 jbdigit.com (lien en bio)
 
 Tague un restaurant qui mérite d'être trouvé 👇
 
@@ -158,7 +158,7 @@ Et après ? On reste là.
 
 Étape 0 : écris-nous 😉
 📲 WhatsApp : 01 97 30 79 77
-🌐 jbdigit.pages.dev (lien en bio)
+🌐 jbdigit.com (lien en bio)
 
 #CreationSiteWeb #SiteWeb #Cotonou #Benin #Bénin #EntrepreneurBeninois #PMEBenin #AgenceDigitale #JBDigit
 
