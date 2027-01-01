@@ -20,6 +20,13 @@
 
 Ne pas ajouter d'adresse : la fiche Google n'est pas nécessaire.
 
+### Paiement (vu le 1er janvier 2027)
+
+- Seule une carte de crédit ou de débit est proposée au Bénin en euros, pas de Mobile Money.
+- Google bloque 10 € (environ 6 560 FCFA) sur la carte au moment de l'ajout, en général pendant une semaine.
+- Ensuite, Google prélève le 1er du mois, ou plus tôt si le seuil de paiement est atteint.
+- Sans carte, le compte ne s'ouvre pas et aucune publicité ne peut tourner.
+
 ## 2. Groupe d'annonces « Site vitrine »
 
 Page d'arrivée : https://jbdigit.pages.dev/creation-site-vitrine-benin/
