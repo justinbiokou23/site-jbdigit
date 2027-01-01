@@ -51,7 +51,6 @@ Puis ouvrez http://localhost:4321 (redirige vers le sous-dossier du site s'il y 
 sh tools/publier-github-pages.sh
 ```
 
-- **Plus tard (Hostinger + domaine)** : mettre le domaine dans `url` de `config.json`, relancer `perl build.pl` et envoyer le contenu de `dist/` dans `public_html`.
 
 Variables de `build.pl` : `JBDIGIT_DIST` (dossier de sortie, `dist` par défaut) et `JBDIGIT_BASE_PATH` (sous-dossier des liens, déduit de `url` par défaut).
 
