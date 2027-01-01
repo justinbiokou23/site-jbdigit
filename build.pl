@@ -14,6 +14,7 @@
 use strict;
 use warnings;
 use utf8;
+use Digest::MD5;
 use JSON::PP;
 use File::Path qw(make_path remove_tree);
 use File::Copy qw(copy);
@@ -133,7 +134,17 @@ sub render {
   # lien actif dans la navigation : {{active:cle}}
   $html =~ s{\{\{current:([\w-]+)\}\}}{(defined $page->{service} && $page->{service} eq $1) ? ' aria-current="page"' : ''}ge;
   $html =~ s{\{\{active:([\w-]+)\}\}}{(defined $page->{nav} && $page->{nav} eq $1) ? ' aria-current="page"' : ''}ge;
+  # numéro de version des images (change avec leur contenu, pour éviter les anciennes copies en cache)
+  $html =~ s{(?<=["\s,])(/assets/img/[\w/.-]+\.(?:svg|jpg|png|webp))(?=["\s,])}{$1 . img_version($1)}ge;
   return $html;
+}
+my %img_version;
+sub img_version {
+  my $path = shift;
+  return $img_version{$path} //= do {
+    open my $fh, '<:raw', "src$path" or die "Image introuvable : $path\n";
+    '?v=' . substr(Digest::MD5->new->addfile($fh)->hexdigest, 0, 8);
+  };
 }
 
 # --------------------------------------------------------------------- pages
