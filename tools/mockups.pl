@@ -148,7 +148,7 @@ sub screen_seo {
   my @menu = ('Vue d’ensemble', 'Mots-clés', 'Pages', 'Concurrents', 'Rapports');
   for my $i (0 .. $#menu) { my $y = 110 + $i * 50; $s .= ($i == 0 ? qq{<rect x="16" y="} . ($y - 24) . qq{" width="198" height="40" rx="12" fill="$t->{accent}" opacity=".16"/>} : '') . txt(36, $y, 14, $i == 0 ? 800 : 600, $i == 0 ? $t->{accent} : $t->{muted}, $menu[$i]); }
   $s .= txt(262, 62, 24, 800, $t->{fg}, $t->{h1a}) . txt(262, 88, 14, 500, $t->{muted}, $t->{h1b});
-  $s .= qq{<rect x="1012" y="40" width="148" height="40" rx="20" fill="$t->{card}"/>} . txt(1086, 65, 13, 700, $t->{fg}, '90 derniers jours', 'text-anchor="middle"');
+  $s .= qq{<rect x="1012" y="40" width="148" height="40" rx="20" fill="$t->{card}"/>} . txt(1086, 65, 13, 700, $t->{fg}, 'Exemple fictif', 'text-anchor="middle"');
   my @kpi = (['Clics organiques', '12,4 k', '+182 %'], ['Impressions', '248 k', '+96 %'], ['Position moyenne', '3,2', '+11 places'], ['Mots-clés top 10', '64', '+38']);
   for my $i (0 .. 3) {
     my $x = 262 + $i * 228;
@@ -164,11 +164,11 @@ sub screen_seo {
   $s .= qq{<path d="$path L796 700 L288 700Z" fill="url(#$id-ar)" opacity=".45"/><path d="$path" fill="none" stroke="$t->{accent}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>};
   $s .= qq{<circle cx="796" cy="350" r="8" fill="$t->{accent}"/><circle cx="796" cy="350" r="16" fill="$t->{accent}" opacity=".25"/>};
   $s .= qq{<rect x="842" y="244" width="318" height="484" rx="22" fill="$t->{card}"/>} . txt(866, 282, 16, 800, $t->{fg}, 'Positions des mots-clés');
-  my @kw = (['agence web cotonou', 1], ['création site bénin', 1], ['site e-commerce bénin', 2], ['référencement cotonou', 2], ['boutique en ligne bénin', 3], ['site vitrine cotonou', 4]);
+  my @kw = (['votre activité + ville', 3], ['votre service + quartier', 4], ['votre produit + prix', 6], ['votre métier + Bénin', 7], ['votre produit + livraison', 9], ['votre marque', 2]);
   for my $i (0 .. $#kw) {
     my $y = 330 + $i * 64;
     $s .= qq{<line x1="866" x2="1136" y1="} . ($y + 24) . qq{" y2="} . ($y + 24) . qq{" stroke="$t->{muted}" stroke-opacity=".12"/>} . txt(866, $y + 4, 14, 600, $t->{fg}, $kw[$i][0]);
-    $s .= qq{<rect x="1090" y="} . ($y - 16) . qq{" width="46" height="28" rx="10" fill="$t->{accent}" opacity="} . ($kw[$i][1] == 1 ? 1 : .2) . qq{"/>} . txt(1113, $y + 3, 14, 800, $kw[$i][1] == 1 ? $t->{onaccent} : $t->{accent}, '#' . $kw[$i][1], 'text-anchor="middle"');
+    $s .= qq{<rect x="1090" y="} . ($y - 16) . qq{" width="46" height="28" rx="10" fill="$t->{accent}" opacity="} . ($i == 0 ? 1 : .2) . qq{"/>} . txt(1113, $y + 3, 14, 800, $i == 0 ? $t->{onaccent} : $t->{accent}, '#' . $kw[$i][1], 'text-anchor="middle"');
   }
   return $s;
 }
